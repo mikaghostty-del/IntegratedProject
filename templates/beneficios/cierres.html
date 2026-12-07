@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Cierre de inscripciones · Beneficios · SGR{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <span class="tag">Beneficios</span>
+    <h2>Cierre de inscripciones</h2>
+    <p>El Delegado crea una asignación de cierre por festividad con el cargo como plantilla y un Funcionario individual. El asignado registra a los menores y, al cerrar, el sistema sube la actividad del cierre con su evidencia pendiente: el Delegado la revisa con el flujo normal de actividades.</p>
+  </div>
+  <div class="acts">
+    <a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}">Ver inscripciones</a>
+    {% if puede_crear %}<a class="btn" href="{% url 'beneficios:inscripcion_crear' %}">Inscribir menor</a>{% endif %}
+  </div>
+</div>
+
+{% if puede_crear %}
+<div class="card">
+  <h3>Nueva asignación de cierre</h3>
+  <p class="note">El cargo acota los destinatarios y el Funcionario es una persona: no hay cierre a nombre de un cargo sin dueño. El ítem es el de la actividad del cierre y debe estar activo y ser de la misma delegación y del cargo del Funcionario.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="emsg" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form">
+      {% for campo in form %}
+      <div>
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} *{% endif %}</label>
+        {{ campo }}
+        {% if campo.errors %}<div class="emsg" role="alert">{{ campo.errors }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="acts" style="margin-top:16px">
+      <button class="btn" type="submit">Crear asignación</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Asignaciones de cierre</h3>
+  <p class="note">Un cierre por asignación: al cerrarla, el sistema crea la actividad del Funcionario asignado con su evidencia pendiente y el resumen real de las inscripciones cargadas. El puntaje sigue la revisión normal: no se asigna al cerrar ni al aprobar la evidencia; el Delegado decide y el aporte requiere la meta personal del asignado.</p>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th scope="col">Festividad</th>
+        <th scope="col">Funcionario</th>
+        <th scope="col">Cargo</th>
+        <th scope="col">Inscripciones</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Actividad</th>
+        <th scope="col">Acciones</th>
+      </tr></thead>
+      <tbody>
+      {% for asignacion in asignaciones %}
+        <tr>
+          <td data-label="Festividad">
+            <span>{{ asignacion.festividad }}</span>
+            <span class="beneficios-celda-secundaria">{{ asignacion.delegacion.nombre }}</span>
+          </td>
+          <td data-label="Funcionario">{{ asignacion.funcionario.get_full_name }}</td>
+          <td data-label="Cargo">{{ asignacion.cargo.nombre }}</td>
+          <td data-label="Inscripciones">{{ asignacion.total_inscripciones }} registradas</td>
+          <td data-label="Estado">
+            {% if asignacion.cerrada_en %}<span class="st ok">Cerrada</span>
+            {% else %}<span class="st wa">Abierta</span>{% endif %}
+          </td>
+          <td data-label="Actividad">
+            {% if asignacion.actividad %}
+              <span class="mono">{{ asignacion.actividad.codigo }}</span>
+              {% if asignacion.actividad.evidencia %}<span class="beneficios-celda-secundaria">Evidencia {{ asignacion.actividad.evidencia.get_estado_display }}</span>{% endif %}
+            {% else %}—{% endif %}
+          </td>
+          <td data-label="Acciones">
+            {% if puede_cerrar and not asignacion.cerrada_en %}
+            <form method="post" action="{% url 'beneficios:cierre_cerrar' asignacion.pk %}">
+              {% csrf_token %}
+              <button class="btn sm" type="submit">Cerrar inscripciones</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="vacio">{% if puede_crear %}Todavía no hay asignaciones de cierre en su delegación.{% else %}No tiene una asignación de cierre abierta para inscribir menores.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

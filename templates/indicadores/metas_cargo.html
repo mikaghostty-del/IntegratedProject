@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ítems y Metas · SGR{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'agenda/metas.css' %}">
+<link rel="stylesheet" href="{% static 'indicadores/items-metas.css' %}?v=metas-contraste-1">
+<script src="{% static 'indicadores/items-metas.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="items-metas metas-dos-vistas" data-items-metas>
+  <header class="metas-intro">
+    <p class="note">{% if delegacion %}{{ delegacion.nombre }} · {% endif %}{% if es_admin %}Administrador{% else %}Delegado{% endif %}</p>
+    <h2>Ítems y Metas</h2>
+  </header>
+  <div class="metas-contexto">
+    {% if es_admin %}<div class="mc-fila"><span class="mc-et">Delegación</span><nav class="mc-tabs mc-chips" aria-label="Delegaciones">{% for d in delegaciones %}<a href="{% querystring delegacion=d.pk cargo=cargo.pk periodo=periodo.pk funcionario=None q=None vista=vista %}"{% if d.pk == delegacion.pk %} class="on" aria-current="true"{% endif %}>{{ d.nombre }}</a>{% empty %}<span class="vacio">No hay delegaciones activas.</span>{% endfor %}</nav></div>{% endif %}
+    <form method="get" class="metas-filtros">
+      {% if es_admin and delegacion %}<input type="hidden" name="delegacion" value="{{ delegacion.pk }}">{% endif %}
+      <input type="hidden" name="vista" value="{{ vista }}">
+      <label>Período <select name="periodo" aria-label="Períodos"><option value="">Elegir período</option>{% for p in periodos %}<option value="{{ p.pk }}"{% if periodo.pk == p.pk %} selected{% endif %}>{{ p.nombre }}{% if not p.abierto %} · cerrado{% endif %}</option>{% endfor %}</select></label>
+      <label>Cargo <select name="cargo">{% for c in cargos %}<option value="{{ c.pk }}"{% if c.pk == cargo.pk %} selected{% endif %}>{{ c.nombre }}</option>{% empty %}<option value="">No hay cargos activos</option>{% endfor %}</select></label>
+      <button class="btn sec" type="submit">Aplicar</button>
+      {% if periodo %}<span class="note">{{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% if not periodo.abierto %} · período cerrado: solo lectura{% endif %}</span>{% endif %}
+    </form>
+  </div>
+  {% if not periodo %}<p class="banner">No hay un período abierto. Pide al Administrador que abra uno, o elige uno del historial.</p>{% endif %}
+  <nav class="metas-vistas" aria-label="Vistas de Metas">
+    <a href="{% querystring delegacion=delegacion.pk cargo=cargo.pk periodo=periodo.pk q=busqueda funcionario=funcionario.pk vista='funcionario' %}"{% if vista == 'funcionario' %} aria-current="page"{% endif %}>Metas por funcionario</a>
+    <a href="{% querystring delegacion=delegacion.pk cargo=cargo.pk periodo=periodo.pk q=busqueda funcionario=funcionario.pk vista='plantilla' %}"{% if vista == 'plantilla' %} aria-current="page"{% endif %}>Plantilla del cargo</a>
+  </nav>
+  <p role="status" aria-live="polite" data-status></p>
+  <div id="vista-plantilla" data-workspace{% if vista != 'plantilla' %} hidden{% endif %}>{% include 'indicadores/_metas_contenido.html' %}</div>
+  <div id="vista-funcionario" data-workspace-individual{% if vista == 'plantilla' %} hidden{% endif %}>{% include 'indicadores/_individual_contenido.html' %}</div>
+  <dialog data-panel aria-labelledby="item-panel-title"><div data-panel-content></div></dialog>
+</div>
+{% endblock %}

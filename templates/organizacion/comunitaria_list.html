@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static paginacion %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'organizacion/comunitarias.css' %}">{% endblock %}
+{% block title %}Organizaciones comunitarias · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>Organizaciones comunitarias</h2></div>
+{% if not esta_ausente %}{% if actor.rol == 'Administrador' or actor.rol == 'Coordinador' or actor.rol == 'Delegado' or actor.rol == 'Funcionario' %}<div class="acts"><a class="btn lt" href="{% url 'organizacion:comunitaria_create' %}{% if url_retorno != request.path %}?next={{ url_retorno|urlencode }}{% endif %}">+ Nueva organización</a></div>{% endif %}{% endif %}</div>
+<form method="get" class="card comunitarias-filtros" aria-label="Búsqueda y filtros del catálogo">
+  <div class="comunitarias-filtros-barra">
+    <label class="comunitarias-busqueda-principal">Buscar por nombre, Nº REG. P.J. o REG. DIR. Nº<input type="text" name="q" value="{{ q }}"></label>
+    <div class="comunitarias-filtros-acciones">
+      <button class="btn" type="submit">Filtrar</button>
+      <button type="button" class="btn sec" aria-expanded="{% if filtros_adicionales %}true{% else %}false{% endif %}" aria-controls="comunitarias-filtros-extra" data-filtros-toggle>Filtros{% if filtros_adicionales %} <span class="comunitarias-badge">{{ filtros_adicionales }}</span>{% endif %}</button>
+      {% if hay_filtros %}<a class="btn sec" href="{% url 'organizacion:comunitaria_list' %}">Limpiar</a>{% endif %}
+    </div>
+  </div>
+  <div id="comunitarias-filtros-extra" class="comunitarias-filtros-extra comunitarias-form-grid"{% if not filtros_adicionales %} hidden{% endif %}>
+    <label>Persona o RUT<input type="text" name="persona" value="{{ persona }}"></label>
+    <label>Cargo de la directiva<select name="cargo"><option value="">Todos</option>{% for valor, etiqueta in cargos %}<option value="{{ valor }}"{% if cargo == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></label>
+    <label>Estado<select name="estado"><option value="">Todos</option><option value="activo"{% if estado == 'activo' %} selected{% endif %}>Activos</option><option value="inactivo"{% if estado == 'inactivo' %} selected{% endif %}>Inactivos</option></select></label>
+    <label>Categoría<select name="categoria"><option value="">Todas</option><option value="sin_clasificar"{% if categoria == 'sin_clasificar' %} selected{% endif %}>Sin clasificar</option>{% for c in categorias %}<option value="{{ c.pk }}"{% if categoria == c.pk|stringformat:'s' %} selected{% endif %}>{{ c.nombre }}</option>{% endfor %}</select></label>
+    <label>Delegación responsable<select name="delegacion"><option value="">Todas</option>{% for d in delegaciones %}<option value="{{ d.pk }}"{% if delegacion == d.pk|stringformat:'s' %} selected{% endif %}>{{ d.nombre }}</option>{% endfor %}</select></label>
+    <div class="comunitarias-check-grupo comunitarias-campo-ancho">
+      <label class="comunitarias-check"><input type="checkbox" name="proximo" value="1"{% if proximo %} checked{% endif %}><span>Próximo a vencer (30 días)</span></label>
+    </div>
+  </div>
+  <p class="muted comunitarias-conteo" role="status">{{ total_resultados }} resultado{{ total_resultados|pluralize:"s" }}{% if hay_filtros %} · filtros activos{% endif %}</p>
+</form>
+<div class="card"><div class="tw"><table class="comunitarias-tabla"><thead><tr><th>Nombre</th><th>Delegación responsable</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for organizacion in organizaciones %}<tr class="comunitarias-fila"><td>{{ organizacion.nombre }}<br>{{ organizacion.categoria.nombre|default:'Sin clasificar' }}<br><a class="btn sm" href="{% url 'organizacion:comunitaria_detail' organizacion.pk %}"{% if url_retorno != request.path %} data-ficha-con-retorno data-next="{{ url_retorno }}"{% endif %}>Ver ficha</a></td><td data-label="Delegación responsable">{{ organizacion.delegacion.nombre }}</td><td data-label="Estado">{% if organizacion.activa %}Activa{% else %}Inactiva{% endif %}{% if organizacion.vencimientos_proximos %}<br><span class="estado estado-proximo estado-alerta">{{ organizacion.vencimientos_proximos }} por vencer</span>{% endif %}</td><td class="comunitarias-acciones">
+{% if not esta_ausente %}
+{% if actor.rol == 'Administrador' or actor.rol == 'Coordinador' or actor.rol == 'Delegado' and actor.delegacion_id == organizacion.delegacion_id or actor.rol == 'Funcionario' and actor.delegacion_id == organizacion.delegacion_id %}
+<a class="btn sm" href="{% url 'organizacion:comunitaria_update' organizacion.pk %}{% if url_retorno != request.path %}?next={{ url_retorno|urlencode }}{% endif %}">Editar</a>
+{% if organizacion.activa %}<button type="button" class="btn sm" popovertarget="conf-{{ organizacion.pk }}">Desactivar</button>{% url 'organizacion:comunitaria_delete' organizacion.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=organizacion.pk nombre=organizacion.nombre url=url_estado accion='desactivar' clase='bad' campo1='volver' valor1='lista' campo2='next' valor2=url_retorno %}
+{% else %}<button type="button" class="btn sm ok" popovertarget="conf-{{ organizacion.pk }}">Activar</button>{% url 'organizacion:comunitaria_activar' organizacion.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=organizacion.pk nombre=organizacion.nombre url=url_estado accion='activar' clase='ok' campo1='volver' valor1='lista' campo2='next' valor2=url_retorno %}{% endif %}
+{% endif %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="vacio">{% if hay_filtros %}Ningún registro coincide con el filtro.{% else %}Sin registros todavía.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% paginador pagina param="page" etiqueta="organizaciones" %}</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+(function () {
+  var btn = document.querySelector('[data-filtros-toggle]');
+  var panel = document.getElementById('comunitarias-filtros-extra');
+  if (btn && panel) {
+    function alternar(abrir) {
+      panel.hidden = !abrir;
+      btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () { alternar(panel.hidden); });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) { alternar(false); btn.focus(); }
+    });
+  }
+  document.querySelectorAll('[data-ficha-con-retorno]').forEach(function (enlace) {
+    var destino = enlace.getAttribute('data-next');
+    if (destino) {
+      enlace.setAttribute('href', enlace.getAttribute('href') + '?next=' + encodeURIComponent(destino));
+    }
+  });
+})();
+</script>
+{% endblock %}

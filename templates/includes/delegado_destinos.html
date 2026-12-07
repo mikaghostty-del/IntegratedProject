@@ -1,0 +1,81 @@
+{% with route=request.resolver_match.view_name namespace=request.resolver_match.namespace %}
+<div class="sidebar-group">
+  <span class="sidebar-heading">PRINCIPAL</span>
+  <a href="{% url 'cuentas:inicio' %}" class="sidebar-item" title="Inicio / Resumen"{% if route == 'cuentas:inicio' or route == 'agenda:dashboard' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z M9 20v-7h6v7"/></svg>
+    </span>
+    <span class="delegado-label">Inicio / Resumen</span>
+  </a>
+  <a href="{% url 'agenda:tubo' %}" class="sidebar-item" title="Agenda"{% if route == 'agenda:tubo' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    </span>
+    <span class="delegado-label">Agenda</span>
+  </a>
+</div>
+
+<div class="sidebar-group">
+  <span class="sidebar-heading">OPERACIÓN & ACTIVIDADES</span>
+  <a href="{% url 'actividades:cola_validacion' %}" class="sidebar-item" title="Revisión"{% if route == 'actividades:cola_validacion' or route == 'actividades:revisar_puntaje' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>
+    </span>
+    <span class="delegado-label">Revisión</span>
+  </a>
+  <a href="{% url 'actividades:asignar' %}" class="sidebar-item" title="Asignar actividad"{% if route == 'actividades:asignar' or route == 'actividades:solicitud_nueva' or route == 'actividades:compromiso_nuevo' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    </span>
+    <span class="delegado-label">Asignar actividad</span>
+  </a>
+  <a href="{% url 'beneficios:inscripcion_listado' %}" class="sidebar-item" title="Beneficios"{% if route and 'beneficios:' in route %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13"/><path d="M12 8S9.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+    </span>
+    <span class="delegado-label">Beneficios</span>
+  </a>
+</div>
+
+<div class="sidebar-group">
+  <span class="sidebar-heading">EQUIPO & METAS</span>
+  <a href="{% url 'organizacion:comunitaria_list' %}" class="sidebar-item" title="Organizaciones comunitarias"{% if route and 'organizacion:comunitaria_' in route %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-6h6v6"/><path d="M9 10h6"/></svg>
+    </span>
+    <span class="delegado-label">Organizaciones comunitarias</span>
+  </a>
+  <a href="{% url 'cuentas:funcionarios_list' %}" class="sidebar-item" title="Funcionarios"{% if route == 'cuentas:funcionarios_list' or route == 'cuentas:ausencias_list' or route == 'cuentas:ausencia_crear' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </span>
+    <span class="delegado-label">Funcionarios</span>
+  </a>
+  <a href="{% url 'indicadores:metas' %}" class="sidebar-item" title="Ítems y Metas"{% if route == 'indicadores:metas' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    </span>
+    <span class="delegado-label">Ítems y Metas</span>
+  </a>
+</div>
+
+<div class="sidebar-group">
+  <span class="sidebar-heading">RECONOCIMIENTOS</span>
+  <a href="{% url 'organizacion:felicitacion_reclamo_list' %}" class="sidebar-item" title="Felicitaciones y reclamos"{% if 'organizacion:felicitacion_reclamo_' in route %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8Z"/></svg>
+    </span>
+    <span class="delegado-label">Felicitaciones y reclamos</span>
+  </a>
+</div>
+
+<div class="sidebar-group">
+  <span class="sidebar-heading">AUDITORÍA & SISTEMA</span>
+  <a href="{% url 'actividades:cambios' %}" class="sidebar-item" title="Historial de cambios"{% if route == 'actividades:cambios' %} aria-current="page"{% endif %}>
+    <span class="delegado-icon" aria-hidden="true">
+      <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </span>
+    <span class="delegado-label">Historial de cambios</span>
+  </a>
+</div>
+{% endwith %}

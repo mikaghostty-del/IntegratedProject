@@ -1,0 +1,38 @@
+{% extends "agenda/base_agenda.html" %}
+{% load static agenda_extras %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'agenda/resumenes.css' %}?v=resumenes-v3">{% endblock %}
+{% block title %}Resumen de delegación · SGR{% endblock %}
+{% block agenda_content %}
+<div class="resumenes">
+<header class="resumen-cabecera">
+  <a class="volver" href="{% url 'agenda:delegaciones' %}{% if periodo %}?periodo={{ periodo.pk }}{% endif %}">← Delegaciones</a>
+  <h1>{{ delegacion.nombre }}</h1><p>Personal activo · {% if delegacion.activa %}Activa{% else %}Inactiva{% endif %}</p>
+</header>
+{% include "agenda/partials/resumen_orden.html" %}
+{% for zona in resumen %}
+<section class="resumen-global" aria-label="Resumen de delegación">
+  <div class="resumen-porcentaje"><span class="resumen-etiqueta">Cumplimiento de delegación · por cargo</span>{% include "agenda/partials/semaforo.html" with pct=zona.total %}</div>
+  <div class="resumen-cifras">
+    <p><strong>{{ zona.numero }}</strong> funcionarios activos</p>
+    <p><strong>{{ zona.cargos|length }}</strong> cargos</p>
+    <p><strong>{{ zona.conteos.total }}</strong> actividades</p>
+  </div>
+  {% if not zona.conteos.total %}<p class="resumen-vacio">Sin actividades en el período seleccionado.</p>{% endif %}
+</section>
+<section aria-labelledby="resumen-cargos-titulo">
+  <h2 id="resumen-cargos-titulo">Cumplimiento por cargo</h2>
+  <div class="resumen-cargos">{% for cargo in zona.cargos %}
+    <div class="resumen-cargo"><div><h3>{{ cargo.nombre }}</h3><p>{{ cargo.numero }} funcionarios activos</p></div>{% include "agenda/partials/semaforo.html" with pct=cargo.total %}</div>
+  {% empty %}<p class="resumen-vacio">Sin personal activo.</p>{% endfor %}</div>
+</section>
+{% endfor %}
+<section aria-labelledby="resumen-personas-titulo">
+<h2 id="resumen-personas-titulo">Funcionarios activos</h2>
+<div class="resumen-tabla" role="region" aria-label="Conteos por funcionario" tabindex="0">
+<table><caption>Actividades personales del período seleccionado · resultado propio del funcionario y ajuste personal</caption>
+<thead><tr><th scope="col">Nombre</th><th scope="col">Cargo</th><th scope="col">Cumplimiento del cargo</th><th scope="col">Resultado individual</th><th scope="col">Actividades</th><th scope="col">Aprobadas</th><th scope="col">En revisión</th><th scope="col">Rechazadas</th><th scope="col">Sin evidencia</th></tr></thead>
+<tbody>{% for persona in empleados %}<tr data-persona="{{ persona.pk }}"><td><a href="{% url 'organizacion:felicitacion_reclamo_list' %}?funcionario={{ persona.pk }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}">{{ persona.nombre }}</a></td><td>{{ persona.cargo }}</td><td>{{ persona.cumplimiento_cargo|entero }}%</td><td>{{ persona.reconocimiento.puntaje|entero }}%<span class="mini"> base {{ persona.reconocimiento.base|entero }}% · ajuste {{ persona.reconocimiento.delta|entero }} puntos</span></td><td>{{ persona.total }}</td><td>{{ persona.aprobadas }}</td><td>{{ persona.pendientes }}</td><td>{{ persona.rechazadas }}</td><td>{{ persona.sin_evidencia }}</td></tr>{% empty %}<tr><td colspan="9">Sin personal activo.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+</div>
+{% endblock %}

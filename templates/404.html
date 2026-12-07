@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada · SGR{% endblock %}
+
+{% block extra_head %}
+<style>
+  .error-404 { max-width: 38rem; margin: 4rem auto; padding: 2rem; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  .error-404__code { margin: 0; color: var(--accent); font-size: clamp(3rem, 12vw, 5rem); font-weight: 700; }
+  .error-404__description { color: var(--muted); }
+  .error-404__link { display: inline-block; margin-top: 1rem; padding: .75rem 1.25rem; border-radius: .5rem; background: var(--action); color: var(--accent-fg); text-decoration: none; }
+  .error-404__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="error-404" aria-labelledby="error-404-title">
+  <p class="error-404__code">404</p>
+  <h1 id="error-404-title">Página no encontrada</h1>
+  <p class="error-404__description">La página que buscas no existe o ya no está disponible.</p>
+  {% if request.user.is_authenticated %}
+    <a href="{% url 'cuentas:inicio' %}" class="error-404__link">Volver al inicio</a>
+  {% else %}
+    <a href="{% url 'landing' %}" class="error-404__link">Volver al inicio</a>
+  {% endif %}
+</section>
+{% endblock %}

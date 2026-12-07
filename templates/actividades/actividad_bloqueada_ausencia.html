@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Registro no disponible · SGR{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="card" style="max-width: 680px; margin: 32px auto; padding: 28px; text-align: center;">
+    <div style="font-size: 42px; margin-bottom: 12px;">⏸️</div>
+    <h1 style="font-size: 24px; margin-bottom: 12px; color: var(--accent);">Registro de actividades no disponible</h1>
+    
+    <div class="banner bad" style="margin: 20px 0; padding: 16px; text-align: left; font-size: 14px; line-height: 1.6;">
+      <p><strong>Usted se encuentra en período de ausencia justificada ({{ ausencia.get_motivo_display }}).</strong></p>
+      <p style="margin-top: 6px;">
+        Vigencia: del <strong>{{ ausencia.fecha_inicio|date:"d/m/Y" }}</strong> al <strong>{{ ausencia.fecha_fin|date:"d/m/Y" }}</strong> ({{ ausencia.dias }} día{{ ausencia.dias|pluralize }}).
+      </p>
+      {% if ausencia.observaciones %}
+        <p style="margin-top: 6px; font-style: italic;">Detalle: {{ ausencia.observaciones }}</p>
+      {% endif %}
+    </div>
+
+    <p style="color: var(--muted); font-size: 15px; margin-bottom: 24px; line-height: 1.5;">
+      Durante sus días de ausencia no es posible registrar actividades ni solicitudes en el sistema.<br>
+      Podrá volver a ingresar registros a partir del <strong>{{ ausencia.fecha_reincorporacion|date:"d/m/Y" }}</strong> ({{ texto_tiempo }}).
+    </p>
+
+    <div class="acts" style="justify-content: center;">
+      <a class="btn" href="{% url 'cuentas:inicio' %}">← Volver a Mi ficha personal</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

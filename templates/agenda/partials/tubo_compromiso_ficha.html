@@ -1,0 +1,20 @@
+<span class="tubo-codigo">{{ compromiso.codigo }}</span>
+<h4>{{ compromiso.descripcion }}</h4>
+<p class="tubo-estado operativo-{{ compromiso.estado }}">{{ compromiso.get_estado_display }}</p>
+{% if compromiso.retirado %}<p class="tubo-meta">Retirado del Tubo: solo se ve en Mis compromisos para el dueño y los roles superiores (delegado, coordinador y administrador).</p>{% endif %}
+{% if es_delegado or compromiso.funcionario_id == request.user.pk %}
+<div class="tubo-ficha-acciones">
+  <a class="btn" href="{% url 'actividades:solicitud_detalle' compromiso.pk %}">{% if es_delegado %}Gestionar compromiso{% else %}Abrir mi solicitud{% endif %}</a>
+  {% if not compromiso.retirado and compromiso.estado != 'realizado' %}<form method="post" action="{% url 'agenda:retirar_compromiso' compromiso.pk %}">{% csrf_token %}<button class="btn sec" type="submit">Retirar del Tubo</button></form>{% endif %}
+</div>
+{% elif not globales %}<p class="tubo-meta">Solo consulta del equipo</p>{% endif %}
+<p class="tubo-meta">{{ compromiso.contacto|default:'Sin informar' }} · {{ compromiso.telefono|default:'Sin informar' }}{% if compromiso.organizacion_nombre or compromiso.junta_vecinos %} · {{ compromiso.organizacion_nombre|default:compromiso.junta_vecinos }}{% endif %}</p>
+<dl>
+  <div><dt>Responsable</dt><dd>{{ compromiso.funcionario.get_full_name|default:'Sin informar' }}</dd></div>
+  <div><dt>Ítem / cargo</dt><dd>{{ compromiso.item.nombre }} · {{ compromiso.item.cargo.nombre }}</dd></div>
+  <div><dt>Fecha límite</dt><dd><time datetime="{{ compromiso.fecha_limite|date:'Y-m-d' }}">{{ compromiso.fecha_limite|date:'d-m-Y' }}</time></dd></div>
+  <div><dt>Fecha de ingreso</dt><dd>{{ compromiso.creada_en|date:'d-m-Y' }}</dd></div>
+  <div><dt>Plazo</dt><dd>{% if compromiso.alerta == 'vencida' %}Vencida{% elif compromiso.alerta == 'por_vencer' %}Por vencer{% elif compromiso.alerta == 'realizado' %}Realizado{% else %}En plazo{% endif %}</dd></div>
+  <div><dt>Territorio</dt><dd>{{ compromiso.territorio|default:'Sin informar' }}</dd></div>
+</dl>
+{% if not es_delegado and compromiso.funcionario_id != request.user.pk %}<p class="tubo-meta">Los avances y la evidencia se consultan en el detalle autorizado.</p>{% endif %}

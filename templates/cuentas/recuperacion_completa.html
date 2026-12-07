@@ -1,0 +1,19 @@
+{% extends "cuentas/base_auth.html" %}
+{% block title %}Contraseña recuperada · SGR{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  {% include "includes/_auth_panel.html" with panel_titulo="Contraseña actualizada." panel_texto="El enlace que usaste ya quedó consumido. Desde ahora entrás con la contraseña nueva." %}
+
+  <div class="auth-acceso">
+    <div class="auth-caja">
+      <h2 class="auth-titulo">Contraseña actualizada</h2>
+      <p class="auth-sub">Tu contraseña fue actualizada. Iniciá sesión con la nueva contraseña.</p>
+      <p class="auth-extra"><a class="btn auth-btn" href="{% url 'cuentas:login' %}">Iniciar sesión</a></p>
+      <p class="auth-nota"><b>¿No fuiste vos?</b> Avisá al Administrador del sistema: el enlace ya fue usado y hay que revisar la cuenta.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

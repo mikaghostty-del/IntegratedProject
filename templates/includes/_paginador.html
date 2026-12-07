@@ -1,0 +1,12 @@
+{% if pagina.paginator.count %}
+<nav class="pager" aria-label="Paginación de {{ etiqueta }}">
+  <span class="pager-info">Mostrando {{ pagina.start_index }}–{{ pagina.end_index }} de {{ pagina.paginator.count }} {{ etiqueta }}</span>
+  {% if pagina.paginator.num_pages > 1 %}
+  <span class="pager-nums">
+    {% if pagina.has_previous %}<a href="?{% if consulta %}{{ consulta }}&amp;{% endif %}{{ param }}={{ pagina.previous_page_number }}" rel="prev">‹ Anterior</a>{% else %}<span class="off">‹ Anterior</span>{% endif %}
+    {% for e in rango %}{% if e.puntos %}<span class="gap">…</span>{% elif e.n == pagina.number %}<span class="on" aria-current="page">{{ e.n }}</span>{% else %}<a href="?{% if consulta %}{{ consulta }}&amp;{% endif %}{{ param }}={{ e.n }}">{{ e.n }}</a>{% endif %}{% endfor %}
+    {% if pagina.has_next %}<a href="?{% if consulta %}{{ consulta }}&amp;{% endif %}{{ param }}={{ pagina.next_page_number }}" rel="next">Siguiente ›</a>{% else %}<span class="off">Siguiente ›</span>{% endif %}
+  </span>
+  {% endif %}
+</nav>
+{% endif %}

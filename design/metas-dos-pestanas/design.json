@@ -1,0 +1,13 @@
+{
+  "title": "Metas · Dos pestañas",
+  "brief": "Separar la gestión por funcionario de la plantilla del cargo sin perder el contexto. Mostrar objetivo, peso y avance juntos en móvil. Las ausencias quedan fuera del cálculo de este prototipo.",
+  "artboards": [
+    {
+      "file": "01-metas-y-plantilla.html",
+      "title": "Metas por funcionario y plantilla del cargo",
+      "tradeoff": "Una tarea visible a la vez: menos ruido al editar, un cambio de pestaña para consultar la pauta completa.",
+      "width": 1440,
+      "height": 960
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load paginacion static %}
+{% block title %}Revisión · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/ui-components.css' %}?v=revision-saas-2"><link rel="stylesheet" href="{% static 'agenda/delegado_revision.css' %}"><link rel="stylesheet" href="{% static 'agenda/delegado_inicio.css' %}?v=stitch-7"><script src="{% static 'agenda/revision.js' %}" defer></script>{% endblock %}
+{% block content %}
+<header class="revision-encabezado"><div><h1>Revisión</h1><p>{{ pagina.paginator.count }} actividades</p></div><a class="ui-button ui-button--text" href="{% url 'actividades:historial_validaciones' %}">Historial de validaciones</a></header>
+<section class="card mesa-col revision-pendientes" aria-labelledby="pendientes-titulo">
+  <div class="mesa-col-head">
+    <h2 id="pendientes-titulo"><span class="dot-status dot-red" aria-hidden="true">●</span> Revisiones pendientes</h2>
+    <div class="pendientes-acciones">
+      <span class="badge-warn">{{ pagina.paginator.count }} resultado{{ pagina.paginator.count|pluralize }}</span>
+      <details class="filtro-desplegable">
+        <summary class="filtro-boton" aria-label="Filtros{% if filtros_activos %}: {{ filtros_activos }} activo{{ filtros_activos|pluralize }}{% endif %}" title="Filtrar revisiones">
+          <svg class="filtro-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span>Filtros</span>
+          {% if filtros_activos %}<span class="filtro-contador">{{ filtros_activos }}</span>{% endif %}
+        </summary>
+        <div class="filtro-panel">
+      <div class="embudo" role="search" aria-label="Filtrar revisiones">
+        <div class="embudo-nivel embudo-n1">
+          <span class="embudo-etiqueta">1 · Estado</span>
+          <nav class="cargos-filtro" aria-label="Filtrar por estado">
+            {% for n in niveles_estado %}<a class="btn sm{% if not n.activo %} sec{% endif %}" href="{{ n.url }}"{% if n.activo %} aria-current="true"{% endif %}>{{ n.nombre }}</a>{% endfor %}
+          </nav>
+        </div>
+        <div class="embudo-nivel embudo-n2">
+          <span class="embudo-etiqueta">2 · Cargo</span>
+          <nav class="cargos-filtro" aria-label="Filtrar por cargo">
+            <a class="btn sm{% if cargo_filtro %} sec{% endif %}" href="{{ limpiar_url }}"{% if not cargo_filtro %} aria-current="true"{% endif %}>Todos</a>
+            {% for c in cargos_filtro %}<a class="btn sm{% if not c.activo %} sec{% endif %}" href="{{ c.url }}"{% if c.activo %} aria-current="true"{% endif %}>{{ c.nombre }} <span class="cargos-cantidad">{{ c.cantidad }}</span></a>{% endfor %}
+          </nav>
+        </div>
+        <form method="get" class="embudo-form" action="{% url 'actividades:cola_validacion' %}">
+          {% if estado %}<input type="hidden" name="estado" value="{{ estado }}">{% endif %}
+          {% if cargo_filtro %}<input type="hidden" name="cargo" value="{{ cargo_filtro }}">{% endif %}
+          <div class="embudo-nivel embudo-n4">
+            <label class="embudo-etiqueta" for="embudo-texto">3 · Buscar</label>
+            <div class="embudo-busqueda">
+              <input id="embudo-texto" type="search" name="q" value="{{ texto_filtro }}" maxlength="100" placeholder="Nombre, código, título o #número">
+              <button class="btn sm" type="submit">Buscar</button>
+              {% if hay_filtros %}<a class="btn sm sec" href="{{ limpiar_url }}">Limpiar</a>{% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="triage-lista triage-compacta">
+    {% for a in pagina %}
+    <a class="triage-card triage-enlace revision-item ui-row" href="?actividad={{ a.pk }}&amp;estado={{ estado }}&amp;pagina={{ pagina.number }}{% if consulta_extra %}&amp;{{ consulta_extra }}{% endif %}#revision-detalle"{% if actividad.pk == a.pk %} aria-current="true"{% endif %}>
+      <div class="triage-card-header">
+        <strong class="triage-codigo">{{ a.codigo }}</strong>
+        <span class="triage-fecha">#{{ a.pk }}</span>
+      </div>
+      <h3 class="triage-desc" title="{{ a.descripcion }}">{{ a.descripcion }}</h3>
+      <p class="triage-quien" title="{{ a.funcionario.get_full_name }} · {{ a.item.nombre }}">{{ a.funcionario.get_full_name }} · {{ a.item.nombre }}</p>
+      <p class="triage-quien">{% if a.pendiente_desde %}Desde {{ a.pendiente_desde|date:"d-m-Y" }}{% else %}Fecha histórica de ingreso desconocida{% endif %}</p>
+      <span class="triage-estado-chip estado-{{ a.estado_revision }}">{% if a.estado_revision == 'evidencia' %}Revisar evidencia{% elif a.estado_revision == 'puntaje' %}Evidencia aprobada · puntaje pendiente · Decidir puntaje{% elif a.estado_revision == 'cerrado' %}Período cerrado · Solo consulta{% elif a.espera_correccion %}Esperando corrección del funcionario{% else %}En seguimiento{% if not a.evidencia %} · Esperando evidencia del funcionario{% endif %}{% endif %}</span>
+    </a>
+    {% empty %}
+    <div class="triage-vacio">
+      <span class="vacio-icono" aria-hidden="true">✓</span>
+      <p>No hay actividades para este filtro.</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% paginador pagina param="pagina" etiqueta="actividades en revisión" %}
+</section>
+<article id="revision-detalle" class="ui-panel revision-detalle">{% if actividad %}{% include "actividades/mesa_detalle.html" %}{% else %}<h2>Seleccioná una actividad</h2><p>Elige una actividad de la lista para consultar su contexto y realizar la acción disponible.</p>{% endif %}</article>
+<script>
+(function () {
+  var panel = document.querySelector('.filtro-desplegable');
+  if (!panel) return;
+  document.addEventListener('click', function (e) {
+    if (panel.open && !panel.contains(e.target)) panel.open = false;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.open) { panel.open = false; panel.querySelector('summary').focus(); }
+  });
+})();
+</script>
+{% endblock %}

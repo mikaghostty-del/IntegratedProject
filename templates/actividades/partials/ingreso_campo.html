@@ -1,0 +1,12 @@
+{% comment %}
+Un campo del ingreso guiado (T4, S4). Solo presenta el BoundField del
+servidor: etiqueta, clave de obligatoriedad, control nativo, ayuda y
+errores. El ícono es opcional y decorativo. ``futuro`` marca los datos
+municipales que el script vigila con ``data-futuro`` (hook previo intacto).
+{% endcomment %}
+<div class="ingreso-campo{% if campo.errors %} fallido{% endif %} ingreso-{{ campo.name }}{% if ancho %} ingreso-ancho{% endif %}"{% if futuro %} data-futuro{% endif %}>
+  <label for="{{ campo.id_for_label }}">{% if icono %}{% include "actividades/partials/ingreso_icono.html" with icono=icono only %} {% endif %}{{ campo.label }} <span class="ingreso-requisito">{% if requisito %}{{ requisito }}{% elif campo.name == 'contacto' %}Obligatorio solo con fecha futura{% elif campo.field.required %}Obligatorio{% else %}Opcional{% endif %}</span></label>
+  {{ campo }}
+  {% if ayuda %}<p class="note" id="{{ campo.id_for_label }}_helptext">{{ ayuda }}</p>{% elif campo.help_text %}<p class="note" id="{{ campo.id_for_label }}_helptext">{{ campo.help_text }}</p>{% endif %}
+  {% if campo.errors %}<div id="{{ campo.id_for_label }}_error" class="ingreso-error" role="alert">{% for error in campo.errors %}{{ error }}{% if not forloop.last %} {% endif %}{% endfor %}</div>{% endif %}
+</div>

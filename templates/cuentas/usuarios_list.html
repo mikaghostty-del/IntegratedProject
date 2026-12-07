@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Usuarios · SGR{% endblock %}
+{% block content %}
+<div class="sec-h"><h1>Usuarios</h1><a class="btn" href="{% url 'cuentas:usuario_crear' %}">Crear usuario</a></div>
+<form method="get" class="card acts">
+  <label for="consulta">Buscar por correo, nombres o apellidos</label>
+  <input id="consulta" name="q" value="{{ q }}" maxlength="100" type="search">
+  <button class="btn" type="submit">Buscar</button>
+  <a class="btn sec" href="{% url 'cuentas:usuarios_list' %}">Limpiar búsqueda</a>
+</form>
+<div class="card tw">
+  <table>
+    <caption>Usuarios encontrados: {{ page_obj.paginator.count }}</caption>
+    <thead><tr><th scope="col">Correo</th><th scope="col">Nombre</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+    <tbody>
+    {% for usuario in page_obj %}
+      <tr>
+        <td>{{ usuario.email }}</td><td>{{ usuario.get_full_name }}</td><td>{{ usuario.rol }}</td>
+        <td>{% if usuario.is_active %}Activa{% else %}Inactiva{% endif %}</td>
+        <td class="acts">
+          <a class="btn sm sec" href="{% url 'cuentas:usuario_editar' usuario.pk %}" aria-label="Editar {{ usuario.email }}">Editar</a>
+          <button type="button" class="btn sm bad" popovertarget="conf-{{ usuario.pk }}" aria-label="Eliminar {{ usuario.email }}">Eliminar</button>
+          {% url 'cuentas:usuario_eliminar' usuario.pk as url_eliminar %}
+          {% include "includes/_confirmar_desactivar.html" with id=usuario.pk nombre=usuario.email url=url_eliminar accion="eliminar" clase="bad" %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="vacio">No hay usuarios para esta búsqueda.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<nav class="acts" aria-label="Páginas de usuarios">
+  {% if page_obj.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+  <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+{% endblock %}

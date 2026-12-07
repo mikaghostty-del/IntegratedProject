@@ -1,0 +1,88 @@
+/* Pantallas de acceso (auth). Se carga en base_auth.html, después de base.css.
+   El panel de marca usa solo --nav y --nav-2, que valen igual en tema claro y oscuro,
+   con texto en blanco translúcido para no inventar tokens nuevos. */
+
+.login-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.login-escudo{flex:none;opacity:.95}
+
+.auth-split{
+  display:grid;
+  grid-template-columns:minmax(340px,44%) minmax(0,1fr);
+  min-height:560px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.auth-panel{
+  background:linear-gradient(160deg,var(--nav) 0%,var(--nav-2) 72%,var(--nav-2) 100%);
+  color:#fff;
+  padding:40px 44px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:28px;
+}
+.auth-panel-top{display:flex;align-items:center;gap:13px}
+.auth-escudo{flex:none;width:46px;height:46px}
+.auth-panel-txt{display:flex;flex-direction:column;line-height:1.2;gap:2px}
+.auth-panel-txt strong{font-family:var(--f-display);font-size:22px;font-weight:600;letter-spacing:.6px;color:#fff}
+.auth-panel-txt span{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.82)}
+.auth-claim{max-width:none}
+.auth-claim-titulo{font-family:var(--f-display);font-size:34px;line-height:1.2;font-weight:500;margin:0 0 16px;color:#fff;text-wrap:balance}
+.auth-claim-lead{margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.86);max-width:42ch}
+.auth-lista{list-style:none;margin:28px 0 0;padding:0}
+.auth-lista li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.92);padding:8px 0;line-height:1.45}
+.auth-lista svg{flex:none;margin-top:3px;opacity:.9}
+.auth-panel-foot{font-size:11.5px;color:rgba(255,255,255,.78);border-top:1px solid rgba(255,255,255,.18);padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.auth-acceso{display:flex;align-items:center;justify-content:center;padding:44px 32px}
+.auth-caja{width:100%;max-width:372px}
+.auth-titulo{font-family:var(--f-display);font-size:27px;font-weight:500;margin:0 0 6px;color:var(--ink)}
+.auth-sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.auth-form{grid-template-columns:1fr}
+.auth-form label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:.2px}
+.auth-form input[type=text],.auth-form input[type=password],.auth-form input[type=email]{
+  width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--control-border);
+  border-radius:6px;background:var(--surface);color:var(--ink);font-family:var(--f-body);font-size:15px
+}
+.auth-form input:focus{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:2px}
+.auth-form .acts{display:flex;margin-top:6px}
+.auth-btn{width:100%;min-height:46px;font-size:15px}
+.auth-extra{margin:18px 0 0;font-size:13.5px}
+.auth-nota{margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+.auth-nota b{color:var(--ink);font-weight:600}
+
+.auth-claim-etiqueta{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.78);font-weight:600;margin:0 0 12px}
+.auth-pasos{list-style:none;margin:28px 0 0;padding:0}
+.auth-pasos li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.92);padding:8px 0;line-height:1.45}
+.auth-paso-num{flex:none;width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;color:#fff}
+
+.auth-volver{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);text-decoration:none;margin-bottom:14px;min-height:44px}
+.auth-volver:hover{color:var(--accent)}
+.auth-aviso{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:13px 15px;font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 24px}
+.auth-aviso svg{flex:none;margin-top:1px;color:var(--accent)}
+
+/* Formularios renderizados con as_p por las vistas de Django. */
+.auth-form p{margin:0 0 16px}
+.auth-form p label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:.2px}
+.auth-form p input[type=email],.auth-form p input[type=password].auth-plain{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--control-border);border-radius:6px;background:var(--surface);color:var(--ink);font-family:var(--f-body);font-size:15px}
+.auth-form p input[type=email]:focus{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:2px}
+.auth-form .helptext{display:block;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.auth-form ul.errorlist{list-style:none;margin:6px 0 0;padding:0;color:var(--bad);font-size:13px;font-weight:500}
+.auth-form .errorlist li{margin:0}
+.auth-extra-fila{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+
+@media (max-width:980px){
+  .auth-split{grid-template-columns:1fr;min-height:0}
+  .auth-panel{padding:26px 24px;gap:0}
+  .auth-claim,.auth-panel-foot{display:none}
+  .auth-acceso{padding:32px 22px 36px}
+}
+@media (max-width:480px){
+  .auth-escudo{width:38px;height:38px}
+  .auth-panel-txt strong{font-size:19px}
+  .auth-panel-txt span{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

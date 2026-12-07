@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ausencias · SGR{% endblock %}
+{% block extra_head %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'cuentas/gestion.css' %}?v=gestion-cuentas-1">
+<style>
+.ausencias-grid { display: grid; gap: 20px; }
+.ausencia-motivo-pill {
+  display: inline-flex; align-items: center; border-radius: 99px;
+  padding: 4px 10px; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.motivo-vacaciones { background: var(--ok-bg); color: var(--ok); }
+.motivo-licencia_medica { background: var(--warn-bg); color: var(--warn); }
+.motivo-dia_administrativo { background: var(--soft); color: var(--accent); }
+.motivo-dia_libre { background: var(--ok-bg); color: var(--accent); }
+.motivo-otro { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+.filtros-ausencias {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;
+}
+.filtros-ausencias > div { display: flex; flex-direction: column; gap: 4px; }
+.filtros-ausencias label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.filtros-ausencias select, .filtros-ausencias input { min-height: 40px; }
+.kpi-row {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 18px; min-width: 140px;
+}
+.kpi-card .num { font-size: 24px; font-weight: 700; color: var(--accent); font-family: var(--f-display); }
+.kpi-card .lbl { font-size: 12px; color: var(--muted); }
+.col-acciones, .celda-acciones {
+  width: 180px !important;
+  min-width: 180px !important;
+  white-space: nowrap !important;
+}
+.btns-acciones-ausencia {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+.btns-acciones-ausencia .btn {
+  white-space: nowrap !important;
+  min-width: 72px !important;
+  text-align: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  min-height: 36px !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="gestion-cuentas ausencias-grid">
+  <header class="gestion-cabecera">
+    <div class="gestion-cabecera-titulos">
+      <h1>Registro de ausencias</h1>
+      <p class="note">Control de ausencias según ámbito y delegación.</p>
+    </div>
+    <div class="gestion-cabecera-botones">
+      {% if puede_registrar %}
+        <a class="btn" href="{% url 'cuentas:ausencia_crear' %}">+ Registrar ausencia</a>
+      {% endif %}
+      {% if es_delegado %}
+        <a class="btn sec" href="{% url 'cuentas:funcionarios_list' %}">← Volver a Funcionarios</a>
+      {% else %}
+        <a class="btn sec" href="{% url 'cuentas:inicio' %}">← Volver al Inicio</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="num">{{ total_ausencias }}</div>
+      <div class="lbl">Total registradas</div>
+    </div>
+  </div>
+
+  <form method="get" class="gestion-busqueda">
+    {% if funcionario_id %}<input type="hidden" name="funcionario" value="{{ funcionario_id }}">{% endif %}
+    {% if periodo %}
+      <input type="hidden" name="periodo" value="{{ periodo.pk }}">
+      <p class="note">Período: {{ periodo.nombre }} ({{ periodo.fecha_inicio|date:'d/m/Y' }}–{{ periodo.fecha_fin|date:'d/m/Y' }})</p>
+    {% endif %}
+    <div class="filtros-ausencias">
+      <div style="flex: 1; min-width: 220px;">
+        <label for="id_q">Buscar funcionario u observaciones</label>
+        <input id="id_q" name="q" value="{{ q }}" placeholder="Nombre, apellido, correo..." type="search">
+      </div>
+      <div style="min-width: 170px;">
+        <label for="id_motivo">Motivo</label>
+        <select id="id_motivo" name="motivo">
+          <option value="">Todos los motivos</option>
+          {% for clave, etiqueta in motivos %}
+            <option value="{{ clave }}"{% if motivo_filtro == clave %} selected{% endif %}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% if delegaciones %}
+        <div style="min-width: 180px;">
+          <label for="id_delegacion">Delegación</label>
+          <select id="id_delegacion" name="delegacion">
+            <option value="">Todas las delegaciones</option>
+            {% for d in delegaciones %}
+              <option value="{{ d.pk }}"{% if delegacion_id == d.pk|stringformat:"s" %} selected{% endif %}>{{ d.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+    </div>
+    <div class="gestion-filtros">
+      <button class="btn" type="submit">Filtrar</button>
+      {% if q or motivo_filtro or delegacion_id or funcionario_id or periodo %}
+        <a class="btn sec" href="{% url 'cuentas:ausencias_list' %}">Limpiar</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <div class="gestion-tabla">
+    <table>
+      <caption>Ausencias encontradas: {{ page_obj.paginator.count }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Funcionario</th>
+          <th scope="col">Cargo</th>
+          {% if rol_usuario != "Delegado" and rol_usuario != "Funcionario" %}
+            <th scope="col">Delegación</th>
+          {% endif %}
+          <th scope="col">Motivo</th>
+          <th scope="col">Inicio</th>
+          <th scope="col">Días</th>
+          <th scope="col">Hasta</th>
+          <th scope="col">Observaciones</th>
+          <th scope="col">Registrado por</th>
+          {% if puede_registrar %}
+            <th scope="col" class="col-acciones">Acciones</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in page_obj %}
+          <tr>
+            <td>
+              <strong>{{ a.funcionario.get_full_name|default:a.funcionario.email }}</strong>
+              <div class="note">{{ a.funcionario.email }}</div>
+            </td>
+            <td>{{ a.funcionario.cargo.nombre|default:"—" }}</td>
+            {% if rol_usuario != "Delegado" and rol_usuario != "Funcionario" %}
+              <td>{{ a.funcionario.delegacion.nombre|default:"—" }}</td>
+            {% endif %}
+            <td>
+              <span class="ausencia-motivo-pill motivo-{{ a.motivo }}">
+                {{ a.get_motivo_display }}
+              </span>
+            </td>
+            <td class="mono">{{ a.fecha_inicio|date:"d/m/Y" }}</td>
+            <td><strong>{{ a.dias }}</strong> d</td>
+            <td class="mono">{{ a.fecha_fin|date:"d/m/Y" }}</td>
+            <td>{{ a.observaciones|default:"—"|truncatechars:60 }}</td>
+            <td class="note">{{ a.registrado_por.get_full_name|default:a.registrado_por.email }}</td>
+            {% if puede_registrar %}
+              <td class="celda-acciones">
+                <div class="btns-acciones-ausencia">
+                  <a class="btn sec sm" href="{% url 'cuentas:ausencia_editar' a.pk %}" title="Editar ausencia">Editar</a>
+                  <form method="post" action="{% url 'cuentas:ausencia_eliminar' a.pk %}" onsubmit="return confirm('¿Confirma que desea eliminar este registro de ausencia?');" style="display:inline; margin:0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn bad sm" title="Eliminar registro">Eliminar</button>
+                  </form>
+                </div>
+              </td>
+            {% endif %}
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="10" class="vacio">No hay ausencias registradas para esta búsqueda.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="gestion-paginacion" aria-label="Páginas de ausencias">
+      {% if page_obj.has_previous %}
+        <a class="btn sec sm" href="{% querystring page=page_obj.previous_page_number %}">Anterior</a>
+      {% endif %}
+      <span aria-current="page">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn sec sm" href="{% querystring page=page_obj.next_page_number %}">Siguiente</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

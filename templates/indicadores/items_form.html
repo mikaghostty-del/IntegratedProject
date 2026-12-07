@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Editar ítem{% else %}Nuevo ítem{% endif %} · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">{% if object %}EDITAR ÍTEM{% else %}CREAR ÍTEM{% endif %}</span><h2>{% if object %}{{ object.nombre }}{% else %}Nuevo ítem{% endif %}</h2></div></div>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="banner bad" role="alert" style="margin-bottom:12px">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="form">
+        <label>Nombre{{ form.nombre }}{{ form.nombre.errors }}</label>
+        {% if object %}
+          <p class="note">Cargo: <b>{{ object.cargo.nombre }}</b> · Delegación: <b>{{ object.delegacion.nombre }}</b>. El cargo y la delegación no se cambian para conservar el historial de metas y actividades.</p>
+        {% else %}
+          <label>Cargo{{ form.cargo }}{{ form.cargo.errors }}</label>
+          {% if form.delegacion %}<label>Delegación{{ form.delegacion }}{{ form.delegacion.errors }}</label>{% endif %}
+        {% endif %}
+      </div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn sec" href="{% url 'indicadores:items' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

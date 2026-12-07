@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}?v=beneficios-tabla-5">
+<link rel="stylesheet" href="{% static 'beneficios/inscripcion-form.css' %}?v=beneficios-cabecera-1">
+{% endblock %}
+{% block title %}Nueva festividad · Beneficios · SGR{% endblock %}
+{% block content %}
+<form method="post" class="beneficios-formulario" novalidate>
+  {% csrf_token %}
+  <header class="beneficios-formulario-cabecera">
+    <div class="beneficios-formulario-encabezado">
+      <h3>Nueva festividad</h3>
+      <p class="note">La festividad agrupa las inscripciones del beneficio: define la ventana de inscripción, la fecha del evento y, si corresponde, el cupo. El nombre y el año deben ser únicos.{% if form.alcance %} El alcance fija las delegaciones a las que aplica el beneficio.{% endif %}</p>
+    </div>
+    <a class="beneficios-formulario-ocultar" href="{% url 'beneficios:inscripcion_listado' %}">Volver al listado</a>
+  </header>
+  {% if form.non_field_errors %}<div class="banner bad" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="beneficios-bloque" aria-labelledby="festividad-bloque-1">
+    <h4 class="beneficios-bloque-titulo" id="festividad-bloque-1"><span class="beneficios-bloque-numero" aria-hidden="true">1</span>Identificación</h4>
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--{% if form.alcance %}3{% else %}2{% endif %}">
+      {% if form.alcance %}{% include 'beneficios/_campo_inscripcion.html' with campo=form.alcance %}{% endif %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.nombre %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.anio %}
+    </div>
+  </section>
+  <section class="beneficios-bloque" aria-labelledby="festividad-bloque-2">
+    <h4 class="beneficios-bloque-titulo" id="festividad-bloque-2"><span class="beneficios-bloque-numero" aria-hidden="true">2</span>Ventana y evento</h4>
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--3">
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.apertura_inscripcion %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.cierre_inscripcion %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.fecha_evento %}
+    </div>
+    <p class="note">El evento no puede ocurrir antes de la apertura de inscripción; lo habitual es cerrar las inscripciones unos días antes de la entrega.</p>
+  </section>
+  <section class="beneficios-bloque" aria-labelledby="festividad-bloque-3">
+    <h4 class="beneficios-bloque-titulo" id="festividad-bloque-3"><span class="beneficios-bloque-numero" aria-hidden="true">3</span>Cupo y vigencia</h4>
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--2">
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.cupo %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.activa %}
+    </div>
+    <p class="note">El cupo es el máximo de inscripciones de la festividad; puede quedar vacío si no hay tope. Una festividad inactiva no acepta nuevas inscripciones.</p>
+  </section>
+  <div class="beneficios-formulario-acciones">
+    <button class="btn" type="submit">Crear festividad</button>
+    <a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

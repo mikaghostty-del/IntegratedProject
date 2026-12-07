@@ -1,0 +1,52 @@
+{# Navegación unificada de Delegación con sidebar categorizado y cabecera moderna #}
+{% load periodo_actual %}
+<script>(function(){var r=document.documentElement;if(r&&r.classList&&!r.classList.contains('delegado-js')){r.classList.add('delegado-js')}})();</script>
+
+<div class="delegado-menu-capa" id="delegado-menu-capa" aria-hidden="true"></div>
+
+<aside id="delegado-sidebar" class="delegado-sidebar" aria-label="Menú lateral">
+  <div class="sidebar-top">
+    <a class="brand" href="{% url 'cuentas:inicio' %}">
+      {% include 'includes/_marca.html' %}
+    </a>
+    <button id="sidebar-collapse-btn" class="sidebar-collapse-toggle" type="button" aria-label="Alternar menú lateral" title="Alternar menú lateral">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <button id="delegado-menu-cerrar" class="delegado-menu-cerrar" type="button" aria-label="Cerrar menú de navegación">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="delegado-destinos" aria-label="Destinos principales, lateral">
+    {% include 'includes/delegado_destinos.html' %}
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-cuenta-movil" id="delegado-cuenta-movil"></div>
+    <div class="sidebar-footer-item">
+      <span class="delegado-icon" aria-hidden="true">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </span>
+      <div class="sidebar-footer-text">
+        <strong>Soporte técnico</strong>
+        <span>Mesa de ayuda QA</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<header class="delegado-header">
+  <div class="delegado-header-main">
+    <button id="delegado-menu-btn" class="delegado-menu-btn" type="button" aria-expanded="false" aria-controls="delegado-sidebar" aria-label="Abrir menú de navegación">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span class="delegado-menu-btn-rotulo">Menú</span>
+    </button>
+    <div class="header-left"></div>
+    
+    <div class="header-right">
+      <div class="header-periodo-pill" title="Período actual de gestión">
+        <span class="periodo-icon" aria-hidden="true">📅</span>
+        <span class="periodo-texto">{% periodo_cabecera as cabecera_periodo %}{% if cabecera_periodo.0 %}{{ cabecera_periodo.0.nombre }}{% elif cabecera_periodo.1 %}Varios períodos abiertos{% else %}Sin período abierto{% endif %}</span>
+      </div>
+      {% include 'includes/_usuario_nav.html' %}
+    </div>
+  </div>
+</header>

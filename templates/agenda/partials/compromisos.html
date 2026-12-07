@@ -1,0 +1,29 @@
+{% load paginacion %}
+<section id="tracking" class="seguimiento" aria-labelledby="compromisos-titulo">
+<h2 id="compromisos-titulo">Mis compromisos</h2>
+<p class="note">Fecha límite, no fecha de actividad. Los compromisos retirados del Tubo se ven solo en esta pestaña: para el dueño y los roles superiores (delegado, coordinador y administrador).</p>
+<div class="tubo-mesa">
+<div class="tubo-listado"><div class="tubo-table-top"><strong>{{ total }} compromisos</strong><small> · compromiso más antiguo primero</small></div><div class="tubo-scroll">
+<table class="tubo-detalle">
+<caption>Seleccioná un compromiso para ver su ficha con los datos del compromiso y el estado.</caption>
+<thead><tr><th scope="col">N.º / ingreso</th><th scope="col">Compromiso / ítem</th><th scope="col">Contacto</th><th scope="col">Responsable</th><th scope="col">Fecha límite / plazo</th><th scope="col">Estado</th></tr></thead>
+<tbody>{% for compromiso in compromisos %}<tr>
+<td>{{ compromiso.pk }}<small class="tubo-meta">{{ compromiso.creada_en|date:'d-m-Y'|default:'Sin informar' }}</small></td>
+<td><button type="button" class="tubo-select" data-ficha="tubo-compromiso-ficha-{{ compromiso.pk }}" aria-label="Ver ficha de {{ compromiso.codigo }}: {{ compromiso.descripcion }}" aria-controls="tubo-ficha" aria-pressed="false" hidden>{{ compromiso.descripcion }}</button><strong class="tubo-titulo-sin-js">{{ compromiso.descripcion }}</strong><span class="tubo-identidad"><span class="tubo-codigo">{{ compromiso.codigo }}</span> · {{ compromiso.item.nombre }}</span></td>
+<td>{{ compromiso.contacto|default:'Sin informar' }}</td>
+<td><span class="tubo-dato-principal">{{ compromiso.funcionario.get_full_name|default:'Sin informar' }}</span><small class="tubo-meta">{{ compromiso.funcionario.cargo.nombre }}</small></td>
+<td><time datetime="{{ compromiso.fecha_limite|date:'Y-m-d' }}">{{ compromiso.fecha_limite|date:'d-m-Y' }}</time><span class="tubo-meta tubo-plazo {% if compromiso.alerta == 'vencida' %}plazo-vencida{% elif compromiso.alerta == 'por_vencer' %}plazo-por_vencer{% elif compromiso.alerta == 'realizado' %}plazo-realizado{% endif %}">{% if compromiso.alerta == 'vencida' %}Vencida{% elif compromiso.alerta == 'por_vencer' %}Por vencer{% elif compromiso.alerta == 'realizado' %}Realizado{% else %}En plazo{% endif %}</span></td>
+<td><span class="tubo-estado operativo-{{ compromiso.estado }}">{{ compromiso.get_estado_display }}</span>{% if not compromiso.retirado and compromiso.estado != 'realizado' %}{% if es_delegado or globales or compromiso.funcionario_id == request.user.pk %}<form method="post" action="{% url 'agenda:retirar_compromiso' compromiso.pk %}">{% csrf_token %}<button class="btn sec" type="submit">Retirar del Tubo</button></form>{% endif %}{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="6">No hay compromisos en tu alcance todavía.</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% paginador compromisos param="compromiso_pagina" etiqueta="compromisos" %}
+</div>
+<aside id="tubo-ficha" class="tubo-ficha" aria-labelledby="tubo-ficha-titulo" hidden>
+<h3 id="tubo-ficha-titulo">Resumen de compromiso</h3>
+<button type="button" id="tubo-ficha-cerrar" class="btn sec">Cerrar resumen</button>
+<div class="tubo-ficha-contenido" aria-live="polite" aria-atomic="true"></div>
+</aside>
+</div>
+{% for compromiso in compromisos %}<template id="tubo-compromiso-ficha-{{ compromiso.pk }}">{% include 'agenda/partials/tubo_compromiso_ficha.html' %}</template>{% endfor %}
+</section>

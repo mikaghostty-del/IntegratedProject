@@ -1,0 +1,10 @@
+{% if reporte.flujo_cobertura %}
+<td>{{ fila.inscritos }}</td>
+<td class="br-muted">{{ fila.anuladas }}</td>
+{% else %}
+<td>{{ fila.inscritos }}</td>
+<td class="br-ok">{{ fila.validados }}</td>
+<td><strong>{{ fila.entregados }}</strong></td>
+<td class="br-warn">{{ fila.pendientes }}</td>
+<td class="br-muted">{{ fila.anuladas }}</td>
+{% endif %}

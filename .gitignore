@@ -1,0 +1,42 @@
+# Secretos y configuración local
+CREDENCIALES_LOCALES.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bases locales y sus archivos auxiliares
+/backups/
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Entornos y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos subidos y estáticos recopilados (no fuentes)
+/media/
+/staticfiles/
+
+# Archivos locales y herramientas
+.idea/
+.vscode/
+.codegraph/
+*.log
+Thumbs.db
+.DS_Store
+~$*.docx
+
+# Datos generados desde planillas municipales (no se versionan)
+data/organizaciones-comunitarias.csv

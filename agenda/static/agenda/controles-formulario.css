@@ -1,0 +1,44 @@
+.sgr-campo-clave {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  width: 100%;
+}
+
+.sgr-campo-clave > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+button.sgr-visibilidad-clave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button.sgr-visibilidad-clave:hover {
+  opacity: .75;
+}
+
+button.sgr-visibilidad-clave:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+button.sgr-visibilidad-clave .sgr-icono-clave {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  pointer-events: none;
+}

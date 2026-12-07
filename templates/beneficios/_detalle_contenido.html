@@ -1,0 +1,154 @@
+{% comment %} Contenido del detalle de una inscripción (S1-S3).
+   Una sola fuente para la página de detalle y para el panel lateral del listado:
+   el mismo template lo incluye `inscripcion_detalle.html` y lo devuelve la vista
+   cuando el listado pide la parcial. No incluye la navegación ni los avisos
+   flash: la página los hereda de `base.html` y la parcial los antepone en la
+   vista, así el aviso se muestra una sola vez. {% endcomment %}
+<div class="beneficios-detalle" data-beneficios-detalle>
+  <div class="hero beneficios-detalle-cabecera">
+    <div>
+      <span class="tag">Beneficios SGR</span>
+      <h2 id="beneficios-detalle-titulo">{{ inscripcion.codigo }}</h2>
+      <p>{{ inscripcion.festividad }} · {{ inscripcion.delegacion }}</p>
+    </div>
+    <div class="acts">
+      <a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}" data-beneficios-cerrar>Volver al listado</a>
+    </div>
+  </div>
+
+  <div class="card beneficios-detalle-tarjeta">
+    <div class="beneficios-detalle-tarjeta-cabecera">
+      <h3>Persona beneficiaria</h3>
+      <span class="st{% if inscripcion.estado == 'entregada' %} ok{% elif inscripcion.estado == 'anulada' %} no{% elif inscripcion.estado == 'validada' %} wa{% endif %}">{{ inscripcion.estado_visible }}</span>
+    </div>
+    <dl class="beneficios-detalle-datos">
+      <div><dt>Nombre</dt><dd>{{ inscripcion.persona.nombre }}</dd></div>
+      <div><dt>RUT</dt><dd class="mono">{{ rut_visible|default:'—' }}</dd></div>
+      <div><dt>Rango de edad</dt><dd>{{ inscripcion.rango_edad.nombre }}</dd></div>
+      <div><dt>Género</dt><dd>{{ inscripcion.get_genero_display }}</dd></div>
+      <div><dt>Folio de la cartola RSH</dt><dd>{{ inscripcion.folio_rsh }}</dd></div>
+      <div><dt>Tramo RSH</dt><dd>{{ inscripcion.tramo_rsh.nombre }}</dd></div>
+      <div><dt>JJ.VV. o agrupación</dt><dd>{{ inscripcion.agrupacion.nombre }}</dd></div>
+      <div><dt>Teléfono</dt><dd class="mono">{{ inscripcion.telefono }}</dd></div>
+      <div class="beneficios-detalle-dato-largo"><dt>Correo de quien registró</dt><dd>{{ inscripcion.correo }}</dd></div>
+    </dl>
+    {% if not ve_rut_completo %}<p class="note">El RUT completo del menor solo lo ven Administración, el Delegado de esta delegación y quien registró la inscripción.</p>{% endif %}
+  </div>
+
+  <div class="card beneficios-detalle-tarjeta">
+    <h3>Festividad y entrega</h3>
+    <dl class="beneficios-detalle-datos">
+      <div><dt>Festividad</dt><dd>{{ inscripcion.festividad }}</dd></div>
+      <div><dt>Inscripciones</dt><dd>{{ inscripcion.festividad.apertura_inscripcion|date:'d/m/Y' }} al {{ inscripcion.festividad.cierre_inscripcion|date:'d/m/Y' }}</dd></div>
+      <div><dt>Evento</dt><dd>{{ inscripcion.festividad.fecha_evento|date:'d/m/Y' }}</dd></div>
+      <div><dt>Delegación</dt><dd>{{ inscripcion.delegacion }}</dd></div>
+    </dl>
+    {% if inscripcion.cobertura_id %}
+    <p class="beneficios-detalle-aviso" role="note"><strong>Registrada por cobertura.</strong> Validar y entregar el beneficio son tareas del Funcionario fuera del SGR: esta inscripción queda como registro del beneficio.</p>
+    {% endif %}
+    {% if inscripcion.estado == 'anulada' %}
+    <p class="beneficios-detalle-aviso" role="note"><strong>Inscripción anulada.</strong> El proceso se detuvo antes de la entrega.</p>
+    <p class="beneficios-ayuda">Registrada por {{ inscripcion.creado_por.get_full_name }} el {{ inscripcion.creado_en|date:'d/m/Y H:i' }}.</p>
+    {% else %}
+    <ol class="beneficios-pasos" aria-label="Avance del proceso">
+      {% for paso in pasos %}
+      <li class="beneficios-paso{% if paso.hecho %} beneficios-paso-hecho{% elif paso.actual %} beneficios-paso-actual{% endif %}">
+        <span class="beneficios-paso-marca" aria-hidden="true">{% if paso.hecho %}✓{% endif %}</span>
+        <span class="beneficios-paso-texto">
+          <span class="beneficios-paso-nombre">{{ paso.nombre }}</span>
+          <span class="beneficios-paso-estado">{% if paso.hecho %}Completado{% elif paso.actual %}En curso{% else %}Pendiente{% endif %}</span>
+          {% if paso.fecha %}<span class="beneficios-paso-detalle">{{ paso.fecha|date:'d/m/Y H:i' }}{% if paso.responsable %} · {{ paso.responsable }}{% endif %}</span>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </div>
+
+  {% if puede_validar or puede_entregar or puede_anular or puede_desanular %}
+  <div class="card">
+    <h3>Acciones sobre el estado</h3>
+    <div class="acts">
+      {% if puede_validar %}
+      <form method="post" action="{% url 'beneficios:inscripcion_validar' inscripcion.pk %}">
+        {% csrf_token %}
+        <button class="btn" type="submit">Validar</button>
+      </form>
+      {% endif %}
+      {% if puede_entregar %}
+      <form method="post" action="{% url 'beneficios:inscripcion_entregar' inscripcion.pk %}">
+        {% csrf_token %}
+        <button class="btn ok" type="submit">Registrar entrega</button>
+      </form>
+      {% endif %}
+      {% if puede_anular %}
+      <form method="post" action="{% url 'beneficios:inscripcion_anular' inscripcion.pk %}">
+        {% csrf_token %}
+        <button class="btn bad" type="submit">Anular</button>
+      </form>
+      {% endif %}
+      {% if puede_desanular %}
+      <form method="post" action="{% url 'beneficios:inscripcion_desanular' inscripcion.pk %}">
+        {% csrf_token %}
+        <button class="btn sec" type="submit">Volver al estado anterior</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Asignación</h3>
+    {% if inscripcion.cobertura_id %}
+    <p class="note">La inscripción se registró por cobertura: no se asigna a un Funcionario en la ficha. El cierre del Delegado acredita a quien efectivamente inscribió, y validar o entregar ocurren fuera del SGR.</p>
+    {% else %}
+    {% if inscripcion.funcionario_asignado %}
+    <p>Funcionario asignado: {{ inscripcion.funcionario_asignado.get_full_name }}</p>
+    {% if inscripcion.asignado_por %}<p>Asignó: {{ inscripcion.asignado_por.get_full_name }}{% if inscripcion.asignado_en %} el {{ inscripcion.asignado_en|date:'d/m/Y H:i' }}{% endif %}</p>{% endif %}
+    {% else %}
+    <p>Sin asignar</p>
+    {% endif %}
+    {% if form_asignacion %}
+    <form method="post" action="{% url 'beneficios:inscripcion_asignar' inscripcion.pk %}" novalidate>
+      {% csrf_token %}
+      <p class="note">El funcionario debe estar activo y pertenecer a la delegación {{ inscripcion.delegacion.nombre }}. La asignación puede cambiarse mientras no haya entrega registrada.</p>
+      <div class="form">
+        {% for campo in form_asignacion %}
+        <div>
+          <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} *{% endif %}</label>
+          {{ campo }}
+          {% if campo.errors %}<div class="emsg" role="alert">{{ campo.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="acts" style="margin-top:16px">
+        <button class="btn" type="submit">{% if inscripcion.funcionario_asignado_id %}Cambiar asignación{% else %}Asignar{% endif %}</button>
+      </div>
+    </form>
+    {% endif %}
+    {% if inscripcion.asignacion_cierre_id %}
+    <p class="note">Registrada bajo la asignación de cierre de {{ inscripcion.asignacion_cierre.funcionario.get_full_name }} para {{ inscripcion.asignacion_cierre.festividad }}.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Auditoría</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Fecha</th><th>Responsable</th><th>Cambio</th></tr></thead>
+        <tbody>
+        {% for registro in auditorias %}
+          <tr>
+            <td data-label="Fecha">{{ registro.fecha|date:'d/m/Y H:i' }}</td>
+            <td data-label="Responsable">{{ registro.actor.get_full_name|default:'Cuenta eliminada' }}</td>
+            <td data-label="Cambio">{{ registro.estado_anterior }} → {{ registro.estado_nuevo }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="note">Sin cambios de estado registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

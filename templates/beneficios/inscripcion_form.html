@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}">
+<link rel="stylesheet" href="{% static 'beneficios/inscripcion-form.css' %}">
+{% endblock %}
+{% block title %}Inscribir beneficio · SGR{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <span class="tag">Beneficios</span>
+    <h2>Inscribir un menor por festividad</h2>
+    <p>El RUT identifica al menor en el maestro de personas: si ya existe se reutiliza su registro y no se puede inscribir dos veces en la misma festividad, aunque lo intente otra delegación.</p>
+  </div>
+  <div class="acts"><a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}">Ver inscripciones</a></div>
+</div>
+<form method="post" class="beneficios-formulario" novalidate>
+  {% csrf_token %}
+  <header class="beneficios-formulario-cabecera">
+    <div class="beneficios-formulario-encabezado">
+      <h3>Datos de la inscripción</h3>
+      <p class="note">Los campos obligatorios están indicados. El código de la inscripción se genera automáticamente.</p>
+    </div>
+    <a class="beneficios-formulario-ocultar" href="{% url 'beneficios:inscripcion_listado' %}">Ocultar formulario</a>
+  </header>
+  <p class="beneficios-formulario-correo">
+    <span class="beneficios-formulario-correo-etiqueta">Correo de quien registra</span>
+    <span class="beneficios-formulario-correo-valor">{{ actor.email }}</span>
+    <span class="note">Se registra automáticamente desde la cuenta que inscribe.</span>
+  </p>
+  {% if form.non_field_errors %}<div class="banner bad" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="beneficios-bloque" aria-labelledby="inscripcion-bloque-1">
+    <h4 class="beneficios-bloque-titulo" id="inscripcion-bloque-1"><span class="beneficios-bloque-numero" aria-hidden="true">1</span>Festividad y origen</h4>
+    {% if form.cierre %}
+    <p class="note">Registra a los menores bajo su asignación de cierre abierta: la festividad y la delegación salen de esa asignación. La ventana de la festividad, el cupo y el RUT único por festividad se aplican igual que en el alta directa.</p>
+    {% elif actor.rol == 'Funcionario' %}
+    <p class="note">Inscribe en un beneficio vigente para el que está habilitado por su cargo o por persona: la delegación sale del beneficio y el registro queda vinculado a su cobertura. La ventana, el cupo y el RUT único por festividad se aplican igual que en el alta directa.</p>
+    {% endif %}
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--3">
+      {% if form.cierre %}{% include 'beneficios/_campo_inscripcion.html' with campo=form.cierre %}{% endif %}
+      {% if form.festividad %}{% include 'beneficios/_campo_inscripcion.html' with campo=form.festividad %}{% endif %}
+      {% if form.delegacion %}{% include 'beneficios/_campo_inscripcion.html' with campo=form.delegacion %}{% endif %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.agrupacion %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.telefono %}
+    </div>
+  </section>
+  <section class="beneficios-bloque" aria-labelledby="inscripcion-bloque-2">
+    <h4 class="beneficios-bloque-titulo" id="inscripcion-bloque-2"><span class="beneficios-bloque-numero" aria-hidden="true">2</span>Datos del menor</h4>
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--4">
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.rut %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.nombre %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.genero %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.rango_edad %}
+    </div>
+  </section>
+  <section class="beneficios-bloque" aria-labelledby="inscripcion-bloque-3">
+    <h4 class="beneficios-bloque-titulo" id="inscripcion-bloque-3"><span class="beneficios-bloque-numero" aria-hidden="true">3</span>Cartola RSH</h4>
+    <div class="beneficios-bloque-grilla beneficios-bloque-grilla--2">
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.folio_rsh %}
+      {% include 'beneficios/_campo_inscripcion.html' with campo=form.tramo_rsh %}
+    </div>
+  </section>
+  <div class="beneficios-formulario-acciones">
+    <button class="btn" type="submit">Registrar inscripción</button>
+    <a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

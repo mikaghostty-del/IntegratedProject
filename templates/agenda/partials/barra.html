@@ -1,0 +1,2 @@
+{% load agenda_extras %}
+<div class="cum"><div class="track" role="progressbar" aria-label="Cumplimiento del ítem" aria-valuemin="0" aria-valuemax="120" aria-valuenow="{{ fila.porcentaje|entero }}"><i class="fill {{ fila.porcentaje|sem }}" style="width:{{ fila.porcentaje|ancho_cumplimiento }}%"></i></div><span class="txt"><b>{{ fila.porcentaje|entero }}%</b> · {{ fila.avance }}/{{ fila.meta|meta }}</span></div>

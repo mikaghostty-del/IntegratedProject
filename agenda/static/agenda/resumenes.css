@@ -1,0 +1,88 @@
+/* Only the delegation list and detail own this namespace. Theme tokens stay shared. */
+.resumenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.resumenes > * { min-width: 0; }
+.resumenes .resumen-cabecera { display: grid; gap: 8px; }
+.resumenes .resumen-cabecera p { color: var(--muted); font-size: 14px; }
+.resumenes .volver { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+.resumenes .resumen-filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.resumenes .resumen-filtros label { min-width: 0; }
+.resumenes select, .resumenes .btn { min-height: 44px; }
+.resumenes .resumen-periodo { color: var(--muted); font-size: 13px; }
+.resumenes .resumen-calculo { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.resumenes summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 14px;
+  width: fit-content;
+}
+.resumenes .resumen-calculo > div { display: grid; gap: 8px; max-width: 80ch; padding: 8px 0; color: var(--muted); font-size: 14px; }
+.resumenes .resumen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.resumenes .resumen-zona {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.resumenes .resumen-zona:hover { border-color: var(--accent); box-shadow: 0 2px 8px var(--line); }
+.resumenes .resumen-zona header { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.resumenes .resumen-zona h2 { font-size: 23px; overflow-wrap: break-word; }
+.resumenes .resumen-estado { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.resumenes .resumen-cifras { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.resumenes .resumen-cifras p { color: var(--muted); font-size: 13px; }
+.resumenes .resumen-cifras strong { display: block; font-size: 24px; font-weight: 600; color: var(--ink); }
+.resumenes .resumen-estados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.resumenes .resumen-estados > div { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.resumenes dt { color: var(--muted); font-size: 13px; }
+.resumenes dd { margin: 0; font-weight: 600; }
+.resumenes .resumen-zona footer { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 12px; }
+.resumenes .resumen-zona footer > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.resumenes .resumen-etiqueta { color: var(--muted); font-size: 13px; max-width: 24ch; }
+.resumenes .resumen-destino { color: var(--accent); font-weight: 600; font-size: 14px; }
+.resumenes .resumen-vacio { color: var(--muted); font-size: 14px; }
+.resumenes .resumen-global { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.resumenes .resumen-porcentaje { display: flex; align-items: center; gap: 16px; }
+.resumenes .resumen-porcentaje .sem { font-size: 24px; }
+.resumenes section > h2 { margin-bottom: 12px; }
+.resumenes .resumen-cargos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px 24px; }
+.resumenes .resumen-cargo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.resumenes .resumen-cargo p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.resumenes .resumen-tabla { overflow-x: auto; min-width: 0; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.resumenes table { width: 100%; border-collapse: collapse; }
+.resumenes caption { padding: 12px; text-align: left; color: var(--muted); font-size: 13px; }
+.resumenes th, .resumenes td { padding: 12px; border-bottom: 1px solid var(--line); text-align: right; }
+.resumenes th { white-space: normal; text-transform: none; letter-spacing: normal; font-size: 13px; min-width: 100px; }
+.resumenes th:nth-child(-n+2), .resumenes td:nth-child(-n+2) { min-width: 180px; text-align: left; word-break: normal; overflow-wrap: normal; }
+.resumenes :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.resumenes .resumen-tabla:focus-visible { outline-offset: -3px; }
+@media (max-width: 700px) {
+  .resumenes .resumen-filtros { grid-template-columns: minmax(0, 1fr); }
+  .resumenes .resumen-zona { padding: 16px; }
+  .resumenes .resumen-global { padding: 16px; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resumenes .resumen-zona { transition: none; }
+}

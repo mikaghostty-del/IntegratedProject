@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static paginacion %}
+{% block title %}Mis actividades · SGR{% endblock %}
+
+{% block extra_head %}<link rel="stylesheet" href="{% static 'actividades/ingreso.css' %}?v=mis-tubo-1"><link rel="stylesheet" href="{% static 'agenda/delegado_revision.css' %}">{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Funcionario</span><h2>Mis actividades</h2></div>
+    <div class="acts"><a class="btn lt" href="{% url 'actividades:actividad_realizada' %}">+ Registrar actividad</a></div>
+  </div>
+  <p>Para fechas futuras, usa <a href="{% url 'actividades:compromiso_nuevo' %}">Nuevo compromiso</a>. <a href="{% url 'agenda:tubo' %}">Seguir plazos en el Tubo</a>. Solo la evidencia aprobada suma a las metas.</p>
+  <form method="get" class="card" action="{% url 'actividades:mis_actividades' %}">
+    <label for="codigo">Código de la actividad</label>
+    <input id="codigo" name="codigo" value="{{ codigo }}" maxlength="20" placeholder="Código o fragmento de la actividad">
+    <button class="btn" type="submit">Buscar</button>
+    {% if codigo %}<a class="btn sec" href="{% url 'actividades:mis_actividades' %}">Limpiar búsqueda</a>{% endif %}
+  </form>
+  <div class="card">
+    <div class="mis-listado" role="region" aria-label="Mis actividades" tabindex="0">
+      <div class="mis-cabecera" aria-hidden="true">
+        <span>Código</span><span>Fecha</span><span>Ítem</span><span>Descripción</span><span>Estado</span>
+      </div>
+      {% for a in actividades %}
+      <details class="mis-fila">
+        {% comment %} S25/T13: fila compacta estilo El Tubo. La fila visible
+            muestra solo los datos clave (código, fecha, ítem, descripción
+            corta y estado); el clic sobre la fila abre el detalle completo
+            (arqueo T2b) y las acciones. El summary nativo da el mismo
+            comportamiento del Tubo sin JavaScript adicional. {% endcomment %}
+        <summary>
+          <span class="mis-codigo mono">{{ a.codigo }}</span>
+          <span class="mis-fecha"><time datetime="{{ a.fecha|date:'Y-m-d' }}">{{ a.fecha|date:"d-m-Y" }}</time></span>
+          <span class="mis-item">{{ a.item.nombre }}</span>
+          <span class="mis-desc">{{ a.descripcion|truncatechars:80 }}</span>
+          <span class="mis-estado">{% include 'agenda/partials/estado_evidencia.html' with estado=a.evidencia.estado %}</span>
+        </summary>
+        <div class="mis-detalle">
+          {% comment %} T2b: el detalle completo de la propia actividad,
+              sin ocultar campos: el recorte del listado no borra datos. {% endcomment %}
+          {% include "actividades/partials/arqueo_actividad.html" with actividad=a con_contacto=1 con_descripcion=1 %}
+          {% if a.evidencia %}
+            {% if a.correccion_activa %}<p class="mis-nota note">Corrección solicitada · {{ a.correccion_activa.motivo }}{% if a.correccion_activa.estado == 'solicitada' %} · <a href="{% url 'actividades:reenviar_correccion' a.pk %}">Corregir datos y foto</a>{% endif %}</p>{% endif %}
+            {% if a.evidencia.estado == "rechazada" %}<p class="mis-nota note">{{ a.evidencia.observacion }}</p>{% endif %}
+          {% endif %}
+          <div class="mis-acciones">
+            {% if a.evidencia %}
+              <a href="{% url 'actividades:archivo_evidencia' a.evidencia.pk %}" target="_blank" rel="noopener">Ver foto</a>
+              {% if a.evidencia.estado == "rechazada" and not a.correccion_activa %}<a href="{% url 'actividades:corregir' a.evidencia.pk %}">Corregir</a>{% endif %}
+            {% else %}
+              <a href="{% url 'actividades:entregar' a.pk %}">Entregar evidencia</a>
+            {% endif %}
+            <a href="{% url 'actividades:historial_actividad' a.pk %}">Historial</a>
+            {% if a.pk in constancias %}<a href="{% url 'actividades:evidencia_complementaria' a.pk %}">Evidencia complementaria</a>{% endif %}
+          </div>
+        </div>
+      </details>
+      {% empty %}
+      <p class="mis-vacio">{% if codigo %}No hay registros con ese código.{% else %}Sin registros todavía.{% endif %}</p>
+      {% endfor %}
+    </div>
+    {% paginador pagina param="pagina" etiqueta="actividades" %}
+  </div>
+{% endblock %}

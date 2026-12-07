@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felicitaciones y reclamos con filtro · tema claro</title>
+<style>
+  :root{
+    --bg:#F6F2EA; --surface:#FFFDF9; --ink:#1F2A33; --muted:#4A5560; --line:#E2DACB;
+    --accent:#7A1B1E; --action:#7A1B1E; --accent-fg:#FFFFFF;
+    --nav:#7A1B1E; --nav-2:#591314; --soft:#F6E9E7;
+    --focus:#7A1B1E; --control-border:#897A69; --trazo:#897A69;
+    --ok:#166534; --warn:#92400E; --bad:#991B1B;
+    --ok-bg:#DCFCE7; --warn-bg:#FEF3C7; --bad-bg:#FEE2E2;
+    --f-display:Georgia,"Times New Roman",serif;
+    --f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --radio:8px; --radio-chico:6px; --radio-pastilla:99px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+  h1,h2,h3{margin:0;font-family:var(--f-display);line-height:1.15;font-weight:600}
+  p{margin:0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radio-chico)}
+  .salto{position:absolute;left:-9999px;top:0;min-height:44px;background:var(--surface);color:var(--ink);padding:10px 14px;z-index:9}
+  .salto:focus{left:12px;top:12px}
+  .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:900px}
+
+  .lateral{min-width:0;background:var(--nav-2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px 12px;gap:18px}
+  .marca{min-width:0;display:flex;align-items:center;gap:10px;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .escudo{position:relative;width:30px;height:34px;flex:none;background:var(--nav);border:1px solid rgba(255,255,255,.28);clip-path:polygon(50% 0,100% 16%,100% 60%,50% 100%,0 60%,0 16%)}
+  .escudo::after{content:"";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:8px;height:2px;background:#fff;opacity:.85;box-shadow:0 -4px 0 #fff,0 4px 0 #fff}
+  .marca-txt{display:flex;flex-direction:column;line-height:1.2}
+  .marca-txt strong{font-family:var(--f-display);font-size:16px;color:#fff;letter-spacing:.4px}
+  .marca-txt span{font-size:11px;color:rgba(255,255,255,.62)}
+  .grupo{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .grupo h2{font-family:var(--f-body);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;padding:0 8px 4px}
+  .grupo a{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 9px;border-radius:var(--radio-chico);color:rgba(255,255,255,.82);font-size:13.5px;border-left:3px solid transparent}
+  .grupo a:hover{background:rgba(255,255,255,.07);text-decoration:none}
+  .grupo a[aria-current="page"]{background:var(--soft);color:var(--accent);border-left:3px solid var(--accent);font-weight:650}
+  .punto{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+  .lateral-pie{margin-top:auto;font-size:11px;color:rgba(255,255,255,.5);padding:10px 8px 0;border-top:1px solid rgba(255,255,255,.14)}
+
+  .contenido{display:flex;flex-direction:column;min-width:0}
+  .barra-sup{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .busqueda-global{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--control-border);border-radius:var(--radio-chico);padding:7px 10px;color:var(--muted);font-size:13px}
+  .oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .busqueda-global input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font:inherit;font-size:13px;min-height:44px;padding:0}
+  .busqueda-global input::placeholder{color:var(--muted)}
+  .busqueda-global:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+  .busqueda-global input:focus-visible{outline:none}
+  .busqueda-global kbd{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+  .barra-acciones{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+  .campana{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:transparent;color:var(--ink);cursor:pointer}
+  .campana::after{content:"";position:absolute;top:12px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--bad);border:1px solid var(--surface)}
+  .usuario{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:var(--radio-pastilla)}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--nav);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.4px;flex:none}
+  .usuario-txt{display:flex;flex-direction:column;line-height:1.15}
+  .usuario-txt strong{font-size:12.5px;font-weight:650}
+  .usuario-txt span{font-size:10.5px;color:var(--muted)}
+
+  main{padding:22px 24px 32px;display:flex;flex-direction:column;gap:16px}
+  .banner{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--nav-2),var(--nav));color:#fff;border:1px solid var(--line);border-radius:var(--radio);padding:18px 20px 16px}
+  .banner .migas,.banner .sub,.banner .rotulo{color:rgba(255,255,255,.72)}
+  .banner .migas strong,.banner h1{color:#fff}
+  .banner-pie{border-top-color:rgba(255,255,255,.22)}
+  .banner .pastilla{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+  .banner .pastilla.abierta{background:rgba(255,255,255,.14);border-color:var(--ok);color:#EAF7EF}
+  .banner .pastilla .fechas{color:rgba(255,255,255,.85)}
+  .banner::after{background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 62%)}
+  .banner::after{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:230px;background:linear-gradient(135deg,var(--soft),transparent 62%);transform:rotate(-12deg);pointer-events:none}
+  .banner > *{position:relative;z-index:1}
+  .migas{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .migas strong{color:var(--ink);font-weight:600}
+  .banner h1{font-size:30px;letter-spacing:-.01em;margin-top:10px}
+  .banner .sub{font-size:13px;color:var(--muted);margin-top:4px;max-width:82ch}
+  .banner-pie{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .rotulo{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .campo{display:flex;flex-direction:column;gap:4px}
+  .campo label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  select,input[type=search]{background:var(--surface);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--radio-chico);padding:8px 10px;font:inherit;font-size:13px;min-height:44px;min-width:0;max-width:100%}
+  select{appearance:none;padding-right:30px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 20px,calc(100% - 11px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  select.filtrado{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .pastilla{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 11px;border-radius:var(--radio-pastilla);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .pastilla.abierta{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  .pastilla .fechas{font-family:var(--f-mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .boton{font:inherit;font-size:13px;font-weight:650;min-height:44px;padding:8px 14px;border-radius:var(--radio-chico);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .boton.principal{background:var(--action);color:var(--accent-fg);border-color:var(--action)}
+  .boton.principal:hover{background:var(--nav-2)}
+  .boton.secundario{background:transparent;color:var(--ink);border-color:var(--control-border)}
+  .boton.secundario:hover{background:var(--soft)}
+  .boton.chico{min-height:44px;font-size:12px;padding:6px 11px}
+  .boton.secundario.peligro{color:var(--bad);border-color:var(--bad)}
+  .boton.secundario.peligro:hover{background:var(--bad-bg)}
+  .boton.fantasma{background:transparent;color:var(--accent);border-color:transparent;padding:6px 8px;min-height:44px;font-weight:600}
+  .filtros{margin-left:auto;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+
+  .disposicion{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:14px;align-items:start}
+  .disposicion > *{min-width:0}
+  .tarjeta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radio);padding:16px 18px}
+  .barra-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:2px}
+  .barra-filtros .busqueda-lista{flex:1;min-width:180px;display:flex;align-items:center;gap:8px}
+  .chip-filtro{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:5px 6px 5px 11px;border-radius:var(--radio-pastilla);border:1px solid var(--accent);background:var(--soft);color:var(--ink)}
+  .chip-filtro button{background:transparent;border:none;color:var(--accent);font:inherit;font-size:15px;line-height:1;cursor:pointer;padding:6px 8px;min-height:44px;min-width:32px}
+  .resumen-filtro{font-size:12px;color:var(--muted);margin:10px 0 4px}
+  .resumen-filtro b{color:var(--ink)}
+
+  .tabla-marco{overflow-x:auto;margin:0 -18px;padding:0 18px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:660px}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);background:transparent}
+  td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:var(--soft)}
+  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .num{min-width:96px}
+  .etiqueta{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radio-pastilla);border:1px solid transparent;white-space:nowrap;display:inline-block}
+  .etiqueta.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .etiqueta.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+  .etiqueta.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+  .etiqueta.neutra{background:var(--soft);color:var(--ink);border-color:var(--line)}
+  .puntaje{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:650}
+  .puntaje.suma{color:var(--ok)}
+  .puntaje.resta{color:var(--bad)}
+  .paginacion{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;margin-top:2px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .paginacion .paginas{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .paginacion a,.paginacion span.pagina{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 10px;border-radius:var(--radio-chico);border:1px solid var(--line);color:var(--ink);font-size:12.5px}
+  .paginacion span.pagina.actual{background:var(--action);border-color:var(--action);color:var(--accent-fg);font-weight:700}
+  .paginacion a:hover{background:var(--soft);text-decoration:none}
+  .paginacion .url{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);width:100%;overflow-wrap:anywhere;word-break:break-word}
+
+  .lateral-der{display:flex;flex-direction:column;gap:12px}
+  .lateral-der h2{font-size:15px;margin-bottom:6px}
+  .lateral-der .nota{font-size:12px;color:var(--muted);line-height:1.45}
+  .marcador{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px}
+  .marcador b{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
+  .marcador span{font-size:12px;color:var(--muted)}
+  .riel{height:6px;border-radius:var(--radio-pastilla);background:var(--line);overflow:hidden;margin-top:6px}
+  .relleno{height:100%;border-radius:var(--radio-pastilla);background:var(--warn)}
+  .lista-datos{margin:8px 0 0;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:12px}
+  .lista-datos dt{color:var(--muted)}
+  .lista-datos dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:650}
+  .separador{height:1px;background:var(--line);margin:12px 0}
+  .trimestre{border:1px solid var(--warn);background:var(--warn-bg);border-radius:var(--radio-chico);padding:9px 11px;font-size:12px;line-height:1.45;color:var(--ink)}
+  .trimestre b{color:var(--warn);display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+  .trimestre .fechas{font-family:var(--f-mono);font-size:11.5px;font-variant-numeric:tabular-nums;display:block;margin-top:3px}
+  .enlace-meta{display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radio-chico);margin-top:8px}
+  .enlace-meta .flecha{margin-left:auto;color:var(--accent)}
+  .lectura{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:10px}
+  .lectura::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-top:5px}
+
+  .pie-pagina{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;border-top:1px solid var(--line);background:var(--surface);font-size:11px;color:var(--muted);margin-top:auto}
+  .pie-pagina .estado-servidor{display:inline-flex;align-items:center;gap:6px}
+  .pie-pagina .estado-servidor::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  .pie-pagina nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+  .pie-pagina a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0;font-size:11px;color:var(--muted)}
+
+  @media (max-width:1180px){
+    .disposicion{grid-template-columns:1fr}
+    .lateral-der{flex-direction:row;flex-wrap:wrap}
+    .lateral-der > *{flex:1 1 240px;min-width:0}
+  }
+  @media (max-width:1100px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .lateral{min-width:0;border-right:none;border-bottom:1px solid var(--line)}
+    .marca{min-width:0}
+    .grupos{display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0;overflow:visible}
+    .grupo{min-width:0}
+    .grupo h2{width:100%}
+    .grupo a{white-space:nowrap}
+    .barra-sup{flex-wrap:wrap}
+    .barra-acciones{margin-left:0;flex-wrap:wrap;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido principal</a>
+<div class="app">
+
+  <aside class="lateral" aria-label="Navegación principal">
+    <div class="marca">
+      <div class="escudo" aria-hidden="true"></div>
+      <div class="marca-txt"><strong>SGR</strong><span>Sistema de Requerimientos</span></div>
+    </div>
+    <div class="grupos">
+      <div class="grupo">
+        <h2 id="g-principal">Principal</h2>
+        <nav aria-labelledby="g-principal">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Inicio y resumen</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Agenda</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-operacion">Operación y actividades</h2>
+        <nav aria-labelledby="g-operacion">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Revisión</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Asignar actividad</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-equipo">Equipo y metas</h2>
+        <nav aria-labelledby="g-equipo">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Organizaciones comunitarias</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Funcionarios</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Metas y asignaciones</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-reconocimientos">Reconocimientos</h2>
+        <nav aria-labelledby="g-reconocimientos">
+          <a href="#" aria-current="page"><span class="punto" aria-hidden="true"></span>Felicitaciones y reclamos</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-auditoria">Auditoría y sistema</h2>
+        <nav aria-labelledby="g-auditoria">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Historial de cambios</a>
+        </nav>
+      </div>
+    </div>
+    <div class="lateral-pie">v5.4.1 · entorno sintético</div>
+  </aside>
+
+  <div class="contenido">
+    <header class="barra-sup">
+      <div class="busqueda-global" role="search">
+        <label for="buscar-global" class="oculto">Buscar actividad, funcionario o meta</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="buscar-global" type="search" placeholder="Buscar actividad, funcionario o meta…" autocomplete="off">
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </div>
+      <div class="barra-acciones">
+        <button class="campana" type="button" aria-label="Notificaciones, 1 sin leer"></button>
+        <div class="usuario">
+          <span class="avatar" aria-hidden="true">DA</span>
+          <span class="usuario-txt"><strong>Delegado Aurora</strong><span>Delegación activa</span></span>
+        </div>
+        <a class="boton secundario chico" href="#">Mi perfil</a>
+        <button class="boton secundario chico" type="button">Salir</button>
+      </div>
+    </header>
+
+    <main id="principal">
+      <section class="banner" aria-labelledby="titulo-pantalla">
+        <div class="migas">
+          <span>Delegado</span><span aria-hidden="true">·</span>
+          <span>Delegación Aurora (sintética)</span><span aria-hidden="true">·</span>
+          <strong>Felicitaciones y reclamos</strong>
+        </div>
+        <h1 id="titulo-pantalla">Felicitaciones y reclamos</h1>
+        <p class="sub">Registros personales de la delegación. El filtro por funcionario acota lo que ya podés ver; no cambia quién puede consultar.</p>
+        <div class="banner-pie">
+          <div class="campo">
+            <span class="rotulo">Período de evaluación</span>
+            <span class="pastilla abierta"><b>Período abierto</b><span class="fechas">05-11-2026 → 13-12-2026</span></span>
+          </div>
+          <div class="campo">
+            <span class="rotulo">Alcance de lectura</span>
+            <span class="pastilla"><b>Delegación Aurora</b><span class="fechas">3 funcionarios</span></span>
+          </div>
+          <div class="filtros">
+            <button class="boton principal" type="button">Registrar felicitación o reclamo</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="disposicion">
+        <section class="tarjeta" aria-labelledby="lista-titulo">
+          <h2 id="lista-titulo" style="font-size:17px;margin-bottom:10px">Registros del período</h2>
+
+          <form class="barra-filtros" role="search" aria-label="Filtrar registros">
+            <div class="campo busqueda-lista">
+              <label for="q">Buscar en asunto o texto</label>
+              <input id="q" type="search" placeholder="Ej: mediación, demora, informe…" value="">
+            </div>
+            <div class="campo">
+              <label for="funcionario">Funcionario</label>
+              <select id="funcionario" class="filtrado">
+                <option>Ana Sintética</option>
+                <option>Bruno Sintético</option>
+                <option>Carla Sintética</option>
+                <option value="">Todos los funcionarios</option>
+              </select>
+            </div>
+            <button class="boton secundario" type="button">Buscar</button>
+            <button class="boton secundario" type="button">Limpiar</button>
+          </form>
+
+          <div class="resumen-filtro">
+            <span class="chip-filtro">Ana Sintética<button type="button" aria-label="Quitar el filtro de funcionario">×</button></span>
+            <span> · <b>26 registros</b> en 2 páginas · período conservado al buscar y paginar</span>
+          </div>
+
+          <div class="tabla-marco">
+            <table>
+              <caption class="resumen-filtro" style="text-align:left">Registros de Ana Sintética en el período abierto, ordenados del más reciente al más antiguo.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Asunto</th>
+                  <th scope="col">Funcionario</th>
+                  <th scope="col">Puntaje</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">15-11-2026</td>
+                  <td><span class="etiqueta bad">Reclamo</span></td>
+                  <td>Demora en la respuesta a la organización Los Aromos</td>
+                  <td>Ana Sintética</td>
+                  <td class="puntaje resta">−30</td>
+                  <td><button class="boton secundario chico" type="button">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="num">13-11-2026</td>
+                  <td><span class="etiqueta ok">Felicitación</span></td>
+                  <td>Mediación vecinal resuelta sin escalar a instancia mayor</td>
+                  <td>Ana Sintética</td>
+                  <td class="puntaje suma">+10</td>
+                  <td><button class="boton secundario chico" type="button">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="num">08-11-2026</td>
+                  <td><span class="etiqueta ok">Felicitación</span></td>
+                  <td>Acompañamiento en reunión de comité de seguridad</td>
+                  <td>Ana Sintética</td>
+                  <td class="puntaje suma">+10</td>
+                  <td><button class="boton secundario chico" type="button">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="num">06-11-2026</td>
+                  <td><span class="etiqueta ok">Felicitación</span></td>
+                  <td>Informe de visita entregado antes del plazo acordado</td>
+                  <td>Ana Sintética</td>
+                  <td class="puntaje suma">+10</td>
+                  <td><button class="boton secundario chico" type="button">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="num">05-11-2026</td>
+                  <td><span class="etiqueta bad">Reclamo</span></td>
+                  <td>Registro incompleto de la visita a terreno</td>
+                  <td>Ana Sintética</td>
+                  <td class="puntaje resta">−30</td>
+                  <td><button class="boton secundario chico" type="button">Ver</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="paginacion" aria-label="Paginación de registros">
+            <span>Mostrando 1–25 de 26</span>
+            <span class="paginas">
+              <span class="pagina actual" aria-current="page">1</span>
+              <a href="#">2</a>
+              <a href="#">Siguiente</a>
+            </span>
+            <span class="url">/felicitaciones-reclamos/?funcionario=3&amp;periodo=1&amp;q=&amp;page=2</span>
+          </nav>
+        </section>
+
+        <aside class="lateral-der" aria-label="Contexto de la persona">
+          <section class="tarjeta" aria-labelledby="puntaje-titulo">
+            <h2 id="puntaje-titulo">Puntaje del trimestre</h2>
+            <div class="marcador"><b>0</b><span>/ 120</span></div>
+            <div class="riel"><div class="relleno" style="width:0%"></div></div>
+            <dl class="lista-datos">
+              <dt>Felicitaciones +10</dt><dd>+30</dd>
+              <dt>Reclamos −30</dt><dd>−60</dd>
+              <dt>Respaldos privados</dt><dd>2</dd>
+            </dl>
+            <p class="nota" style="margin-top:8px">Tope inferior 0: el puntaje no baja de cero.</p>
+          </section>
+          <section class="tarjeta" aria-labelledby="contexto-titulo">
+            <h2 id="contexto-titulo">Contexto</h2>
+            <dl class="lista-datos">
+              <dt>Período de evaluación</dt><dd>05-11 → 13-12</dd>
+              <dt>Trimestre calendario</dt><dd>4º · 01-10 → 31-12</dd>
+            </dl>
+            <p class="nota" style="margin-top:8px">Dos escalas distintas; no se convierten entre sí.</p>
+            <a class="enlace-meta" href="#"><span>Metas del período</span><span class="flecha" aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="pie-pagina">
+      <span class="estado-servidor">Servidor en línea · v5.4.1</span>
+      <span>Ilustre Municipalidad de La Serena · Sistema de Gestión de Requerimientos y Metas</span>
+      <nav aria-label="Enlaces institucionales">
+        <a href="#">Manual de pautas</a>
+        <a href="#">Normativa de cumplimiento</a>
+        <a href="#">Delegación Municipal Aurora</a>
+      </nav>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

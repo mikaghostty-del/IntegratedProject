@@ -1,0 +1,18 @@
+{# Cargo: Coordinador. Supervisa todas las delegaciones; define metas. #}
+{% with route=request.resolver_match.view_name|default:'' %}
+<nav class="nav" id="nav-principal" aria-label="Navegación principal">
+  <a class="brand" href="{% url 'cuentas:inicio' %}">{% include "includes/_marca.html" %}<small>Coordinación</small></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-principal" data-nav-toggle>Menú</button>
+  <a class="l{% if route == 'agenda:delegaciones' %} on{% endif %}" href="{% url 'agenda:delegaciones' %}"{% if route == 'agenda:delegaciones' %} aria-current="page"{% endif %}>Tablero</a>
+  <a class="l{% if 'organizacion:delegacion_' in route %} on{% endif %}" href="{% url 'organizacion:delegacion_list' %}"{% if 'organizacion:delegacion_' in route %} aria-current="page"{% endif %}>Delegaciones</a>
+  <a class="l{% if 'organizacion:comunitaria_' in route %} on{% endif %}" href="{% url 'organizacion:comunitaria_list' %}"{% if 'organizacion:comunitaria_' in route %} aria-current="page"{% endif %}>Organizaciones comunitarias</a>
+  <a class="l{% if 'organizacion:felicitacion_reclamo_' in route %} on{% endif %}" href="{% url 'organizacion:felicitacion_reclamo_list' %}"{% if 'organizacion:felicitacion_reclamo_' in route %} aria-current="page"{% endif %}>Felicitaciones y reclamos</a>
+  <a class="l{% if 'beneficios:' in route %} on{% endif %}" href="{% url 'beneficios:inscripcion_listado' %}"{% if 'beneficios:' in route %} aria-current="page"{% endif %}>Beneficios</a>
+  <a class="l{% if route == 'cuentas:delegados_list' %} on{% endif %}" href="{% url 'cuentas:delegados_list' %}"{% if route == 'cuentas:delegados_list' %} aria-current="page"{% endif %}>Delegados</a>
+  <a class="l{% if route == 'cuentas:ausencias_list' %} on{% endif %}" href="{% url 'cuentas:ausencias_list' %}"{% if route == 'cuentas:ausencias_list' %} aria-current="page"{% endif %}>Ausencias</a>
+  <a class="l" href="#">Informes</a>
+  <a class="l" href="#">Alertas</a>
+  <a class="l{% if route == 'agenda:tubo' %} on{% endif %}" href="{% url 'agenda:tubo' %}"{% if route == 'agenda:tubo' %} aria-current="page"{% endif %}>Agenda</a>
+  {% include "includes/_usuario_nav.html" %}
+</nav>
+{% endwith %}

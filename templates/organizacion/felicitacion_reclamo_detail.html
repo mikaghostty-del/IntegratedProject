@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Detalle · SGR{% endblock %}
+{% block content %}
+<p><a class="btn sec" href="{{ volver }}">Volver al listado</a></p>
+<div class="hero"><div><span class="tag">Organización</span><h2>{{ registro.asunto }}</h2></div></div>
+<div class="card"><p>Tipo: {{ registro.get_tipo_display }}</p><p>Fecha: {{ registro.fecha|date:'d/m/Y' }}</p><p>Delegación: {{ registro.delegacion.nombre }}</p><p>Funcionario: {% if registro.funcionario %}{{ registro.funcionario.get_full_name }}{% else %}Sin funcionario asignado{% endif %}</p>{% if registro.tipo == 'reclamo' %}<p>Motivo: Mala atención del funcionario</p>{% endif %}<p>Procedencia: {{ registro.procedencia }}</p><p>Descripción: {{ registro.descripcion|linebreaksbr }}</p><p>Respaldo formal: {% if registro.respaldo %}<a href="{% url 'organizacion:felicitacion_reclamo_respaldo' registro.pk %}">Ver respaldo adjunto</a>{% else %}Sin respaldo adjunto{% endif %}</p><p>Registrado por: {{ registro.creado_por }}</p><p>Registrado el: {{ registro.creado_en }}</p><a class="btn sec" href="{% url 'organizacion:felicitacion_reclamo_list' %}">Volver</a></div>
+{% endblock %}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGR · Landing institucional sereno</title>
+<style>
+  :root{
+    --bg:#F6F2EA; --surface:#FFFDF9; --ink:#1F2A33; --muted:#4A5560;
+    --line:#E2DACB; --accent:#7A1B1E; --action:#7A1B1E; --nav:#7A1B1E;
+    --nav-2:#591314; --soft:#F6E9E7; --focus:#7A1B1E; --marca:#B81428;
+    --f-display:Georgia,'Times New Roman',serif;
+    --f-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --r-sm:4px; --r-md:8px; --r-lg:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .rule{border-top:1px solid var(--line)}
+
+  .franja{background:var(--nav);color:#F6E9E7;font-size:12.5px;letter-spacing:.3px}
+  .franja .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:16px;flex-wrap:wrap}
+
+  header.nav{background:var(--surface);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .marca svg{display:block}
+  .marca-txt{display:flex;flex-direction:column;line-height:1.15}
+  .marca-txt strong{font-family:var(--f-display);font-size:21px;font-weight:600;letter-spacing:.5px}
+  .marca-txt span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}
+  .nav-acc{display:flex;align-items:center;gap:14px}
+  .tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--muted);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:6px;background:var(--action);color:#fff;font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background .15s ease}
+  .btn:hover{background:var(--nav-2)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--soft);color:var(--ink)}
+
+  .hero{padding:80px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+  .kicker{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:600;margin:0 0 18px}
+  h1{font-family:var(--f-display);font-weight:500;font-size:46px;line-height:1.15;margin:0;max-width:16ch}
+  .lead{font-size:17px;line-height:1.65;color:var(--muted);margin:22px 0 0;max-width:46ch}
+  .cta{display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap}
+  .link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 1px 0 rgba(31,42,51,.04)}
+  .panel-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .dot{width:8px;height:8px;border-radius:99px;background:#D9CFBE}
+  .panel-top span{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-left:4px}
+  .panel-body{padding:6px 0}
+  .fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .fila:last-child{border-bottom:0}
+  .fila b{font-family:var(--f-display);font-size:16px;font-weight:600}
+  .fila i{font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--accent)}
+
+  section{padding:72px 0}
+  .eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600;margin:0 0 10px}
+  h2{font-family:var(--f-display);font-size:30px;font-weight:500;line-height:1.25;margin:0 0 10px;max-width:24ch}
+  .sub{color:var(--muted);font-size:16px;max-width:62ch;margin:0}
+
+  .objetivo{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .obj-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+  .obj-txt{font-family:var(--f-display);font-size:24px;line-height:1.5;margin:0;color:var(--ink)}
+
+  .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:26px 24px}
+  .card .num{font-family:var(--f-display);font-size:13px;color:var(--accent);font-weight:600;letter-spacing:1px}
+  .card h3{font-size:16px;margin:12px 0 8px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+
+  .tabla{border-top:1px solid var(--line);margin-top:36px}
+  .tfila{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .tfila b{font-family:var(--f-display);font-size:18px;font-weight:600}
+  .tfila span{color:var(--muted);font-size:14px}
+
+  footer{background:var(--nav);color:#F6E9E7;padding:56px 0 34px;margin-top:24px}
+  footer .mision{font-family:var(--f-display);font-size:19px;line-height:1.6;max-width:62ch;margin:0 0 34px;color:#FBF2F1}
+  footer .linea{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#E9CFCE;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+
+  @media (max-width:900px){
+    .hero-grid,.obj-grid{grid-template-columns:1fr;gap:36px}
+    h1{font-size:34px;max-width:none}
+    .tres{grid-template-columns:1fr}
+    .tfila{grid-template-columns:1fr;gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="franja"><div class="wrap"><span>Ilustre Municipalidad de La Serena</span><span>Dirección de Delegaciones Municipales</span></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#">
+      <svg viewBox="0 0 52 52" width="44" height="44" aria-hidden="true" focusable="false">
+        <g transform="translate(0,2)">
+          <path d="M 10 4 H 42 V 32 C 42 46, 10 46, 10 32 Z" fill="none" stroke="#B81428" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M 15 36 V 23 H 19 V 20 H 23 V 23 H 29 V 18 H 33 V 23 H 37 V 36" fill="none" stroke="#B81428" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 23 36 V 29 C 23 27, 29 27, 29 29 V 36" fill="none" stroke="#B81428" stroke-width="1.8"/>
+        </g>
+      </svg>
+      <span class="marca-txt"><strong>SGR</strong><span>Gestión de Resultados</span></span>
+    </a>
+    <div class="nav-acc">
+      <a class="tema" href="#" aria-label="Cambiar tema">◐</a>
+      <a class="btn" href="#">Ingresar</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Sistema de Gestión de Resultados</p>
+      <h1>La gestión municipal, con la cercanía de cada territorio.</h1>
+      <p class="lead">Registro, verificación y medición del trabajo de funcionarios y delegaciones, en un solo sistema. Cada actividad deja evidencia; cada evidencia se convierte en indicador.</p>
+      <div class="cta">
+        <a class="btn" href="#">Ingresar al sistema</a>
+        <a class="link" href="#delegaciones">Ver las seis delegaciones</a>
+      </div>
+    </div>
+
+    <div class="panel" role="img" aria-label="Resumen del sistema: delegaciones, funcionarios e indicadores">
+      <div class="panel-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Panel de gestión</span></div>
+      <div class="panel-body">
+        <div class="fila"><b>Delegaciones</b><i>6 unidades</i></div>
+        <div class="fila"><b>Metas activas</b><i>por período</i></div>
+        <div class="fila"><b>Actividades</b><i>con evidencia</i></div>
+        <div class="fila"><b>Cumplimiento</b><span class="pill">Tope 120%</span></div>
+        <div class="fila"><b>Indicadores</b><i>por delegación</i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="objetivo">
+  <div class="wrap obj-grid">
+    <div>
+      <p class="eyebrow">Objetivo del sistema</p>
+      <p style="margin:0;color:var(--muted);font-size:13px">Acuerdo institucional</p>
+    </div>
+    <p class="obj-txt">Centralizar el registro, seguimiento, verificación y medición de la gestión de funcionarios y delegaciones, generando indicadores que apoyen el control operativo y la toma de decisiones.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Tres pasos entre la actividad y el indicador.</h2>
+    <div class="tres">
+      <div class="card"><div class="num">01</div><h3>Registrar</h3><p>El funcionario declara la actividad contra la meta del período, con fecha, cupo diario y evidencia adjunta.</p></div>
+      <div class="card"><div class="num">02</div><h3>Verificar</h3><p>El Delegado revisa la evidencia en la mesa de trabajo y observa o aprueba con trazabilidad completa.</p></div>
+      <div class="card"><div class="num">03</div><h3>Medir</h3><p>El Coordinador consolida indicadores por delegación, con alertas de cumplimiento y cierre semanal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="objetivo" id="delegaciones">
+  <div class="wrap">
+    <p class="eyebrow">Cobertura territorial</p>
+    <h2>Seis delegaciones, cada una con su énfasis.</h2>
+    <p class="sub">Un mismo sistema para realidades territoriales distintas: turismo costero, atención urbana, participación vecinal y ruralidad.</p>
+    <div class="tabla">
+      <div class="tfila"><b>Avenida del Mar</b><span>Coordinación estacional, espacios públicos y turismo</span></div>
+      <div class="tfila"><b>Centro</b><span>Atención territorial y convivencia urbana</span></div>
+      <div class="tfila"><b>La Antena</b><span>Participación vecinal y apoyo comunitario</span></div>
+      <div class="tfila"><b>Las Compañías</b><span>Gestión comunitaria y articulación con organizaciones</span></div>
+      <div class="tfila"><b>La Pampa</b><span>Asistencia social y orientación de subsidios</span></div>
+      <div class="tfila"><b>Rural</b><span>Acercamiento de servicios y conectividad territorial</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="mision">"Entregar a la comunidad un servicio cercano, oportuno y de calidad, promoviendo la participación ciudadana y el desarrollo de la comuna."</p>
+    <div class="linea">
+      <span>© 2026 Ilustre Municipalidad de La Serena</span>
+      <span>Sistema de Gestión de Resultados · SGR</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

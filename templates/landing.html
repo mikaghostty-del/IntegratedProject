@@ -1,0 +1,138 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-cl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SGR · Sistema de Gestión de Requerimientos de la Ilustre Municipalidad de La Serena: registro, verificación y medición de la gestión de funcionarios y delegaciones.">
+    <link rel="icon" type="image/svg+xml" href="{% static 'agenda/brand/favicon.svg' %}">
+    <script>(function(){var t="claro";try{t=localStorage.getItem("sgr-tema")||"claro"}catch(e){}document.documentElement.setAttribute("data-theme",t==="oscuro"?"oscuro":"claro")})();</script>
+    <title>SGR · Sistema de Gestión de Requerimientos — Municipalidad de La Serena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'agenda/base.css' %}?v=nav-movil-4">
+    <link rel="stylesheet" href="{% static 'agenda/landing.css' %}?v=landing-2">
+    <link rel="stylesheet" href="{% static 'agenda/tema.css' %}?v=nav-movil-3">
+    <script src="{% static 'agenda/tema.js' %}?v=nav-movil-3" defer></script>
+</head>
+<body>
+
+<div class="lp-franja">
+    <div class="lp-wrap">
+        <span>Ilustre Municipalidad de La Serena</span>
+        <span>Dirección de Delegaciones Municipales</span>
+    </div>
+</div>
+
+<nav class="lp-nav">
+    <div class="lp-wrap">
+        <a class="lp-marca" href="{% url 'landing' %}">
+            <svg viewBox="0 0 52 52" width="44" height="44" aria-hidden="true" focusable="false">
+                <g transform="translate(0,2)">
+                    <path d="M 10 4 H 42 V 32 C 42 46, 10 46, 10 32 Z" fill="none" stroke="#B81428" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M 15 36 V 23 H 19 V 20 H 23 V 23 H 29 V 18 H 33 V 23 H 37 V 36" fill="none" stroke="#B81428" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M 23 36 V 29 C 23 27, 29 27, 29 29 V 36" fill="none" stroke="#B81428" stroke-width="1.8"/>
+                </g>
+            </svg>
+            <span class="lp-marca-txt">
+                <strong>SGR</strong>
+                <span>Sistema de Gestión de Requerimientos</span>
+            </span>
+        </a>
+        <div class="lp-acc">
+            {% include "includes/_tema.html" %}
+            <a href="{% url 'cuentas:login' %}" class="lp-btn">Ingresar</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="lp-wrap lp-hero-grid">
+        <div>
+            <p class="lp-kicker">Sistema de Gestión de Requerimientos</p>
+            <h1>La gestión municipal, con la cercanía de cada territorio.</h1>
+            <p class="lp-lead">Registro, verificación y medición del trabajo de funcionarios y delegaciones, en un solo sistema. Cada actividad deja evidencia; cada evidencia se convierte en indicador.</p>
+            <div class="lp-cta">
+                <a href="{% url 'cuentas:login' %}" class="lp-btn">Ingresar al sistema</a>
+                <a href="#delegaciones" class="lp-link">Ver las seis delegaciones</a>
+            </div>
+        </div>
+
+        <div class="lp-panel" role="img" aria-label="Resumen del sistema: delegaciones, metas activas, actividades con evidencia e indicadores por delegación">
+            <div class="lp-panel-top">
+                <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
+                <span>Panel de gestión</span>
+            </div>
+            <div class="lp-panel-body">
+                <div class="lp-fila"><b>Delegaciones</b><i>6 unidades</i></div>
+                <div class="lp-fila"><b>Metas activas</b><i>por período</i></div>
+                <div class="lp-fila"><b>Actividades</b><i>con evidencia</i></div>
+                <div class="lp-fila"><b>Cumplimiento</b><span class="lp-pill">Tope 120%</span></div>
+                <div class="lp-fila"><b>Indicadores</b><i>por delegación</i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-seccion lp-borde" id="objetivo">
+    <div class="lp-wrap lp-obj-grid">
+        <div>
+            <p class="lp-eyebrow">Objetivo del sistema</p>
+            <p class="lp-obj-nota">Acuerdo institucional</p>
+        </div>
+        <p class="lp-obj-txt">Centralizar el registro, seguimiento, verificación y medición de la gestión de funcionarios y delegaciones, generando indicadores que apoyen el control operativo y la toma de decisiones.</p>
+    </div>
+</section>
+
+<section class="lp-seccion">
+    <div class="lp-wrap">
+        <p class="lp-eyebrow">Cómo funciona</p>
+        <h2 class="lp-h2">Tres pasos entre la actividad y el indicador.</h2>
+        <div class="lp-tres">
+            <div class="lp-card">
+                <div class="lp-num">01</div>
+                <h3>Registrar</h3>
+                <p>El funcionario declara la actividad contra la meta del período, con fecha, cupo diario y evidencia adjunta.</p>
+            </div>
+            <div class="lp-card">
+                <div class="lp-num">02</div>
+                <h3>Verificar</h3>
+                <p>El Delegado revisa la evidencia en la mesa de trabajo y observa o aprueba con trazabilidad completa.</p>
+            </div>
+            <div class="lp-card">
+                <div class="lp-num">03</div>
+                <h3>Medir</h3>
+                <p>El Coordinador consolida indicadores por delegación, con alertas de cumplimiento y cierre semanal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-seccion lp-borde" id="delegaciones">
+    <div class="lp-wrap">
+        <p class="lp-eyebrow">Cobertura territorial</p>
+        <h2 class="lp-h2">Seis delegaciones, cada una con su énfasis.</h2>
+        <p class="lp-sub">Un mismo sistema para realidades territoriales distintas: turismo costero, atención urbana, participación vecinal y ruralidad.</p>
+        <div class="lp-tabla">
+            <div class="lp-tfila"><b>Avenida del Mar</b><span>Coordinación estacional, espacios públicos y turismo</span></div>
+            <div class="lp-tfila"><b>Centro</b><span>Atención territorial y convivencia urbana</span></div>
+            <div class="lp-tfila"><b>La Antena</b><span>Participación vecinal y apoyo comunitario</span></div>
+            <div class="lp-tfila"><b>Las Compañías</b><span>Gestión comunitaria y articulación con organizaciones</span></div>
+            <div class="lp-tfila"><b>La Pampa</b><span>Asistencia social y orientación de subsidios</span></div>
+            <div class="lp-tfila"><b>Rural</b><span>Acercamiento de servicios y conectividad territorial</span></div>
+        </div>
+    </div>
+</section>
+
+<footer class="lp-foot">
+    <div class="lp-wrap">
+        <p class="lp-mision">"Entregar a la comunidad un servicio cercano, oportuno y de calidad, promoviendo la participación ciudadana y el desarrollo de la comuna."</p>
+        <div class="lp-foot-linea">
+            <span>&copy; 2026 Ilustre Municipalidad de La Serena</span>
+            <span>Sistema de Gestión de Requerimientos · SGR</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

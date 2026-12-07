@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if compromiso_separado %}Nuevo compromiso{% else %}Ingresar solicitud futura{% endif %} · SGR{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'agenda/ui-components.css' %}?v=ui-2">
+  {% if compromiso_separado %}
+  {% comment %} T2, S5: la entrada de compromiso comparte el diseño guiado del
+  ingreso de actividad (cabecera con migaja, cupo, tarjetas, resumen). {% endcomment %}
+  <link rel="stylesheet" href="{% static 'actividades/ingreso.css' %}">
+  <script src="{% static 'actividades/ingreso.js' %}" defer></script>
+  <script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+  {% else %}
+  <script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+{% if compromiso_separado %}
+  {% if not compromiso_propio %}{% include "actividades/partials/_asignar_nav.html" with modo="solicitud" %}{% endif %}
+  {% for mensaje in messages %}
+    <p class="banner" role="status">{{ mensaje }}</p>
+  {% endfor %}
+
+  <section class="ingreso" aria-labelledby="ingreso-titulo">
+    <header class="ingreso-cabecera">
+      <div>
+        {% if compromiso_propio %}<nav class="ingreso-miga" aria-label="Ruta de la sección">
+          <a href="{% url 'agenda:tubo' %}">El Tubo</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Nuevo compromiso</span>
+        </nav>{% endif %}
+        <h1 id="ingreso-titulo">Nuevo compromiso</h1>
+        <p>Ingresa un compromiso para seguimiento en El Tubo. No registra una actividad realizada.{% if compromiso_propio %} Para lo ya cumplido, usa <a href="{% url 'actividades:actividad_realizada' %}">Registrar actividad realizada</a>.{% endif %}</p>
+      </div>
+      <p class="ingreso-cupo" id="ingreso-cupo">
+        <span class="ingreso-cupo-titulo">Cupo diario</span>
+        <span class="ingreso-cupo-valor">{{ cupo.restantes }} de {{ cupo.limite }} disponibles</span>
+        <small class="ingreso-cupo-nota">Las solicitudes también consumen el cupo.</small>
+      </p>
+    </header>
+    <form id="ingreso-form" method="post"{% if compromiso_propio %} enctype="multipart/form-data"{% endif %}{% comment %} Sin novalidate: igual que Registrar actividad, el navegador muestra su burbuja de validación en el primer campo obligatorio vacío. {% endcomment %}>
+      {% csrf_token %}
+      <div class="ingreso-cuerpo">
+        <div class="ingreso-tarjetas">
+          <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-1">
+            <legend><span class="ingreso-insignia" data-insignia="1" aria-hidden="true">1</span> Fecha, ítem y descripción</legend>
+            <div class="ingreso-par">
+              {% include "actividades/partials/ingreso_campo.html" with campo=form.fecha_limite icono='calendario' ayuda='Puede superar el período actual.' only %}
+              {% include "actividades/partials/ingreso_campo.html" with campo=form.item only %}
+            </div>
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.descripcion ancho=1 only %}
+          </fieldset>
+          <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-2">
+            <legend><span class="ingreso-insignia" data-insignia="2" aria-hidden="true">2</span> Datos de la solicitud</legend>
+            {% if form.funcionario %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.funcionario only %}
+            {% endif %}
+            <div class="ingreso-vinculo">
+              <span class="ingreso-vinculo-icono" aria-hidden="true">{% include "actividades/partials/ingreso_icono.html" with icono='organizacion' only %}</span>
+              {% include "actividades/partials/vinculos_comunales.html" with nombre_organizacion=form.instance.organizacion_nombre nombre_contacto=form.instance.contacto_persona.nombre %}
+            </div>
+            <p class="ingreso-conectada" data-vinculo-indicador id="ingreso-vinculo-indicador" hidden></p>
+            <div class="ingreso-par">
+              {% include "actividades/partials/ingreso_campo.html" with campo=form.contacto icono='persona' requisito='Obligatorio para un compromiso' only %}
+              {% include "actividades/partials/ingreso_campo.html" with campo=form.telefono icono='telefono' only %}
+            </div>
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.territorio ancho=1 only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.origen only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.area_persona only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.dependencia ancho=1 only %}
+            {% if form.junta_vecinos %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.junta_vecinos only %}
+            {% endif %}
+          </fieldset>
+          {% if form.foto %}
+          <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-3">
+            <legend><span class="ingreso-insignia" data-insignia="3" aria-hidden="true">3</span> Evidencia fotográfica</legend>
+            <div class="ingreso-campo ingreso-foto">
+              <div class="ingreso-campo-cabecera">
+                <label for="id_foto">{{ form.foto.label }} <span class="ingreso-requisito">Opcional</span></label>
+                <span class="ingreso-aceptados">JPG, PNG o WEBP · hasta 5 MB</span>
+              </div>
+              <div class="ingreso-adjunto-caja">
+                <input type="file" name="foto" id="id_foto" accept="image/*" aria-describedby="id_foto_helptext" class="ingreso-archivo">
+                <label class="ingreso-adjunto" for="id_foto">
+                  {% include "actividades/partials/ingreso_icono.html" with icono='imagen' only %}
+                  <span class="ingreso-adjunto-titulo">Adjuntar una imagen</span>
+                  <span class="ingreso-adjunto-nombre" id="ingreso-adjunto-nombre">{% if form.foto.value %}{{ form.foto.value.name|default:form.foto.value }}{% endif %}</span>
+                </label>
+              </div>
+              {% if form.foto.errors %}<div id="id_foto_error">{{ form.foto.errors }}</div>{% endif %}
+            </div>
+            <p class="ingreso-llamada note" id="id_foto_helptext">{{ form.foto.help_text }}</p>
+          </fieldset>
+          {% endif %}
+          <div class="ingreso-pie">
+            <p class="note" id="ingreso-resultado">Guardar crea la solicitud con seguimiento en El Tubo; la evidencia se verifica antes de sumar a las metas.</p>
+            <div class="acts">
+              <a class="btn sec" href="{% url 'agenda:tubo' %}">{% include "actividades/partials/ingreso_icono.html" with icono='cancelar' only %}Volver a El Tubo</a>
+              <button class="btn" id="ingreso-guardar" type="submit">{% include "actividades/partials/ingreso_icono.html" with icono='guardar' only %}Ingresar compromiso</button>
+            </div>
+          </div>
+        </div>
+        {% include "actividades/partials/resumen_ingresos.html" with mostrar_evidencia=compromiso_propio %}
+      </div>
+    </form>
+  </section>
+{% else %}
+  {% include "actividades/partials/_asignar_nav.html" with modo="solicitud" %}
+
+  {% for mensaje in messages %}
+    <p class="banner" role="status">{{ mensaje }}</p>
+  {% endfor %}
+
+  <div class="ui-panel ui-panel--form">
+    <form method="post"{% if compromiso_propio %} enctype="multipart/form-data"{% endif %} novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="ui-field-error" style="margin-bottom: 16px;" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="ui-form-grid">
+        {% if form.funcionario %}
+        <div class="ui-field">
+          <label for="{{ form.funcionario.id_for_label }}">{{ form.funcionario.label }}{% if form.funcionario.field.required %} *{% endif %}</label>
+          {{ form.funcionario }}
+          {% if form.funcionario.help_text %}<span class="ui-field-help">{{ form.funcionario.help_text }}</span>{% endif %}
+          {% if form.funcionario.errors %}<div class="ui-field-error">{{ form.funcionario.errors }}</div>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="ui-field">
+          <label for="{{ form.item.id_for_label }}">{{ form.item.label }}{% if form.item.field.required %} *{% endif %}</label>
+          {{ form.item }}
+          {% if form.item.help_text %}<span class="ui-field-help">{{ form.item.help_text }}</span>{% endif %}
+          {% if form.item.errors %}<div class="ui-field-error">{{ form.item.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field">
+          <label for="{{ form.fecha_limite.id_for_label }}">{{ form.fecha_limite.label }}{% if form.fecha_limite.field.required %} *{% endif %}</label>
+          {{ form.fecha_limite }}
+          <span class="ui-field-help">Puede superar el período actual.</span>
+          {% if form.fecha_limite.errors %}<div class="ui-field-error">{{ form.fecha_limite.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field">
+          <label for="{{ form.origen.id_for_label }}">{{ form.origen.label }}{% if form.origen.field.required %} *{% endif %}</label>
+          {{ form.origen }}
+          {% if form.origen.help_text %}<span class="ui-field-help">{{ form.origen.help_text }}</span>{% endif %}
+          {% if form.origen.errors %}<div class="ui-field-error">{{ form.origen.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field">
+          <label for="{{ form.contacto.id_for_label }}">{{ form.contacto.label }}{% if form.contacto.field.required %} *{% endif %}</label>
+          {{ form.contacto }}
+          {% if form.contacto.help_text %}<span class="ui-field-help">{{ form.contacto.help_text }}</span>{% endif %}
+          {% if form.contacto.errors %}<div class="ui-field-error">{{ form.contacto.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field">
+          <label for="{{ form.telefono.id_for_label }}">{{ form.telefono.label }}{% if form.telefono.field.required %} *{% endif %}</label>
+          {{ form.telefono }}
+          {% if form.telefono.help_text %}<span class="ui-field-help">{{ form.telefono.help_text }}</span>{% endif %}
+          {% if form.telefono.errors %}<div class="ui-field-error">{{ form.telefono.errors }}</div>{% endif %}
+        </div>
+
+        {% if form.junta_vecinos %}
+        <div class="ui-field">
+          <label for="{{ form.junta_vecinos.id_for_label }}">{{ form.junta_vecinos.label }}{% if form.junta_vecinos.field.required %} *{% endif %}</label>
+          {{ form.junta_vecinos }}
+          {% if form.junta_vecinos.help_text %}<span class="ui-field-help">{{ form.junta_vecinos.help_text }}</span>{% endif %}
+          {% if form.junta_vecinos.errors %}<div class="ui-field-error">{{ form.junta_vecinos.errors }}</div>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="ui-field">
+          <label for="{{ form.territorio.id_for_label }}">{{ form.territorio.label }}{% if form.territorio.field.required %} *{% endif %}</label>
+          {{ form.territorio }}
+          {% if form.territorio.help_text %}<span class="ui-field-help">{{ form.territorio.help_text }}</span>{% endif %}
+          {% if form.territorio.errors %}<div class="ui-field-error">{{ form.territorio.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field">
+          <label for="{{ form.area_persona.id_for_label }}">{{ form.area_persona.label }}{% if form.area_persona.field.required %} *{% endif %}</label>
+          {{ form.area_persona }}
+          {% if form.area_persona.help_text %}<span class="ui-field-help">{{ form.area_persona.help_text }}</span>{% endif %}
+          {% if form.area_persona.errors %}<div class="ui-field-error">{{ form.area_persona.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field ui-field--full">
+          <label for="{{ form.descripcion.id_for_label }}">{{ form.descripcion.label }}{% if form.descripcion.field.required %} *{% endif %}</label>
+          {{ form.descripcion }}
+          {% if form.descripcion.help_text %}<span class="ui-field-help">{{ form.descripcion.help_text }}</span>{% endif %}
+          {% if form.descripcion.errors %}<div class="ui-field-error">{{ form.descripcion.errors }}</div>{% endif %}
+        </div>
+
+        <div class="ui-field ui-field--full">
+          <label for="{{ form.dependencia.id_for_label }}">{{ form.dependencia.label }}{% if form.dependencia.field.required %} *{% endif %}</label>
+          {{ form.dependencia }}
+          {% if form.dependencia.help_text %}<span class="ui-field-help">{{ form.dependencia.help_text }}</span>{% endif %}
+          {% if form.dependencia.errors %}<div class="ui-field-error">{{ form.dependencia.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      {% include "actividades/partials/vinculos_comunales.html" with nombre_organizacion=form.instance.organizacion_nombre nombre_contacto=form.instance.contacto_persona.nombre %}
+
+      {% if form.foto %}<div class="ui-field">{{ form.foto.label_tag }} {{ form.foto }} {{ form.foto.errors }}</div>{% endif %}
+
+      <div class="acts ui-form-actions">
+        <button class="ui-button ui-button--primary" type="submit">{% if compromiso_separado %}Ingresar compromiso{% else %}Ingresar solicitud{% endif %}</button>
+        <a class="ui-button ui-button--text" href="{% url 'agenda:tubo' %}">Volver a El Tubo</a>
+      </div>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

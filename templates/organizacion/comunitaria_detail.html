@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'organizacion/comunitarias.css' %}">{% endblock %}
+{% block title %}{{ organizacion.nombre }} · Organizaciones comunitarias · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>{{ organizacion.nombre }}</h2></div>
+<div class="acts"><a class="btn lt" href="{{ url_volver_catalogo }}">Volver al catálogo</a></div></div>
+<div class="card">
+  <p>Delegación responsable: {{ organizacion.delegacion.nombre }}</p>
+  <p>Estado: {% if organizacion.activa %}Activa{% else %}Inactiva{% endif %}</p>
+  <p>Categoría: {{ organizacion.categoria.nombre|default:'Sin clasificar' }}</p>
+  <p>Domicilio legal: {{ organizacion.domicilio_legal|default:'—' }}</p>
+  <p>Socios activos: {{ organizacion.socios_activos|default_if_none:'—' }}{% if organizacion.socios_detalle %} ({{ organizacion.socios_detalle }}){% endif %}</p>
+  <p>Fecha constit.: {{ organizacion.fecha_constitucion|date:'d/m/Y'|default:'—' }}</p>
+  <p>Nº REG. P.J.: {{ organizacion.numero_registro_pj|default:'—' }}</p>
+  <p>Fecha inscripc en reg.: {{ organizacion.fecha_inscripcion|date:'d/m/Y'|default:'—' }}</p>
+  <p>REG. DIR. Nº: {{ organizacion.registro_directorio|default:'—' }}</p>
+  <div class="acts comunitarias-acciones">
+  {% if puede_editar %}
+    <a class="btn sm" href="{% url 'organizacion:comunitaria_update' organizacion.pk %}{% if next_param %}?next={{ next_param|urlencode }}{% endif %}">Editar</a>
+    {% if organizacion.activa %}<button type="button" class="btn sm" popovertarget="conf-{{ organizacion.pk }}">Desactivar</button>{% url 'organizacion:comunitaria_delete' organizacion.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=organizacion.pk nombre=organizacion.nombre url=url_estado accion='desactivar' clase='bad' campo1='volver' valor1='ficha' campo2='next' valor2=next_param %}
+    {% else %}<button type="button" class="btn sm ok" popovertarget="conf-{{ organizacion.pk }}">Activar</button>{% url 'organizacion:comunitaria_activar' organizacion.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=organizacion.pk nombre=organizacion.nombre url=url_estado accion='activar' clase='ok' campo1='volver' valor1='ficha' campo2='next' valor2=next_param %}{% endif %}
+  {% endif %}
+  </div>
+</div>
+<div class="card">
+  <h3>Directiva</h3>
+  <p class="muted">Un titular y sus suplentes por cargo. El estado usa el término efectivo o, si no existe, el término previsto: avisa 30 días antes y no calcula vencimientos legales automáticos.</p>
+  <div class="tw"><table class="comunitarias-tabla">
+    <thead><tr><th>Persona</th><th>Cargo</th><th>Estado</th>{% if puede_editar %}<th>Acciones</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for asignacion in directiva %}
+      <tr class="comunitarias-fila">
+        <td data-label="Persona">
+          <strong>{{ asignacion.persona.nombre }}</strong>
+          <br><span class="mono comunitarias-rut">{{ asignacion.persona.rut_formateado|default:'—' }}</span>
+          {% if asignacion.persona.organizaciones_compartidas > 1 %}<br><span class="chip">Contacto compartido ({{ asignacion.persona.organizaciones_compartidas }})</span>{% endif %}
+          <details class="comunitarias-detalle">
+            <summary>Contacto y respaldo</summary>
+            <dl class="comunitarias-meta">
+              <dt>Teléfono</dt><dd>{{ asignacion.persona.telefono|default:'—' }}</dd>
+              <dt>Email</dt><dd>{{ asignacion.persona.email|default:'—' }}</dd>
+              <dt>Inicio</dt><dd>{{ asignacion.fecha_inicio|date:'d/m/Y'|default:'—' }}</dd>
+              <dt>Término previsto</dt><dd>{{ asignacion.fecha_termino_prevista|date:'d/m/Y'|default:'—' }}</dd>
+              <dt>Respaldo</dt><dd>{% if asignacion.respaldo_referencia or asignacion.respaldo_fecha %}{{ asignacion.respaldo_referencia|default:'—' }}{% if asignacion.respaldo_fecha %} ({{ asignacion.respaldo_fecha|date:'d/m/Y' }}){% endif %}{% else %}—{% endif %}</dd>
+            </dl>
+          </details>
+        </td>
+        <td data-label="Cargo">{{ asignacion.get_cargo_display }}<br><span class="muted">{{ asignacion.get_tipo_display }}</span></td>
+        <td data-label="Estado"><span class="estado estado-{{ asignacion.estado }}{% if asignacion.estado_alerta %} estado-alerta{% endif %}">{{ asignacion.estado_etiqueta }}</span>{% if asignacion.fecha_termino_efectiva %}<br>Término efectivo: {{ asignacion.fecha_termino_efectiva|date:'d/m/Y' }}{% endif %}</td>
+        {% if puede_editar %}
+        <td class="comunitarias-acciones">
+          <a class="btn sm" href="{% url 'organizacion:comunitaria_directiva_update' organizacion.pk asignacion.pk %}{% if next_param %}?next={{ next_param|urlencode }}{% endif %}">Editar</a>
+          <a class="btn sm sec" href="{% url 'organizacion:comunitaria_persona_update' organizacion.pk asignacion.persona_id %}{% if next_param %}?next={{ next_param|urlencode }}{% endif %}">Editar contacto</a>
+          {% with pk_texto=asignacion.pk|stringformat:'s' %}
+          <button type="button" class="btn sm" popovertarget="conf-directiva-{{ pk_texto }}">Cerrar vigencia</button>
+          <dialog id="conf-directiva-{{ pk_texto }}" popover="manual" class="dlg" aria-labelledby="conf-directiva-{{ pk_texto }}-title" aria-describedby="conf-directiva-{{ pk_texto }}-description">
+            <form method="post" action="{% url 'organizacion:comunitaria_directiva_cerrar' organizacion.pk asignacion.pk %}">
+              {% csrf_token %}
+              {% if next_param %}<input type="hidden" name="next" value="{{ next_param }}">{% endif %}
+              <h3 id="conf-directiva-{{ pk_texto }}-title">¿Cerrar la vigencia?</h3>
+              <p class="muted dlg-description" id="conf-directiva-{{ pk_texto }}-description">
+                Vas a cerrar la vigencia de <strong>{{ asignacion.persona.nombre }}</strong>. La asignación se conserva en el historial.
+              </p>
+              <label>Fecha de término efectiva<input type="date" name="fecha_efectiva"></label>
+              <div class="acts dlg-actions">
+                <button type="button" class="btn sec" autofocus popovertarget="conf-directiva-{{ pk_texto }}" popovertargetaction="hide">Cancelar</button>
+                <button type="submit" class="btn bad">Cerrar vigencia</button>
+              </div>
+            </form>
+          </dialog>
+          {% endwith %}
+        </td>
+        {% endif %}
+      </tr>
+    {% empty %}
+      <tr><td colspan="{% if puede_editar %}4{% else %}3{% endif %}" class="vacio">Sin personas en la directiva.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% if puede_editar %}
+  <div class="comunitarias-alta-cabecera">
+    <button type="button" class="btn" aria-expanded="{% if abrir_alta %}true{% else %}false{% endif %}" aria-controls="panel-alta-persona" data-alta-toggle>Agregar persona</button>
+  </div>
+  <div id="panel-alta-persona" class="comunitarias-alta-panel"{% if not abrir_alta %} hidden{% endif %}>
+    <form method="post" action="{% url 'organizacion:comunitaria_directiva_create' organizacion.pk %}" class="comunitarias-form-grid">
+      {% csrf_token %}
+      {% if next_param %}<input type="hidden" name="next" value="{{ next_param }}">{% endif %}
+      {% if form_directiva.non_field_errors %}<div class="comunitarias-campo-ancho">{{ form_directiva.non_field_errors }}</div>{% endif %}
+      <label>RUT{{ form_directiva.rut }}{{ form_directiva.rut.errors }}<small class="muted">{{ form_directiva.rut.help_text }}</small></label>
+      <label>Nombre{{ form_directiva.nombre }}{{ form_directiva.nombre.errors }}</label>
+      <label>Teléfono{{ form_directiva.telefono }}{{ form_directiva.telefono.errors }}</label>
+      <label>Email{{ form_directiva.email }}{{ form_directiva.email.errors }}</label>
+      <label>Cargo{{ form_directiva.cargo }}{{ form_directiva.cargo.errors }}<small class="muted">Si la persona solo es contacto, deje el cargo vacío y use la casilla.</small></label>
+      <label>Tipo{{ form_directiva.tipo }}{{ form_directiva.tipo.errors }}</label>
+      <label>Inicio{{ form_directiva.fecha_inicio }}{{ form_directiva.fecha_inicio.errors }}<small class="muted">{{ form_directiva.fecha_inicio.help_text }}</small></label>
+      <label>Término previsto{{ form_directiva.fecha_termino_prevista }}{{ form_directiva.fecha_termino_prevista.errors }}<small class="muted">{{ form_directiva.fecha_termino_prevista.help_text }}</small></label>
+      <label>Fecha del respaldo{{ form_directiva.respaldo_fecha }}{{ form_directiva.respaldo_fecha.errors }}</label>
+      <label>Referencia del respaldo{{ form_directiva.respaldo_referencia }}{{ form_directiva.respaldo_referencia.errors }}<small class="muted">{{ form_directiva.respaldo_referencia.help_text }}</small></label>
+      <div class="comunitarias-check-grupo comunitarias-campo-ancho">
+        <label class="comunitarias-check">{{ form_directiva.es_contacto }}<span>{{ form_directiva.es_contacto.label }}</span></label>
+        {{ form_directiva.es_contacto.errors }}
+        <small class="muted">{{ form_directiva.es_contacto.help_text }}</small>
+      </div>
+      <div class="acts comunitarias-campo-ancho">
+        <button class="btn" type="submit">Guardar persona</button>
+        <button class="btn sec" type="button" data-alta-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+<div class="card">
+  <h3>Contactos sin cargo</h3>
+  <div class="tw"><table class="comunitarias-tabla">
+    <thead><tr><th>Persona</th><th>Contacto</th><th>Inicio</th><th>Estado</th>{% if puede_editar %}<th>Acciones</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for asignacion in contactos %}
+      <tr class="comunitarias-fila">
+        <td data-label="Persona"><strong>{{ asignacion.persona.nombre }}</strong><br><span class="mono comunitarias-rut">{{ asignacion.persona.rut_formateado|default:'—' }}</span>{% if asignacion.persona.organizaciones_compartidas > 1 %}<br><span class="chip">Contacto compartido ({{ asignacion.persona.organizaciones_compartidas }})</span>{% endif %}</td>
+        <td data-label="Contacto">{{ asignacion.persona.telefono|default:'—' }}{% if asignacion.persona.email %}<br>{{ asignacion.persona.email }}{% endif %}</td>
+        <td data-label="Inicio">{{ asignacion.fecha_inicio|date:'d/m/Y'|default:'—' }}</td>
+        <td data-label="Estado"><span class="estado estado-{{ asignacion.estado }}">{{ asignacion.estado_etiqueta }}</span></td>
+        {% if puede_editar %}
+        <td class="comunitarias-acciones">
+          <a class="btn sm sec" href="{% url 'organizacion:comunitaria_persona_update' organizacion.pk asignacion.persona_id %}{% if next_param %}?next={{ next_param|urlencode }}{% endif %}">Editar contacto</a>
+          {% with pk_texto=asignacion.pk|stringformat:'s' %}
+          <button type="button" class="btn sm" popovertarget="conf-directiva-{{ pk_texto }}">Cerrar vigencia</button>
+          <dialog id="conf-directiva-{{ pk_texto }}" popover="manual" class="dlg" aria-labelledby="conf-directiva-{{ pk_texto }}-title" aria-describedby="conf-directiva-{{ pk_texto }}-description">
+            <form method="post" action="{% url 'organizacion:comunitaria_directiva_cerrar' organizacion.pk asignacion.pk %}">
+              {% csrf_token %}
+              {% if next_param %}<input type="hidden" name="next" value="{{ next_param }}">{% endif %}
+              <h3 id="conf-directiva-{{ pk_texto }}-title">¿Cerrar la vigencia?</h3>
+              <p class="muted dlg-description" id="conf-directiva-{{ pk_texto }}-description">
+                Vas a cerrar la vigencia de <strong>{{ asignacion.persona.nombre }}</strong>. La asignación se conserva en el historial.
+              </p>
+              <label>Fecha de término efectiva<input type="date" name="fecha_efectiva"></label>
+              <div class="acts dlg-actions">
+                <button type="button" class="btn sec" autofocus popovertarget="conf-directiva-{{ pk_texto }}" popovertargetaction="hide">Cancelar</button>
+                <button type="submit" class="btn bad">Cerrar vigencia</button>
+              </div>
+            </form>
+          </dialog>
+          {% endwith %}
+        </td>
+        {% endif %}
+      </tr>
+    {% empty %}
+      <tr><td colspan="{% if puede_editar %}5{% else %}4{% endif %}" class="vacio">Sin contactos sin cargo.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+<div class="card">
+  <h3>Historial de asignaciones</h3>
+  <p class="muted">Las asignaciones anteriores, reelecciones y reemplazos se conservan con su término efectivo; no se eliminan.</p>
+  <div class="tw"><table class="comunitarias-tabla">
+    <thead><tr><th>Persona</th><th>Cargo</th><th>Vigencia</th><th>Estado</th></tr></thead>
+    <tbody>
+    {% for asignacion in historial %}
+      <tr class="comunitarias-fila">
+        <td data-label="Persona"><strong>{{ asignacion.persona.nombre }}</strong><br><span class="mono comunitarias-rut">{{ asignacion.persona.rut_formateado|default:'—' }}</span></td>
+        <td data-label="Cargo">{{ asignacion.get_cargo_display|default:'Contacto' }}<br><span class="muted">{{ asignacion.get_tipo_display|default:'—' }}</span></td>
+        <td data-label="Vigencia">Inicio: {{ asignacion.fecha_inicio|date:'d/m/Y'|default:'—' }}<br>Previsto: {{ asignacion.fecha_termino_prevista|date:'d/m/Y'|default:'—' }}<br>Efectivo: {{ asignacion.fecha_termino_efectiva|date:'d/m/Y'|default:'—' }}</td>
+        <td data-label="Estado"><span class="estado estado-{{ asignacion.estado }}">{{ asignacion.estado_etiqueta }}</span></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" class="vacio">Sin asignaciones anteriores.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+<div class="card">
+  <h3>Auditoría</h3>
+  <p class="muted">Se registra quién hizo cada cambio y qué campos cambió; los datos personales no se duplican aquí.</p>
+  <div class="tw"><table class="comunitarias-tabla">
+    <thead><tr><th>Fecha</th><th>Acción</th><th>Responsable</th><th>Campos</th></tr></thead>
+    <tbody>
+    {% for registro in auditorias %}
+      <tr class="comunitarias-fila">
+        <td data-label="Fecha">{{ registro.fecha|date:'d/m/Y H:i' }}</td>
+        <td data-label="Acción">{{ registro.get_accion_display }}</td>
+        <td data-label="Responsable">{{ registro.actor.email|default:'Sistema' }}</td>
+        <td data-label="Campos">{{ registro.campos_legibles }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" class="vacio">Sin cambios registrados.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+(function () {
+  var btn = document.querySelector('[data-alta-toggle]');
+  var panel = document.getElementById('panel-alta-persona');
+  if (!btn || !panel) return;
+  var cancelar = panel.querySelector('[data-alta-cancelar]');
+  function alternar(abrir) {
+    panel.hidden = !abrir;
+    btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    if (abrir) {
+      var primero = panel.querySelector('input:not([type="hidden"]), select');
+      if (primero) primero.focus();
+    }
+  }
+  btn.addEventListener('click', function () { alternar(panel.hidden); });
+  if (cancelar) {
+    cancelar.addEventListener('click', function () { alternar(false); btn.focus(); });
+  }
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { alternar(false); btn.focus(); }
+  });
+})();
+</script>
+{% endblock %}

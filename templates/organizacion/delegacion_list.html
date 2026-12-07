@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Delegaciones · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Organización</span><h2>Delegaciones</h2></div>
+    <div class="acts"><a class="btn lt" href="{% url 'organizacion:delegacion_create' %}">+ Nueva delegación</a></div>
+  </div>
+  <form method="get" class="card acts">
+    <label>Buscar por nombre<input type="text" name="q" value="{{ q }}"></label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        <option value="activo"{% if f_estado == 'activo' %} selected{% endif %}>Activos</option>
+        <option value="inactivo"{% if f_estado == 'inactivo' %} selected{% endif %}>Inactivos</option>
+      </select>
+    </label>
+    <button class="btn sec" type="submit">Filtrar</button>
+    {% if q or f_estado %}<a class="btn sec" href="{% url 'organizacion:delegacion_list' %}">Limpiar</a>{% endif %}
+  </form>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Delegación</th><th>Estado</th><th>Funcionarios (total, incluye inactivos)</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {% for delegacion in delegaciones %}
+        <tr>
+          <td>{{delegacion.nombre}}</td>
+          <td>{% if delegacion.activa %}	<span class="st ok">Activa</span>{% else %}<span class="st no">Inactiva</span>{% endif %}</td>
+          <td>{{delegacion.total_funcionarios}}</td>
+          <td>
+            <a class="btn sm" href="{% url 'organizacion:delegacion_update' pk=delegacion.pk %}">Editar</a>
+            {% if delegacion.activa %}
+              <button type="button" class="btn sm" popovertarget="conf-{{ delegacion.pk }}">Desactivar</button>
+              {% url 'organizacion:delegacion_delete' delegacion.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=delegacion.pk nombre=delegacion.nombre url=url_estado accion="desactivar" clase="bad" %}
+            {% else %}
+              <button type="button" class="btn sm ok" popovertarget="conf-{{ delegacion.pk }}">Activar</button>
+              {% url 'organizacion:delegacion_activar' delegacion.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=delegacion.pk nombre=delegacion.nombre url=url_estado accion="activar" clase="ok" %}
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="vacio">{% if q or f_estado %}Ningún registro coincide con el filtro.{% else %}Sin registros todavía.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

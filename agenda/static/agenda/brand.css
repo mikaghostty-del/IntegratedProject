@@ -1,0 +1,70 @@
+/* Independent symbol and HTML text stay legible without scaling a wordmark. */
+.brand .sgr-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+  max-width: 100%;
+  flex-shrink: 0;
+  font-family: var(--f-body);
+}
+
+.brand .sgr-brand-symbol {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+
+.brand .sgr-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.brand .sgr-brand-copy strong {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand .sgr-brand-copy > span {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: .8;
+}
+
+.nav .brand {
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.delegado-shell .brand .sgr-brand-logo {
+  width: 184px;
+  flex-shrink: 1;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.delegado-shell .brand .sgr-brand-symbol {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+
+.delegado-shell .brand .sgr-brand-copy strong {
+  font-size: 21px;
+}
+
+.delegado-shell .brand .sgr-brand-copy > span {
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .nav .brand .sgr-brand-logo {
+    width: 230px;
+  }
+}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ operacion }} ausencia · SGR{% endblock %}
+{% block extra_head %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'cuentas/gestion.css' %}?v=gestion-cuentas-1">
+<style>
+.form-card {
+  max-width: 680px; margin: 0 auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 24px;
+}
+.form-grid {
+  display: grid; gap: 16px; margin-top: 16px;
+}
+.form-grid .campo {
+  display: grid; gap: 6px;
+}
+.form-grid .campo label {
+  font-weight: 600; font-size: 13px; color: var(--ink);
+}
+.form-grid .campo input,
+.form-grid .campo select,
+.form-grid .campo textarea {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--control-border);
+  border-radius: 6px; background: var(--surface); color: var(--ink);
+  min-height: 44px; width: 100%;
+}
+.form-grid .campo textarea {
+  min-height: 80px; resize: vertical;
+}
+.form-grid .row-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+@media(max-width: 600px) {
+  .form-grid .row-2 { grid-template-columns: 1fr; }
+}
+.form-acciones {
+  display: flex; gap: 12px; align-items: center; justify-content: flex-end;
+  margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="gestion-cuentas">
+  <div class="form-card">
+    <header class="gestion-cabecera" style="margin-bottom: 8px;">
+      <div>
+        <h1>{{ operacion }} ausencia</h1>
+        <p class="note">Ingrese los datos para registrar la ausencia de un funcionario de su delegación.</p>
+      </div>
+    </header>
+
+    {% if form.non_field_errors %}
+      <div class="banner bad" role="alert" style="margin-bottom: 16px;">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="campo">
+          <label for="{{ form.funcionario.id_for_label }}">{{ form.funcionario.label }} *</label>
+          {{ form.funcionario }}
+          {% if form.funcionario.errors %}
+            <div class="emsg" role="alert">{{ form.funcionario.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="campo">
+          <label for="{{ form.motivo.id_for_label }}">{{ form.motivo.label }} *</label>
+          {{ form.motivo }}
+          {% if form.motivo.errors %}
+            <div class="emsg" role="alert">{{ form.motivo.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="row-2">
+          <div class="campo">
+            <label for="{{ form.fecha_inicio.id_for_label }}">{{ form.fecha_inicio.label }} *</label>
+            {{ form.fecha_inicio }}
+            {% if form.fecha_inicio.errors %}
+              <div class="emsg" role="alert">{{ form.fecha_inicio.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="campo">
+            <label for="{{ form.dias.id_for_label }}">{{ form.dias.label }} *</label>
+            {{ form.dias }}
+            {% if form.dias.errors %}
+              <div class="emsg" role="alert">{{ form.dias.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="{{ form.observaciones.id_for_label }}">{{ form.observaciones.label }} <span class="note" style="font-weight:normal">(Obligatorio si el motivo es "Otro...")</span></label>
+          {{ form.observaciones }}
+          {% if form.observaciones.errors %}
+            <div class="emsg" role="alert">{{ form.observaciones.errors }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-acciones">
+        <a class="btn sec" href="{% url 'cuentas:ausencias_list' %}">Cancelar</a>
+        <button class="btn" type="submit">{% if operacion == "Editar" %}Actualizar ausencia{% else %}Guardar ausencia{% endif %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

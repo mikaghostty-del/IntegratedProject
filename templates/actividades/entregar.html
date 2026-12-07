@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Entregar evidencia · SGR{% endblock %}
+{% block extra_head %}
+<script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<h2>Entregar evidencia de {{ actividad.codigo }}</h2>
+<p>{{ actividad.descripcion }}</p>
+<p>La fotografía quedará pendiente de revisión por su Delegado.</p>
+<div class="card"><form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <p><label for="{{ form.foto.id_for_label }}">{{ form.foto.label }}</label> {{ form.foto }} {{ form.foto.errors }}</p>
+  {% if actividad.organizacion_id %}
+  <fieldset>
+    <legend>Vínculo comunal</legend>
+    {% include "actividades/partials/vinculos_comunales.html" with nombre_organizacion=nombre_organizacion nombre_contacto=nombre_contacto solo_lectura=True %}
+  </fieldset>
+  {% else %}
+  <fieldset>
+    <legend>Vínculo comunal (opcional)</legend>
+    {% include "actividades/partials/vinculos_comunales.html" with nombre_organizacion=nombre_organizacion nombre_contacto=nombre_contacto %}
+  </fieldset>
+  {% endif %}
+  <button class="btn" type="submit">Enviar evidencia</button>
+  <a href="{% url 'actividades:mis_actividades' %}">Volver</a>
+</form></div>
+{% endblock %}

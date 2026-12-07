@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "01-metas-y-plantilla.html",
+  "handoffs": {
+    "01-metas-y-plantilla.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-11-20T18:47:30.303Z",
+      "startedAt": "2026-11-20T18:47:34.394Z",
+      "implementedAt": "2026-11-20T18:55:22.362Z",
+      "note": "Accesos directos, ausencias desactivado, restablecer junto a guardar e iconos por fila. Copia masiva oculta; funciones y datos conservados. 151 pruebas aprobadas.",
+      "previewUrl": "http://127.0.0.1:8027/indicadores/metas/?funcionario=18&periodo=1"
+    }
+  }
+}

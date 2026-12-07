@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Períodos · SGR{% endblock %}
+{% block content %}
+<div class="hero">
+  <div><span class="tag">Indicadores</span><h2>Gestión de períodos</h2></div>
+</div>
+<p class="note">Solo puede haber un período abierto a la vez. Las fechas de períodos existentes no se editan para conservar el historial.</p>
+
+<form method="get" class="card acts" aria-label="Filtrar períodos">
+  <label for="buscar-periodo">Buscar por nombre
+    <input id="buscar-periodo" type="search" name="q" value="{{ q }}" placeholder="Ej.: Q1 2026">
+  </label>
+  <label for="estado-periodo">Estado
+    <select id="estado-periodo" name="estado">
+      <option value="">Todos</option>
+      <option value="abierto"{% if f_estado == 'abierto' %} selected{% endif %}>Abierto</option>
+      <option value="cerrado"{% if f_estado == 'cerrado' %} selected{% endif %}>Cerrado</option>
+    </select>
+  </label>
+  <button class="btn sec" type="submit">Filtrar</button>
+  {% if q or f_estado %}<a class="btn sec" href="{% url 'indicadores:periodos' %}">Limpiar</a>{% endif %}
+</form>
+
+{% if error %}<p class="banner bad" role="alert">No se guardó: {{ error }}</p>{% endif %}
+
+<form method="post" class="card">
+  {% csrf_token %}
+  <h3 style="margin-top:0; margin-bottom:14px; font-size:17px;">Nuevo período</h3>
+  <div class="form">
+    <label for="id_nombre">Nombre del período
+      {{ formulario.nombre }}
+      {% if formulario.nombre.errors %}<div class="emsg">{{ formulario.nombre.errors }}</div>{% endif %}
+    </label>
+    <label for="id_fecha_inicio">Fecha inicio
+      {{ formulario.fecha_inicio }}
+      {% if formulario.fecha_inicio.errors %}<div class="emsg">{{ formulario.fecha_inicio.errors }}</div>{% endif %}
+    </label>
+    <label for="id_fecha_fin">Fecha fin
+      {{ formulario.fecha_fin }}
+      {% if formulario.fecha_fin.errors %}<div class="emsg">{{ formulario.fecha_fin.errors }}</div>{% endif %}
+    </label>
+    <label class="campo-checkbox" style="align-self: flex-end; margin-bottom: 8px;">
+      {{ formulario.abierto }}
+      <span>Período abierto</span>
+      {% if formulario.abierto.errors %}<div class="emsg">{{ formulario.abierto.errors }}</div>{% endif %}
+    </label>
+  </div>
+  <div class="acts" style="margin-top: 18px;">
+    <button class="btn" name="accion" value="crear">Crear período</button>
+  </div>
+</form>
+
+{% for periodo in periodos %}
+<section class="card">
+  <h2>{{ periodo.nombre }}</h2>
+  <p>{{ periodo.fecha_inicio }} — {{ periodo.fecha_fin }} · {{ periodo.abierto|yesno:'Abierto,Cerrado' }}</p>
+  <details><summary>Cambiar nombre de {{ periodo.nombre }}</summary>
+    <form method="post" class="acts" style="margin-top:10px;">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="renombrar">
+      <input type="hidden" name="periodo" value="{{ periodo.pk }}">
+      <label for="nombre-periodo-{{ periodo.pk }}">Nombre del período
+        <input id="nombre-periodo-{{ periodo.pk }}" name="nombre" value="{{ periodo.nombre }}" maxlength="60" required>
+      </label>
+      <button class="btn sec" type="submit">Guardar nombre</button>
+    </form>
+  </details>
+  <div class="acts" style="margin-top:14px;">
+    {% if periodo.abierto %}
+      <button type="button" class="btn bad" popovertarget="conf-{{ periodo.pk }}">Cerrar período</button>
+      {% include "includes/_confirmar_desactivar.html" with id=periodo.pk nombre=periodo.nombre url=request.path accion="cerrar" clase="bad" campo1="accion" valor1="cerrar" campo2="periodo" valor2=periodo.pk %}
+    {% else %}
+      <button type="button" class="btn ok" popovertarget="conf-{{ periodo.pk }}">Abrir período</button>
+      {% include "includes/_confirmar_desactivar.html" with id=periodo.pk nombre=periodo.nombre url=request.path accion="abrir" clase="ok" campo1="accion" valor1="abrir" campo2="periodo" valor2=periodo.pk %}
+    {% endif %}
+  </div>
+</section>
+{% empty %}
+<p class="card vacio">No hay períodos que coincidan con la consulta.</p>
+{% endfor %}
+{% endblock %}

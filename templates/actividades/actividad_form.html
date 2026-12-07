@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Registrar actividad · SGR{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'actividades/ingreso.css' %}">
+<script src="{% static 'actividades/ingreso.js' %}" defer></script>
+<script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+{% comment %}
+Diseño Stitch del ingreso del funcionario (T4, S4): cabecera con migaja y
+cupo diario real, tres tarjetas numeradas a la izquierda y un resumen del
+registro a la derecha. Los datos, la validación y el POST son los mismos:
+solo cambia la distribución, con colores de fondo del sistema (tokens SGR).
+{% endcomment %}
+<section class="ingreso" aria-labelledby="ingreso-titulo">
+  <header class="ingreso-cabecera">
+    <div>
+      <nav class="ingreso-miga" aria-label="Ruta de la sección">
+        <a href="{% url 'actividades:mis_actividades' %}">Mis actividades</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Registrar actividad</span>
+      </nav>
+      <h1 id="ingreso-titulo">Registrar actividad</h1>
+      {% if form.solo_realizada %}
+      <p>Registra una actividad realizada. Para seguimiento, usa <a href="{% url 'actividades:compromiso_nuevo' %}">Nuevo compromiso</a>.</p>
+      {% else %}
+      <p>Registra una actividad realizada o ingresa una solicitud en <a href="{% url 'agenda:tubo' %}">El Tubo</a>. También puedes abrir <a href="{% url 'actividades:compromiso_nuevo' %}">Nuevo compromiso</a> directamente.</p>
+      {% endif %}
+    </div>
+    <p class="ingreso-cupo" id="ingreso-cupo">
+      <span class="ingreso-cupo-titulo">Cupo diario</span>
+      <span class="ingreso-cupo-valor">{{ cupo.restantes }} de {{ cupo.limite }} disponibles</span>
+      <small class="ingreso-cupo-nota">Las solicitudes también consumen el cupo.</small>
+    </p>
+  </header>
+  <form id="ingreso-form" method="post" enctype="multipart/form-data" data-hoy="{{ form.hoy|date:'Y-m-d' }}"{% if form.solo_realizada %} data-modo="realizada"{% endif %}>
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="ingreso-errores" tabindex="-1" id="ingreso-errores">
+      <h2>Revise los campos indicados</h2>
+      {{ form.non_field_errors }}
+      <ul>
+        {% for campo in form %}{% if campo.errors %}
+        <li><a href="#{{ campo.id_for_label }}">{{ campo.label }}: {{ campo.errors|striptags }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="ingreso-cuerpo">
+      <div class="ingreso-tarjetas">
+        <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-1">
+          <legend><span class="ingreso-insignia" data-insignia="1" aria-hidden="true">1</span> Fecha, ítem y descripción</legend>
+          <div class="ingreso-par">
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.fecha icono='calendario' only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.item only %}
+          </div>
+          {% include "actividades/partials/ingreso_campo.html" with campo=form.descripcion ancho=1 only %}
+          {% include "actividades/partials/ingreso_campo.html" with campo=form.accion ancho=1 only %}
+        </fieldset>
+        <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-2">
+          <legend><span class="ingreso-insignia" data-insignia="2" aria-hidden="true">2</span> {% if form.solo_realizada %}Contacto y territorio{% else %}Datos de la solicitud{% endif %}</legend>
+          <div class="ingreso-vinculo">
+            <span class="ingreso-vinculo-icono" aria-hidden="true">{% include "actividades/partials/ingreso_icono.html" with icono='organizacion' only %}</span>
+            {% include "actividades/partials/vinculos_comunales.html" %}
+          </div>
+          <p class="ingreso-conectada" data-vinculo-indicador id="ingreso-vinculo-indicador" hidden></p>
+          <div class="ingreso-par">
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.contacto icono='persona' only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.telefono icono='telefono' only %}
+          </div>
+          <p class="note ingreso-regla-contacto" id="ingreso-nota-contacto">Para que una actividad realizada puntúe, complete el nombre y el teléfono del contacto; falta uno y queda excluida del puntaje.</p>
+          {% comment %} T8, S9: el territorio acompaña a los dos destinos —con
+          organización del catálogo lo completa el script y el servidor escribe
+          el valor canónico; sin vínculo queda el texto manual.{% endcomment %}
+          {% include "actividades/partials/ingreso_campo.html" with campo=form.territorio ancho=1 only %}
+          {% if not form.solo_realizada %}
+          <div class="ingreso-futuros">
+            <p class="ingreso-subtitulo" data-futuro>Solo para solicitudes futuras</p>
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.origen futuro=1 only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.area_persona futuro=1 only %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.dependencia futuro=1 only %}
+          {% if form.is_bound and not form.flujo_guardado_nuevo and form.junta_vecinos.value %}
+            {% comment %} Post histórico sin botones (``fecha`` ISO o ruta vieja): el
+            dato sigue visible para corregirlo; el flujo nuevo nunca lo ofrece.
+            {% endcomment %}
+            {% include "actividades/partials/ingreso_campo.html" with campo=form.junta_vecinos futuro=1 only %}
+          {% endif %}
+          </div>
+          {% endif %}
+          {% comment %} S9: la elegibilidad exige el contacto completo, junto a la
+          regla de evidencia y puntaje que se explica en el resumen. {% endcomment %}
+        </fieldset>
+        <fieldset class="ingreso-tarjeta" id="ingreso-tarjeta-3">
+          <legend><span class="ingreso-insignia" data-insignia="3" aria-hidden="true">3</span> Evidencia fotográfica</legend>
+          <div class="ingreso-campo ingreso-foto">
+            <div class="ingreso-campo-cabecera">
+              <label for="id_foto">{{ form.foto.label }} <span class="ingreso-requisito">Opcional</span></label>
+              <span class="ingreso-aceptados">JPG, PNG o WEBP · hasta 5 MB</span>
+            </div>
+            <div class="ingreso-adjunto-caja">
+              <input type="file" name="foto" id="id_foto" accept="image/*" aria-describedby="id_foto_helptext" class="ingreso-archivo">
+              <label class="ingreso-adjunto" for="id_foto">
+                {% include "actividades/partials/ingreso_icono.html" with icono='imagen' only %}
+                <span class="ingreso-adjunto-titulo">Adjuntar una imagen</span>
+                <span class="ingreso-adjunto-nombre" id="ingreso-adjunto-nombre">{% if form.foto.value %}{{ form.foto.value.name|default:form.foto.value }}{% endif %}</span>
+              </label>
+            </div>
+            {% if form.foto.errors %}<div id="id_foto_error">{{ form.foto.errors }}</div>{% endif %}
+          </div>
+          <p class="ingreso-llamada note" id="id_foto_helptext">{{ form.foto.help_text }}</p>
+          <p class="note ingreso-regla-contacto" id="ingreso-nota-evidencia">La evidencia aprobada puntúa solo si además están completos el nombre y el teléfono del contacto.</p>
+          {% if form.ingresa_agenda.value and not form.solo_realizada %}
+          <div class="ingreso-campo">{{ form.ingresa_agenda.label_tag }} {{ form.ingresa_agenda }} {{ form.ingresa_agenda.errors }}</div>
+          {% endif %}
+        </fieldset>
+        <div class="ingreso-pie">
+          <p class="note" id="ingreso-resultado">{% if form.solo_realizada %}Guardar actividad: queda solo en Mis actividades, sin publicación en El Tubo.{% else %}Guardar actividad: solo en Mis actividades. Guardar e ingresar al Tubo: también visible en el Tubo. Con fecha futura, ambos botones ingresan una solicitud en el Tubo.{% endif %}</p>
+          {% if not form.solo_realizada %}<noscript><p class="note">Elija una fecha en el calendario: el servidor valida el plazo y define el destino. Contacto obligatorio para una solicitud futura; los datos municipales son opcionales.</p></noscript>{% endif %}
+          <div class="acts">
+            {% if form.solo_realizada %}
+            {% comment %} T2b: la entrada separada registra sin Tubo: solo dos
+                acciones exactas — guardar la actividad y volver al listado. {% endcomment %}
+            <a class="btn sec" href="{% url 'actividades:mis_actividades' %}">{% include "actividades/partials/ingreso_icono.html" with icono='cancelar' only %}Volver</a>
+            <button class="btn" id="ingreso-guardar" type="submit" name="accion_guardado" value="guardar">{% include "actividades/partials/ingreso_icono.html" with icono='guardar' only %}Guardar actividad</button>
+            {% else %}
+            <a class="btn sec" href="{% url 'actividades:mis_actividades' %}">{% include "actividades/partials/ingreso_icono.html" with icono='cancelar' only %}Cancelar</a>
+            <button class="btn" id="ingreso-guardar" type="submit" name="accion_guardado" value="guardar">{% include "actividades/partials/ingreso_icono.html" with icono='guardar' only %}Guardar actividad</button>
+            <button class="btn sec" id="ingreso-tubo" type="submit" name="accion_guardado" value="tubo">{% include "actividades/partials/ingreso_icono.html" with icono='enviar' only %}Guardar e ingresar al Tubo</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <aside class="ingreso-resumen" id="ingreso-resumen" aria-labelledby="ingreso-resumen-titulo">
+        <h2 id="ingreso-resumen-titulo">Resumen de registro</h2>
+        <dl class="ingreso-resumen-filas">
+          <div class="ingreso-fila">
+            <dt>Funcionario</dt>
+            <dd data-resumen="funcionario">{{ user.get_full_name|default:user.get_username }}</dd>
+          </div>
+          {% if user.delegacion %}
+          <div class="ingreso-fila">
+            <dt>Delegación</dt>
+            <dd data-resumen="delegacion">{{ user.delegacion.nombre }}</dd>
+          </div>
+          {% endif %}
+          <div class="ingreso-fila">
+            <dt>Ítem</dt>
+            <dd data-resumen="item">{% if form.item.value %}{% for valor, etiqueta in form.item.field.choices %}{% if valor|stringformat:'s' == form.item.value|stringformat:'s' %}{{ etiqueta }}{% endif %}{% endfor %}{% else %}—{% endif %}</dd>
+          </div>
+          <div class="ingreso-fila">
+            <dt>Evidencia</dt>
+            <dd data-resumen="evidencia">{% if form.foto.value %}{{ form.foto.value.name|default:form.foto.value }}{% else %}Sin evidencia adjunta{% endif %}</dd>
+          </div>
+        </dl>
+        <p class="note">Solo la evidencia aprobada y una decisión de puntaje favorable suman a las metas.</p>
+      </aside>
+    </div>
+  </form>
+</section>
+{% endblock %}

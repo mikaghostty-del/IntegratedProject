@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Informes · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Medición</span><h2>Informes</h2></div>
+    <div class="acts"></div>
+  </div>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Funcionario</th><th>Cargo</th><th>Delegación</th><th>Cumplimiento ponderado</th><th>Semáforo</th></tr></thead>
+      <tbody>
+        {# TODO: recorrer los objetos con un for de Django #}
+        <tr><td colspan="5" class="vacio">Sin registros todavía.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

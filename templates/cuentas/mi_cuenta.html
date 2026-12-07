@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mi cuenta · SGR{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'agenda/cuenta.css' %}">
+{% endblock %}
+
+{% block content %}
+{% with usuario=request.user %}
+<div class="hero">
+  <div><span class="tag">{{ usuario.get_rol_display }}</span><h2>Mi cuenta</h2>
+    <p>Consulta los datos de tu cuenta y cambia tu contraseña.</p></div>
+  <div class="acts"><a class="btn lt" href="{% url 'cuentas:inicio' %}">Volver al inicio</a></div>
+</div>
+
+<div class="mcu">
+  <section class="card mcu-id" aria-labelledby="cuenta-titulo">
+    <span class="mcu-av" aria-hidden="true">{{ usuario.first_name|slice:":1" }}{{ usuario.last_name|slice:":1" }}</span>
+    <h3 id="cuenta-titulo">{{ usuario.get_full_name }}</h3>
+    <span class="mcu-mail">{{ usuario.email }}</span>
+    <span class="rolepill" style="background:var(--soft);color:var(--accent)">{{ usuario.get_rol_display }}</span>
+    <dl class="mcu-datos">
+      <div><dt>Rol</dt><dd>{{ usuario.get_rol_display }}</dd></div>
+      <div><dt>Estado</dt><dd>{% if usuario.is_active %}Activa{% else %}Inactiva{% endif %}</dd></div>
+      <div class="ancho"><dt>Delegación</dt><dd>{{ usuario.delegacion|default:"Sin asignar" }}</dd></div>
+      <div class="ancho"><dt>Cargo</dt><dd>{{ usuario.cargo|default:"Sin asignar" }}</dd></div>
+    </dl>
+    <p class="mcu-nota">Estos datos son de consulta. Para corregirlos, contacta a un Administrador.</p>
+  </section>
+
+  <section class="card mcu-clave" aria-labelledby="clave-titulo">
+    <h3 id="clave-titulo">Cambiar contraseña</h3>
+    <p class="note">Ingrese su contraseña actual. Se conservará esta sesión y las otras se cerrarán en su próxima solicitud.</p>
+    <form method="post" action="{% url 'cuentas:cambiar_contrasena' %}" novalidate style="margin-top:12px">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="banner bad" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="form">
+        {% for campo in form %}
+        <div>
+          {{ campo.label_tag }}
+          {{ campo }}
+          {% if campo.help_text %}<div class="ayuda" id="{{ campo.auto_id }}_helptext">{{ campo.help_text|safe }}</div>{% endif %}
+          {% if campo.errors %}<div class="emsg" role="alert">{{ campo.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="acts" style="margin-top:16px">
+        <button class="btn" type="submit">Cambiar contraseña</button>
+        <a class="btn sec" href="{% url 'cuentas:inicio' %}">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "title": "SGR · Landing y login",
+  "brief": "Reemplazar el Faro Monumental por el escudo de marca, dar dirección e intencionalidad al sistema y proyectar el landing con enfoque SaaS profesional, conservando los tokens de design/system.md",
+  "artboards": [
+    {
+      "file": "01-institucional-sereno.html",
+      "title": "Institucional sereno",
+      "tradeoff": "Evolución de bajo riesgo sobre el tono editorial actual: crema, serif y reglas finas. Gana intención (jerarquía, flujo de tres pasos, panel de sistema en lugar del faro) sin parecer software comercial. Menor impacto emocional ante un evaluador que espera 'producto'.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-saas-producto.html",
+      "title": "SaaS de producto",
+      "tradeoff": "Convención SaaS moderna: sans de peso alto, mockup del panel construido en CSS, grilla de capacidades, banda de CTA en granate. Máxima percepción de producto y de sistema en uso. Exige más CSS nuevo y se aleja del registro editorial institucional del resto de la app.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-login-panel-marca.html",
+      "title": "Login con panel de marca",
+      "tradeoff": "Split 44/56: panel granate con escudo, claim y tres pruebas a la izquierda; tarjeta de acceso a la derecha. Reemplaza el faro por la marca y explica qué es el sistema sin salir del login. En pantallas angostas el panel desaparece y queda el escudo compacto, así que el valor de marca se pierde en móvil.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

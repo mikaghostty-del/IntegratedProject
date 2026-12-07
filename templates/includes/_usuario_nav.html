@@ -1,0 +1,15 @@
+{% load alertas_actuales %}
+{# Identidad persistida y cierre protegido mediante POST y CSRF. #}
+<span class="sp"></span>
+<div class="me">
+  {% include "includes/_tema.html" %}
+  {% campana_alertas %}
+  <span class="av">{{ request.user.first_name|slice:":2"|upper }}</span>
+  <span>{{ request.user.get_full_name }}</span>
+  <span class="rolepill">{{ request.user.rol }}</span>
+  <a class="perfil" href="{% url 'cuentas:mi_cuenta' %}">Mi perfil</a>
+  <form method="post" action="{% url 'cuentas:salir' %}">
+    {% csrf_token %}
+    <button class="out" type="submit">Salir</button>
+  </form>
+</div>

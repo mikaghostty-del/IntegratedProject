@@ -1,0 +1,124 @@
+/* Mesa municipal: geometría de la referencia y colores del tema vigente. */
+.page:has(.agenda-tubo) { max-width:1680px; padding:24px; }
+.agenda-tubo { min-width:0; max-width:100%; font:14px/1.5 system-ui,sans-serif; overflow-wrap:anywhere; }
+.agenda-tubo [hidden] { display:none!important; }
+.agenda-tubo .tubo-cabecera { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:12px; }
+.agenda-tubo h1 { font:700 24px/1.15 Georgia,serif; margin:4px 0; }
+.agenda-tubo h2 { font:700 23px/1.2 Georgia,serif; margin:0 0 12px; }
+.agenda-tubo p { margin:8px 0; }
+.agenda-tubo .tubo-solo-lectores { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.agenda-tubo .tubo-ceja { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.agenda-tubo .btn { display:inline-flex; justify-content:center; align-items:center; padding:8px 12px; border-radius:6px; min-height:44px; white-space:normal; }
+.agenda-tubo .tubo-tarjetas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+.agenda-tubo .tubo-tarjeta { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--faro-b); border-radius:8px; padding:10px 12px; }
+.agenda-tubo .tubo-tarjeta strong { display:block; font-size:22px; line-height:1.2; margin:4px 0; }
+.agenda-tubo .tubo-marca { display:block; font-size:11px; margin-top:2px; }
+.agenda-tubo .tubo-marca-filtrado { color:var(--accent); font-weight:700; }
+.agenda-tubo .tubo-tarjeta-vencida { border-left-color:var(--bad); }
+.agenda-tubo .tubo-tarjeta-alerta { border-left:5px solid var(--warn); }
+/* Alertas legibles en modo claro: antes el texto interior heredaba
+   --muted (gris tenue sobre crema) y solo el borde avisaba. El texto
+   clave y la cuenta usan el color de la alerta y la marca secundaria
+   un ámbar más oscuro, con fondo tenue para separar la tarjeta. */
+:root[data-theme="claro"] .agenda-tubo .tubo-tarjeta-alerta { background:var(--warn-bg); color:var(--warn); }
+:root[data-theme="claro"] .agenda-tubo .tubo-tarjeta-alerta > span,
+:root[data-theme="claro"] .agenda-tubo .tubo-tarjeta-alerta > strong { color:var(--warn); }
+:root[data-theme="claro"] .agenda-tubo .tubo-tarjeta-alerta .tubo-marca { color:var(--warn); opacity:.85; }
+:root[data-theme="oscuro"] .agenda-tubo .tubo-tarjeta-alerta { border-left-color:var(--warn); }
+.agenda-tubo .tubo-tarjeta-realizada { border-left-color:var(--ok); }
+.agenda-tubo small,.agenda-tubo .tubo-meta { color:var(--muted); }
+.agenda-tubo .tubo-tabs { display:flex; gap:24px; border-bottom:1px solid var(--line); margin-bottom:12px; overflow-x:auto; scrollbar-width:thin; }
+.agenda-tubo .tubo-tabs a { border:0; border-bottom:3px solid var(--accent); background:none; padding:8px 0; font:inherit; font-weight:700; color:var(--accent); cursor:pointer; }
+.agenda-tubo .tubo-tabs a:not([aria-current]) { border-color:var(--line); color:var(--muted); }
+.agenda-tubo > .tubo-filtros { padding:10px 12px; background:var(--surface); border:1px solid var(--line); border-radius:8px; margin-bottom:12px; }
+.agenda-tubo .tubo-filtros .tubo-filtros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.agenda-tubo .tubo-toolbar .tubo-filtros { grid-template-columns:2fr repeat(3,minmax(0,1fr)); }
+.agenda-tubo .tubo-grupo { border:0; padding:0; margin:0; min-width:0; }
+.agenda-tubo .tubo-toolbar legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.agenda-tubo label { display:block; font-size:12px; font-weight:600; margin-bottom:6px; }
+.agenda-tubo input,.agenda-tubo select { width:100%; min-width:0; padding:8px; border:1px solid var(--muted); border-radius:5px; background:var(--surface); color:var(--ink); font:inherit; }
+.agenda-tubo .tubo-avanzados,.agenda-tubo .tubo-acciones { margin-top:12px; }
+.agenda-tubo summary { cursor:pointer; color:var(--accent); font-weight:600; }
+.agenda-tubo .tubo-avanzados .tubo-filtros { margin-top:12px; }
+.agenda-tubo .tubo-acciones { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.agenda-tubo .tubo-mesa { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+.agenda-tubo .tubo-listado,.agenda-tubo .tubo-ficha { background:var(--surface); border:1px solid var(--line); border-radius:8px; min-width:0; overflow:hidden; }
+.agenda-tubo .tubo-table-top { padding:16px; }
+.agenda-tubo .tubo-scroll { overflow:auto; max-width:100%; }
+.agenda-tubo table { border-collapse:collapse; width:100%; font-size:13px; }
+.agenda-tubo .tubo-detalle { min-width:890px; }
+.agenda-tubo caption { text-align:left; padding:0 16px 12px; color:var(--muted); }
+.agenda-tubo th { text-align:left; background:var(--bg); font-size:11px; letter-spacing:.04em; text-transform:uppercase; padding:12px; border-block:1px solid var(--line); white-space:nowrap; }
+.agenda-tubo td { padding:16px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.agenda-tubo .tubo-mesa td:nth-child(2) { min-width:205px; max-width:260px; }
+.agenda-tubo .tubo-meta,.agenda-tubo .tubo-identidad,.agenda-tubo .tubo-codigo,.agenda-tubo .tubo-enlace { display:block; margin-top:4px; }
+.agenda-tubo .tubo-codigo { font:12px ui-monospace,monospace; color:var(--muted); }
+.agenda-tubo .tubo-select { background:var(--surface); border:1px solid var(--control-border); border-radius:6px; min-height:44px; padding:6px 12px; text-align:left; font:inherit; font-weight:600; color:var(--ink); white-space:normal; cursor:pointer; }
+.agenda-tubo .tubo-select:hover { background:var(--soft); border-color:var(--accent); }
+.agenda-tubo .tubo-seleccionada { background:var(--soft); }
+/* Seguimiento: la fila completa amplía el área del botón nativo de selección
+   (mejora con JavaScript) y el título se lee como texto, sin marco de botón.
+   El control conserva su foco visible propio. */
+.agenda-tubo .seguimiento tbody tr:has(.tubo-select:not([hidden])) { cursor:pointer; }
+.agenda-tubo .seguimiento .tubo-select { background:none; border:0; border-radius:4px; min-height:0; padding:0; text-align:left; font:inherit; font-weight:600; color:var(--ink); white-space:normal; cursor:pointer; }
+.agenda-tubo .seguimiento .tubo-select:hover { background:none; border:0; color:var(--accent); text-decoration:underline; }
+.agenda-tubo .seguimiento .tubo-select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+/* Fila compacta del seguimiento: un solo punto de entrada. Sin JavaScript el
+   respaldo "Abrir …" permanece; con JavaScript el botón de selección lo reemplaza. */
+.agenda-tubo .seguimiento tr:has(.tubo-select:not([hidden])) .tubo-abrir-fila { display:none; }
+.agenda-tubo .seguimiento .tubo-table-top { padding:10px 16px; }
+.agenda-tubo .seguimiento td { padding:10px 12px; }
+.agenda-tubo .seguimiento .tubo-leyenda { padding:8px 16px; }
+/* Acciones de fila (Abrir, Revisar evidencia, Ver foto protegida): botones
+   secundarios neutros, siguen siendo enlaces semánticos. */
+.agenda-tubo .tubo-enlace { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:4px; margin-right:6px; padding:6px 12px; border:1px solid var(--control-border); border-radius:6px; background:var(--surface); color:var(--ink); font:inherit; font-weight:600; text-align:center; overflow-wrap:anywhere; }
+.agenda-tubo .tubo-enlace:hover { background:var(--soft); border-color:var(--accent); text-decoration:none; }
+.agenda-tubo .tubo-estado,.agenda-tubo .tubo-plazo { display:inline-block; font-size:12px; font-weight:700; border-radius:99px; padding:4px 8px; background:var(--bg); color:var(--muted); }
+.agenda-tubo .operativo-pendiente,.agenda-tubo .operativo-por_verificar,.agenda-tubo .estado-pendiente,.agenda-tubo .plazo-por_vencer { color:var(--warn); background:var(--warn-bg); }
+.agenda-tubo .operativo-realizado,.agenda-tubo .estado-aprobada,.agenda-tubo .plazo-realizado { color:var(--ok); background:var(--ok-bg); }
+.agenda-tubo .estado-rechazada,.agenda-tubo .plazo-vencida { color:var(--bad); background:var(--bad-bg); }
+.agenda-tubo .operativo-en_proceso { color:var(--faro-b); }
+.agenda-tubo time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* Jerarquía de datos: responsable y fechas son datos primarios; el código y el
+   cargo/contacto quedan como metadato secundario. Reglas acotadas a las tablas. */
+.agenda-tubo .tubo-detalle time { font-weight:600; }
+.agenda-tubo .tubo-dato-principal { color:var(--ink); font-weight:600; }
+.agenda-tubo .tubo-detalle tbody tr:hover { background:var(--soft); }
+.agenda-tubo .tubo-ficha { padding:24px; position:sticky; top:72px; }
+.agenda-tubo .tubo-ficha h3 { font:700 14px/1.5 system-ui,sans-serif; margin:16px 0 8px; }
+.agenda-tubo .tubo-ficha > h3 { margin:0 0 16px; }
+.agenda-tubo .tubo-ficha h4 { font:700 18px/1.35 Georgia,serif; margin:12px 0; }
+.agenda-tubo .tubo-ficha dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.agenda-tubo .seguimiento > h2,.agenda-tubo .seguimiento > .note { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.agenda-tubo .tubo-ficha dt { font-size:11px; text-transform:uppercase; color:var(--muted); margin-top:0; }
+.agenda-tubo .tubo-ficha dd { margin:4px 0 0; font-weight:600; }
+.agenda-tubo .tubo-nota { border-left:3px solid var(--faro-b); padding:8px 12px; background:var(--bg); }
+.agenda-tubo .tubo-ficha-acciones { display:grid; gap:8px; border-top:1px solid var(--line); padding-top:16px; }
+.agenda-tubo .tubo-leyenda { padding:12px 16px; display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.agenda-tubo .tubo-timeline { border-left:1px solid var(--muted); padding-left:16px; margin:12px 0 24px; }
+.agenda-tubo .tubo-timeline p { padding-bottom:12px; }
+.agenda-tubo .tubo-timeline time { display:block; font-size:12px; color:var(--muted); }
+.agenda-tubo .tubo-historico { margin-top:16px; }
+.agenda-tubo .tubo-numero { text-align:right; }
+.agenda-tubo .tubo-resumen { display:flex; flex-wrap:wrap; gap:24px; }
+.agenda-tubo .pager { flex-wrap:wrap; }
+.agenda-tubo :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+@media(min-width:1151px) {
+ .agenda-tubo .tubo-mesa:has(.tubo-ficha:not([hidden])) { grid-template-columns:minmax(0,1fr) 340px; }
+ .agenda-tubo .tubo-ficha:not([hidden]) { max-height:calc(100vh - 96px); overflow:auto; }
+}
+@media(max-width:1150px) {
+ .agenda-tubo .tubo-toolbar .tubo-filtros { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .agenda-tubo .tubo-ficha { position:static; }
+ .agenda-tubo .tubo-ficha dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+ .page:has(.agenda-tubo) { padding:16px; }
+ .agenda-tubo .tubo-cabecera { align-items:start; flex-direction:column; }
+ .agenda-tubo h1 { font-size:28px; }
+ .agenda-tubo .tubo-tarjetas { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .agenda-tubo .tubo-filtros .tubo-filtros { grid-template-columns:minmax(0,1fr); }
+ .agenda-tubo .tubo-tabs { gap:16px; }
+ .agenda-tubo .tubo-ficha { padding:16px; }
+ .agenda-tubo .tubo-ficha dl { grid-template-columns:minmax(0,1fr); }
+}

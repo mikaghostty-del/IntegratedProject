@@ -1,0 +1,47 @@
+/* Composición local: los temas y controles siguen siendo compartidos. */
+.solicitud-detalle { overflow-wrap: anywhere; }
+.solicitud-detalle .detalle-cabecera { margin-bottom: 24px; }
+.solicitud-detalle h1 { margin: 8px 0 16px; }
+.solicitud-detalle h2 { margin: 0 0 16px; }
+.solicitud-detalle h3 { margin: 0 0 8px; }
+.solicitud-detalle .detalle-codigo { color: var(--muted); font-family: var(--f-mono); margin: 16px 0 8px; }
+.solicitud-detalle .detalle-etiquetas,
+.solicitud-detalle .detalle-indice { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.solicitud-detalle .detalle-estado,
+.solicitud-detalle .detalle-plazo { padding: 8px 12px; border-radius: 8px; background: var(--bg); font-size: 13px; }
+.solicitud-detalle .detalle-estado { font-weight: 600; border: 1px solid var(--line); }
+.solicitud-detalle .estado-pendiente,
+.solicitud-detalle .estado-por_verificar,
+.solicitud-detalle .plazo-por_vencer { color: var(--warn); background: var(--warn-bg); }
+.solicitud-detalle .estado-en_proceso { color: var(--faro-b); background: var(--bg); }
+.solicitud-detalle .estado-realizado { color: var(--ok); background: var(--ok-bg); }
+.solicitud-detalle .plazo-vencida { color: var(--bad); background: var(--bad-bg); }
+.solicitud-detalle .detalle-indice { border-block: 1px solid var(--line); padding: 8px 0; margin-bottom: 24px; }
+.solicitud-detalle .detalle-indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px; }
+.solicitud-detalle .detalle-columnas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.solicitud-detalle .detalle-datos,
+.solicitud-detalle .detalle-trabajo { display: grid; gap: 24px; min-width: 0; }
+.solicitud-detalle .detalle-panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; scroll-margin-top: 24px; }
+.solicitud-detalle .detalle-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0 0 24px; }
+.solicitud-detalle dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.solicitud-detalle dd { margin: 0; }
+.solicitud-detalle .detalle-observacion { border-left: 3px solid var(--faro-b); background: var(--bg); padding: 16px; }
+.solicitud-detalle .detalle-observacion p { margin: 0; }
+.solicitud-detalle .detalle-situacion { border-top: 3px solid var(--accent); }
+.solicitud-detalle .detalle-historial { padding-left: 24px; margin: 0; border-left: 1px solid var(--line); }
+.solicitud-detalle .detalle-historial li { padding: 0 0 16px 8px; }
+.solicitud-detalle .detalle-historial time { color: var(--muted); font-size: 13px; }
+.solicitud-detalle .detalle-historial p { margin: 8px 0 0; }
+.solicitud-detalle form p { margin: 0 0 16px; }
+.solicitud-detalle input,
+.solicitud-detalle select,
+.solicitud-detalle textarea { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.solicitud-detalle .errorlist { color: var(--bad); padding-left: 24px; }
+.solicitud-detalle :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+@media (max-width: 800px) {
+  .solicitud-detalle .detalle-columnas { grid-template-columns: minmax(0, 1fr); }
+  .solicitud-detalle .detalle-panel { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .solicitud-detalle .detalle-campos { grid-template-columns: minmax(0, 1fr); }
+}

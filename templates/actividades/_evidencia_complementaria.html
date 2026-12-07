@@ -1,0 +1,16 @@
+<section class="revision-seccion" aria-labelledby="evidencia-complementaria-titulo">
+  <h3 id="evidencia-complementaria-titulo">Evidencia complementaria</h3>
+  <p>Adjunto privado y opcional del cierre. No reemplaza la evidencia principal: la principal es la que se revisa y la única que habilita el puntaje.</p>
+  {% if evidencias_complementarias %}
+  <ul class="revision-adjuntos">
+    {% for extra in evidencias_complementarias %}
+    <li>
+      <a href="{% url 'actividades:archivo_evidencia_complementaria' extra.pk %}">{{ extra.descripcion|default:"Adjunto del cierre" }}</a>
+      <span class="mini">{{ extra.subida_en|date:"d-m-Y H:i" }}{% if es_delegado %} · {{ extra.subida_por.get_full_name }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Sin adjuntos del cierre.</p>
+  {% endif %}
+</section>

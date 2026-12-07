@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Regla de alerta · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>{% if regla %}Editar{% else %}Nueva{% endif %} regla de alerta</h2></div></div>
+<div class="card">
+  <p class="note">Configure los parámetros de la regla de alerta.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form">
+      {% for campo in form %}<label for="{{ campo.id_for_label }}">{{ campo.label }}{{ campo }}{{ campo.errors }}</label>{% endfor %}
+    </div>
+    {% if regla %}<p class="note" style="margin-top:10px">El estado de la regla se gestiona desde el listado.</p>{% endif %}
+    <div class="acts" style="margin-top:16px"><button class="btn" type="submit">Guardar</button><a class="btn sec" href="{% url 'organizacion:regla_alerta_list' %}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

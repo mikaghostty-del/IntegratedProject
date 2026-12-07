@@ -1,0 +1,18 @@
+<ol class="linea-tiempo ui-timeline">
+  {% for r in registros %}
+  <li>
+    <div class="split"><b>{{ r.get_accion_display }}</b><span class="mini">{{ r.registrado_en|date:"d-m-Y H:i" }}</span></div>
+    <p>{{ r.resumen }}</p>
+    {% if r.detalle.correccion_id %}<p><a href="{% url 'actividades:foto_correccion' r.detalle.correccion_id %}">Foto anterior a la solicitud</a></p>{% endif %}
+    {% if r.detalle.version_id %}<p><a href="{% url 'actividades:foto_version_correccion' r.detalle.version_id %}">Foto de versión</a></p>{% endif %}
+    <p class="mini">Por {{ r.usuario.get_full_name|default:"Sistema" }}</p>
+    {% if r.campos_modificados %}
+    <ul class="mini">
+      {% for campo, antes, despues in r.campos_modificados %}<li><b>{{ campo }}:</b> «{{ antes|default:"—" }}» → «{{ despues|default:"—" }}»</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% empty %}
+  <li class="vacio">Esta actividad aún no tiene cambios registrados.</li>
+  {% endfor %}
+</ol>

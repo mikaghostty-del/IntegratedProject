@@ -1,0 +1,21 @@
+<!-- campana inicio -->
+<div class="campana">
+  <button class="campana-boton" type="button" popovertarget="campana-panel" aria-label="{{ campana.total }} alertas activas" title="Alertas actuales">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 20h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="campana-badge" aria-hidden="true">{{ campana.total }}</span>
+  </button>
+  <section id="campana-panel" class="campana-panel" popover aria-label="Alertas actuales">
+    <h2>Alertas actuales</h2>
+    {% if campana.avisos %}
+    <ul class="campana-lista">
+      {% for aviso in campana.avisos %}
+      <li><a href="{{ aviso.url }}"><strong>{{ aviso.nombre }}</strong>
+        {% if campana.globales %}<span>{{ aviso.cantidad }} solicitudes</span>{% elif aviso.detalle %}<span>{{ aviso.detalle }}</span>{% else %}<span>{{ aviso.mensaje }}</span><time datetime="{{ aviso.fecha_limite|date:'Y-m-d' }}">{{ aviso.fecha_limite|date:'d-m-Y' }}</time>{% endif %}
+        <span>Prioridad: {{ aviso.prioridad }}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p>No hay alertas activas.</p>{% endif %}
+    <a class="campana-agenda" href="{% url 'agenda:tubo' %}">Ir a Agenda</a>
+  </section>
+</div>
+<!-- campana fin -->

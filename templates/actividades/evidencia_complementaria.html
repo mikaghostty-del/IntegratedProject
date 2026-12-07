@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Evidencia complementaria · {{ actividad.codigo }} · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/ui-components.css' %}?v=revision-saas-2"><link rel="stylesheet" href="{% static 'agenda/delegado_revision.css' %}">{% endblock %}
+{% block content %}
+<a class="ui-button ui-button--text" href="{% url 'actividades:mis_actividades' %}">← Mis actividades</a>
+<div class="ui-panel revision-panel revision-detalle">
+  <header class="revision-encabezado">
+    <h1>Evidencia complementaria</h1>
+    <span class="mono">{{ actividad.codigo }}</span>
+  </header>
+  <p>{{ actividad.descripcion }}</p>
+  <p>La evidencia principal es la que se revisa y la única que habilita el puntaje. Este adjunto es extra y opcional: no la reemplaza ni la aprueba.</p>
+  {% include "actividades/_evidencia_complementaria.html" %}
+  {% if es_dueno %}
+  <form class="revision-form" method="post" enctype="multipart/form-data" action="{% url 'actividades:evidencia_complementaria' actividad.pk %}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="revision-error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="revision-campo ui-field">{{ form.archivo.label_tag }} {{ form.archivo }}{{ form.archivo.errors }}</div>
+    <div class="revision-campo ui-field">{{ form.descripcion.label_tag }} {{ form.descripcion }}{{ form.descripcion.errors }}</div>
+    <button class="ui-button ui-button--primary" type="submit">Adjuntar a la constancia</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% if messages %}
+<div class="swal-pila">
+  <div role="status" class="swal-estados">
+  {% for message in messages %}{% if message.level_tag != 'error' %}
+    <div class="swal swal-{% if message.level_tag == 'success' %}success{% elif message.level_tag == 'warning' %}warning{% else %}info{% endif %}">
+      <span class="swal-icono" aria-hidden="true"></span>
+      <div class="swal-texto">
+        <strong>{% if message.level_tag == 'success' %}¡Listo!{% elif message.level_tag == 'warning' %}Atención{% else %}Información{% endif %}</strong>
+        <p>{{ message }}</p>
+      </div>
+      <button class="swal-ok" type="button" data-feedback-close aria-label="Cerrar aviso" hidden>×</button>
+    </div>
+  {% endif %}{% endfor %}
+  </div>
+  {% for message in messages %}{% if message.level_tag == 'error' %}
+    <div class="swal swal-error" role="alert">
+      <span class="swal-icono" aria-hidden="true"></span>
+      <div class="swal-texto"><strong>No se pudo completar</strong><p>{{ message }}</p></div>
+      <button class="swal-ok" type="button" data-feedback-close aria-label="Cerrar aviso" hidden>×</button>
+    </div>
+  {% endif %}{% endfor %}
+</div>
+{% endif %}

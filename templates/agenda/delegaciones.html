@@ -1,0 +1,26 @@
+{% extends "agenda/base_agenda.html" %}
+{% load static agenda_extras %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'agenda/resumenes.css' %}?v=resumenes-v3">{% endblock %}
+{% block title %}Delegaciones · SGR{% endblock %}
+{% block agenda_content %}
+<div class="resumenes">
+<header class="resumen-cabecera"><h1>Delegaciones</h1><p>Personal activo · actividades del período</p></header>
+{% include "agenda/partials/resumen_orden.html" %}
+<div class="resumen-grid">
+{% for zona in resumen %}
+<a data-delegacion="{{ zona.delegacion.pk }}" class="resumen-zona" href="{% url 'agenda:delegacion_detalle' zona.delegacion.pk %}{% if periodo %}?periodo={{ periodo.pk }}{% endif %}">
+  <header><h2>{{ zona.delegacion.nombre }}</h2><span class="resumen-estado">{% if zona.delegacion.activa %}Activa{% else %}Inactiva{% endif %}</span></header>
+  <div class="resumen-cifras"><p><strong>{{ zona.numero }}</strong> funcionarios activos</p><p><strong>{{ zona.conteos.total }}</strong> actividades</p></div>
+  <dl class="resumen-estados">
+    <div><dt>Aprobadas</dt><dd>{{ zona.conteos.aprobadas }}</dd></div>
+    <div><dt>En revisión</dt><dd>{{ zona.conteos.pendientes }}</dd></div>
+    <div><dt>Rechazadas</dt><dd>{{ zona.conteos.rechazadas }}</dd></div>
+    <div><dt>Sin evidencia</dt><dd>{{ zona.conteos.sin_evidencia }}</dd></div>
+  </dl>
+  {% if not zona.numero %}<p class="resumen-vacio">Sin personal activo.</p>{% elif not zona.conteos.total %}<p class="resumen-vacio">Sin actividades en el período seleccionado.</p>{% endif %}
+  <footer><div><span class="resumen-etiqueta">Cumplimiento de delegación · por cargo</span>{% include "agenda/partials/semaforo.html" with pct=zona.total %}</div><span class="resumen-destino">Ver detalle →</span></footer>
+</a>
+{% empty %}<p class="vacio">No hay delegaciones.</p>{% endfor %}
+</div>
+</div>
+{% endblock %}

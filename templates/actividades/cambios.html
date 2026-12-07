@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static paginacion %}
+{% block title %}Historial de cambios · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/agenda.css' %}">{% endblock %}
+
+{% block content %}
+  <div class="pg-head">
+    <div>
+      <h1>Historial de cambios</h1>
+      <p class="pg-sub">{% if es_delegado %}Lo que ocurrió en las actividades de tu delegación{% else %}Lo que ocurrió en tus actividades{% endif %}, de lo más reciente a lo más antiguo.</p>
+    </div>
+  </div>
+
+  <form method="get" class="card">
+    <div class="acts">
+      <label>Código<input name="codigo" value="{{ codigo }}" maxlength="20" placeholder="ACT-2026-000123"></label>
+      <label>Cambio
+        <select name="accion" onchange="this.form.submit()">
+          <option value="">Todos</option>
+          {% for valor, etiqueta in acciones %}<option value="{{ valor }}"{% if accion == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="btn sec sm" type="submit">Buscar</button>
+      {% if codigo or accion %}<a class="btn sec sm" href="{% url 'actividades:cambios' %}">Limpiar</a>{% endif %}
+    </div>
+  </form>
+
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Fecha</th><th>Código</th>{% if es_delegado %}<th>Funcionario</th>{% endif %}<th>Cambio</th><th>Quién</th><th>Detalle</th><th></th></tr></thead>
+      <tbody>
+        {% for r in pagina %}
+        <tr>
+          <td style="white-space:nowrap">{{ r.registrado_en|date:"d-m-Y H:i" }}</td>
+          <td class="mono">{{ r.actividad.codigo }}</td>
+          {% if es_delegado %}<td>{{ r.actividad.funcionario.get_full_name }}</td>{% endif %}
+          <td><span class="st {% if r.accion == 'aprobada' %}ok{% elif r.accion == 'rechazada' %}no{% elif r.accion == 'modificada' %}wa{% endif %}">{{ r.get_accion_display }}</span></td>
+          <td>{{ r.usuario.get_full_name|default:"Sistema" }}</td>
+          <td class="mini" style="max-width:320px">{{ r.resumen }}</td>
+          <td><a href="{% url 'actividades:historial_actividad' r.actividad_id %}">Ver actividad</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{% if es_delegado %}7{% else %}6{% endif %}" class="vacio">No hay cambios registrados con esos filtros.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    {% paginador pagina param="pagina" etiqueta="cambios" %}
+  </div>
+{% endblock %}

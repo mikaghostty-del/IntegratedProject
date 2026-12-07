@@ -1,0 +1,32 @@
+{% extends "cuentas/base_auth.html" %}
+{% block title %}Nueva contraseña · SGR{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  {% include "includes/_auth_panel.html" with panel_titulo="Elegí una contraseña nueva." panel_texto="Se aplican las mismas reglas que en el resto del sistema: mínimo 8 caracteres, no completamente numérica y sin datos personales." %}
+
+  <div class="auth-acceso">
+    <div class="auth-caja">
+      {% if validlink %}
+        <h2 class="auth-titulo">Nueva contraseña</h2>
+        <p class="auth-sub">Definí la contraseña que vas a usar desde ahora.</p>
+        <form method="post">
+          {% csrf_token %}
+          <div class="auth-form">
+            {{ form.as_p }}
+            <button class="btn auth-btn" type="submit">Guardar contraseña</button>
+          </div>
+        </form>
+      {% else %}
+        <h2 class="auth-titulo">El enlace ya no sirve</h2>
+        <p class="auth-sub">Los enlaces de recuperación vencen en una hora y sirven una sola vez.</p>
+        <p class="auth-extra"><a href="{% url 'cuentas:recuperar_contrasena' %}">Solicitar un enlace nuevo</a></p>
+      {% endif %}
+
+      <p class="auth-nota"><a href="{% url 'cuentas:login' %}">Volver al inicio de sesión</a></p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

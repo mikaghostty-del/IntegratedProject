@@ -1,0 +1,19 @@
+{% comment %}
+  Mantiene popovertarget y POST para todos los consumidores. Sin JS usa popover
+  manual; feedback.js lo convierte en modal nativo al abrir. Incluir fuera de forms.
+{% endcomment %}
+<dialog id="conf-{{ id }}" popover="manual" class="dlg" aria-labelledby="conf-{{ id }}-title" aria-describedby="conf-{{ id }}-description">
+  <form method="post" action="{{ url }}">
+    {% csrf_token %}
+    {% if campo1 %}<input type="hidden" name="{{ campo1 }}" value="{{ valor1 }}">{% endif %}
+    {% if campo2 %}<input type="hidden" name="{{ campo2 }}" value="{{ valor2 }}">{% endif %}
+    <h3 id="conf-{{ id }}-title">¿Estás seguro?</h3>
+    <p class="muted dlg-description" id="conf-{{ id }}-description">
+      Vas a {{ accion }} <strong>{{ nombre }}</strong>.
+    </p>
+    <div class="acts dlg-actions">
+      <button type="button" class="btn sec" autofocus popovertarget="conf-{{ id }}" popovertargetaction="hide">Cancelar</button>
+      <button type="submit" class="btn {{ clase }}">{{ accion|capfirst }} {{ nombre }}</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,38 @@
+{% load paginacion %}
+<section id="tracking" class="seguimiento" aria-labelledby="seguimiento-titulo">
+<h2 id="seguimiento-titulo">Solicitudes</h2>
+<p class="note">Fecha límite independiente del período. Solo suman a las metas cuando el delegado aprueba la foto.</p>
+{% if seguimiento.globales %}
+<dl class="tubo-resumen">{% for etiqueta, numero in seguimiento.por_estado %}<div><dt>{{ etiqueta }}</dt><dd>{{ numero }}</dd></div>{% endfor %}{% for etiqueta, numero in seguimiento.por_plazo %}<div><dt>{{ etiqueta }}</dt><dd>{{ numero }}</dd></div>{% endfor %}</dl>
+{% else %}
+<div class="tubo-mesa">
+<div class="tubo-listado"><div class="tubo-table-top"><strong>{{ seguimiento.total }} solicitudes</strong><small> · compromiso más antiguo primero</small></div><div class="tubo-scroll">
+<table class="tubo-detalle">
+<caption>Seleccioná una actividad para ver su ficha. Fecha de ingreso real al sistema.</caption>
+<thead><tr><th scope="col">N.º / ingreso</th><th scope="col">Actividad / solicitud / problema</th><th scope="col">Solicitante / territorio</th><th scope="col">Responsable</th><th scope="col">Compromiso / plazo</th><th scope="col">Estado / evidencia</th></tr></thead>
+<tbody>{% for solicitud in seguimiento.pagina %}<tr>
+<td>{{ solicitud.pk }}<small class="tubo-meta">{{ solicitud.creada_en|date:'d-m-Y'|default:'Sin informar' }}</small></td>
+<td><button type="button" class="tubo-select" data-ficha="tubo-ficha-{{ solicitud.pk }}" aria-label="Ver ficha de {{ solicitud.codigo }}: {{ solicitud.descripcion }}" aria-controls="tubo-ficha" aria-pressed="false" hidden>{{ solicitud.descripcion }}</button><strong class="tubo-titulo-sin-js">{{ solicitud.descripcion }}</strong><span class="tubo-identidad"><span class="tubo-codigo">{{ solicitud.codigo }}</span> · {{ solicitud.item.nombre }}</span>{% if es_delegado or solicitud.funcionario_id == request.user.pk %}<a class="tubo-enlace tubo-abrir-fila" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}">Abrir {{ solicitud.codigo }}</a>{% if es_delegado and request.user.is_active and solicitud.estado == 'por_verificar' and solicitud.foto %}<a class="tubo-enlace" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}#revision-evidencia">Revisar evidencia</a>{% endif %}{% endif %}</td>
+<td>{{ solicitud.contacto|default:'Sin informar' }}<small class="tubo-meta">{{ solicitud.territorio|default:'Sin informar' }}</small></td>
+<td><span class="tubo-dato-principal">{{ solicitud.funcionario.get_full_name|default:'Sin informar' }}</span><small class="tubo-meta">{{ solicitud.item.cargo.nombre }}</small></td>
+<td><time datetime="{{ solicitud.fecha_limite|date:'Y-m-d' }}">{{ solicitud.fecha_limite|date:'d-m-Y' }}</time><span class="tubo-meta tubo-plazo {% if solicitud.aviso %}{% if solicitud.aviso.prioridad == 'critica' %}plazo-vencida{% else %}plazo-por_vencer{% endif %}{% elif solicitud.alerta == 'realizado' %}plazo-realizado{% endif %}">{% if solicitud.alerta == 'vencida' %}Vencida{% elif solicitud.alerta == 'por_vencer' %}Por vencer{% elif solicitud.alerta == 'realizado' %}Realizado{% else %}En plazo{% endif %}</span>{% if solicitud.aviso %}<small class="tubo-meta">{{ solicitud.aviso.mensaje }}</small>{% elif solicitud.alerta == 'vencida' or solicitud.alerta == 'por_vencer' %}<small class="tubo-meta">Aviso desactivado</small>{% endif %}{% if solicitud.cierre_fuera_de_plazo %}<small class="tubo-meta">Cerrado fuera de plazo</small>{% endif %}</td>
+<td><span class="tubo-estado operativo-{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</span><small class="tubo-meta">{% if solicitud.estado == 'realizado' %}Evidencia aprobada{% elif solicitud.estado == 'por_verificar' and solicitud.foto %}Pendiente de revisión{% elif solicitud.foto %}Foto presentada{% else %}Sin evidencia{% endif %}</small></td>
+</tr>{% empty %}<tr><td colspan="6">No hay solicitudes con estos filtros en tu alcance.</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+<div class="tubo-leyenda" role="group" aria-label="Leyenda de plazos">
+<span><span class="tubo-estado{% if seguimiento.configuracion.vencida.activa %} {% if seguimiento.configuracion.vencida.prioridad == 'critica' %}plazo-vencida{% else %}plazo-por_vencer{% endif %}{% endif %}">Vencida</span> {% if seguimiento.configuracion.vencida.activa %}Atención{% else %}Aviso desactivado{% endif %}</span>
+<span><span class="tubo-estado{% if seguimiento.configuracion.por_vencer.activa %} {% if seguimiento.configuracion.por_vencer.prioridad == 'critica' %}plazo-vencida{% else %}plazo-por_vencer{% endif %}{% endif %}">Por vencer</span> Hasta {{ seguimiento.configuracion.dias_anticipacion }} días{% if not seguimiento.configuracion.por_vencer.activa %} · Aviso desactivado{% endif %}</span>
+<span><span class="tubo-estado plazo-realizado">Realizado</span> Trabajo ejecutado</span>
+</div>
+{% paginador seguimiento.pagina param="solicitud_pagina" etiqueta="solicitudes Tubo" %}
+</div>
+<aside id="tubo-ficha" class="tubo-ficha" aria-labelledby="tubo-ficha-titulo" hidden>
+<h3 id="tubo-ficha-titulo">Resumen de seguimiento</h3>
+<button type="button" id="tubo-ficha-cerrar" class="btn sec">Cerrar resumen</button>
+<div class="tubo-ficha-contenido" aria-live="polite" aria-atomic="true"></div>
+</aside>
+</div>
+{% for solicitud in seguimiento.pagina %}<template id="tubo-ficha-{{ solicitud.pk }}">{% include 'agenda/partials/tubo_ficha.html' %}</template>{% endfor %}
+{% endif %}
+</section>

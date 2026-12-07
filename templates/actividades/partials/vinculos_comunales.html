@@ -1,0 +1,49 @@
+{% comment %}
+Autocompletado visible del vínculo comunal (T2, S2) con dos modos:
+
+- Modo interactivo (predeterminado): control nativo (input + datalist); funciona
+  con teclado y lectores de pantalla; sin JavaScript los campos manuales del
+  formulario siguen siendo el respaldo completo. Los ids elegidos viajan por
+  los campos ocultos que ya valida el backend (test_vinculos_comunales) contra
+  el catálogo acotado por delegación.
+- Modo de solo lectura (``solo_lectura`` verdadero): el vínculo ya pertenece al
+  registro (T2c), así que no se ofrecen controles de selección ni ids ocultos
+  (el POST viejo sin ids conserva el vínculo y su instantánea) y se muestra la
+  organización y la persona guardadas como referencia. El llamador puede pagar
+  ``nombre_organizacion``/``nombre_contacto`` para re-mostrar la elección tras
+  un POST con errores del servidor.
+{% endcomment %}
+{% if solo_lectura %}
+<div class="vinculo-comunal" data-vinculo-fijado>
+  <p>
+    <strong>Organización comunal:</strong> {{ nombre_organizacion|default:"—" }}{% if nombre_contacto %}
+    <br><strong>Persona de contacto:</strong> {{ nombre_contacto }}{% endif %}
+  </p>
+</div>
+{% else %}
+<div class="vinculo-comunal" data-vinculo-comunal
+     data-sugerencias-org="{% url 'organizacion:sugerencias_actividad' %}"
+     data-sugerencias-contactos="{% url 'organizacion:contactos_actividad' 0 %}">
+  {{ form.organizacion_id }}
+  {{ form.contacto_persona_id }}
+  <p>
+    <label for="vinculo-organizacion">Organización comunal (opcional)</label>
+    <input type="text" id="vinculo-organizacion" list="vinculo-lista-organizaciones"
+           autocomplete="off" value="{{ nombre_organizacion|default:'' }}">
+    <datalist id="vinculo-lista-organizaciones"></datalist>
+  </p>
+  {% if form.organizacion_id.errors %}
+  <p role="alert">{{ form.organizacion_id.errors|striptags }}</p>
+  {% endif %}
+  <p id="vinculo-contacto-bloque" hidden>
+    <label for="vinculo-contacto">Persona de contacto de esa organización (opcional)</label>
+    <input type="text" id="vinculo-contacto" list="vinculo-lista-contactos"
+           autocomplete="off" value="{{ nombre_contacto|default:'' }}">
+    <datalist id="vinculo-lista-contactos"></datalist>
+  </p>
+  {% if form.contacto_persona_id.errors %}
+  <p role="alert">{{ form.contacto_persona_id.errors|striptags }}</p>
+  {% endif %}
+  <p class="note" data-vinculo-estado aria-live="polite">Escriba dos letras del nombre para buscar en el catálogo de su delegación. Sin coincidencia, deje el campo vacío y complete los datos a mano.</p>
+</div>
+{% endif %}

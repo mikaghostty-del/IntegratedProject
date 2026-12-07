@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 551" width="1000" height="551" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">02 · Configuración e inscripción</title><desc id="descripcion">Administrador y Coordinador crean para una o todas las delegaciones y mantienen el alta directa. Delegado crea para la propia, habilita e inscribe en ella. Funcionario inscribe el beneficio habilitado.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#172637}.heading{font-size:28px;font-weight:700}.label{font-size:17px;font-weight:700}.small{font-size:15px}.system{fill:#fff;stroke:#52677d;stroke-width:1.6}.module{fill:#f2f7fc;stroke:#b8cada}.case{fill:#fff;stroke:#275779;stroke-width:1.7}.actor,.edge{fill:none;stroke:#44576a;stroke-width:1.7;stroke-linecap:round}.note{fill:#f1f5fa;stroke:#c6d4e2}</style>
+<rect width="1000" height="551" fill="#f8fafc"/>
+<text x="32" y="42" class="heading" text-anchor="start">02 · Configuración e inscripción</text>
+<rect x="192" y="70" width="616" height="380" rx="8" class="system"/>
+<text x="208" y="97" class="label" text-anchor="start">Límite del SGR</text>
+<rect x="219" y="112" width="562" height="318" rx="8" class="module"/>
+<text x="233" y="136" class="label" text-anchor="start">Beneficios</text>
+<g data-actor="Administrador" class="actor" transform="translate(0 -22)"><circle cx="95" cy="138" r="8"/><path d="M95 146 v24 m-14 -15 h28 M95 170 l-12 16 m12 -16 l12 16"/></g>
+<text x="95" y="186" class="small" text-anchor="middle">Administrador</text>
+<g data-actor="Coordinador" class="actor"><circle cx="95" cy="200" r="8"/><path d="M95 208 v24 m-14 -15 h28 M95 232 l-12 16 m12 -16 l12 16"/></g>
+<text x="95" y="270" class="small" text-anchor="middle">Coordinador</text>
+<g data-actor="Delegado" class="actor"><circle cx="95" cy="282" r="8"/><path d="M95 290 v24 m-14 -15 h28 M95 314 l-12 16 m12 -16 l12 16"/></g>
+<text x="95" y="352" class="small" text-anchor="middle">Delegado</text>
+<g data-actor="Funcionario" class="actor"><circle cx="900" cy="342" r="8"/><path d="M900 350 v24 m-14 -15 h28 M900 374 l-12 16 m12 -16 l12 16"/></g>
+<text x="900" y="412" class="small" text-anchor="middle">Funcionario</text>
+<path class="edge" data-actor="Administrador" data-case="CU-01" d="M110 133 L318 182"/>
+<path class="edge" data-actor="Administrador" data-case="CU-03" d="M110 133 L326 357"/>
+<path class="edge" data-actor="Coordinador" data-case="CU-01" d="M110 217 L318 182"/>
+<path class="edge" data-actor="Coordinador" data-case="CU-03" d="M110 217 L318 365"/>
+<path class="edge" data-actor="Delegado" data-case="CU-01" d="M110 299 L318 182"/>
+<path class="edge" data-actor="Delegado" data-case="CU-02" d="M110 299 L318 273"/>
+<path class="edge" data-actor="Delegado" data-case="CU-03" d="M110 299 L326 373"/>
+<path class="edge" data-actor="Funcionario" data-case="CU-03" d="M885 359 L682 365"/>
+<ellipse class="case" data-case="CU-01" cx="500" cy="182" rx="182" ry="28"/>
+<text x="500" y="187" class="label" text-anchor="middle">CU-01 · Crear beneficio</text>
+<ellipse class="case" data-case="CU-02" cx="500" cy="273" rx="182" ry="28"/>
+<text x="500" y="278" class="label" text-anchor="middle">CU-02 · Habilitar inscripción</text>
+<ellipse class="case" data-case="CU-03" cx="500" cy="365" rx="182" ry="28"/>
+<text x="500" y="370" class="label" text-anchor="middle">CU-03 · Inscribir menor</text>
+<rect x="32" y="465" width="936" height="68" rx="8" class="note"/>
+<text x="48" y="486" class="small" text-anchor="start">Administrador y Coordinador: una delegación o todas. Delegado: solo la propia; habilita por cargo o persona.</text>
+<text x="48" y="505" class="small" text-anchor="start">El Funcionario elige el beneficio habilitado; no selecciona una asignación de cierre.</text>
+<text x="48" y="524" class="small" text-anchor="start">Administrador, Coordinador y Delegado mantienen el alta directa en su alcance. Esa alta cuenta para el cupo.</text>
+</svg>

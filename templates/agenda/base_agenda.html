@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load static %}
+{% block aviso_desarrollo %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/agenda.css' %}?v=20261020-2">{% endblock %}
+{% block content %}
+  {% block agenda_content %}{% endblock %}
+{% endblock %}

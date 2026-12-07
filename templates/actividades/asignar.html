@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Asignar actividad · SGR{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'agenda/ui-components.css' %}?v=ui-2">
+  <script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+{% include "actividades/partials/_asignar_nav.html" with modo="periodo" %}
+
+{% for mensaje in messages %}
+  <p class="banner" role="status">{{ mensaje }}</p>
+{% endfor %}
+
+<div class="ui-panel ui-panel--form">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="ui-field-error" style="margin-bottom: 16px;" role="alert">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="ui-form-grid">
+      <div class="ui-field">
+        <label for="{{ form.funcionario.id_for_label }}">{{ form.funcionario.label }}{% if form.funcionario.field.required %} *{% endif %}</label>
+        {{ form.funcionario }}
+        {% if form.funcionario.help_text %}<span class="ui-field-help">{{ form.funcionario.help_text }}</span>{% endif %}
+        {% if form.funcionario.errors %}<div class="ui-field-error">{{ form.funcionario.errors }}</div>{% endif %}
+      </div>
+
+      <div class="ui-field">
+        <label for="{{ form.item.id_for_label }}">{{ form.item.label }}{% if form.item.field.required %} *{% endif %}</label>
+        {{ form.item }}
+        {% if form.item.help_text %}<span class="ui-field-help">{{ form.item.help_text }}</span>{% endif %}
+        {% if form.item.errors %}<div class="ui-field-error">{{ form.item.errors }}</div>{% endif %}
+      </div>
+
+      <div class="ui-field">
+        <label for="{{ form.fecha.id_for_label }}">{{ form.fecha.label }}{% if form.fecha.field.required %} *{% endif %}</label>
+        {{ form.fecha }}
+        <span class="ui-field-help">Debe pertenecer a un período abierto.</span>
+        {% if form.fecha.errors %}<div class="ui-field-error">{{ form.fecha.errors }}</div>{% endif %}
+      </div>
+
+      <div class="ui-field">
+        <label for="{{ form.accion.id_for_label }}">{{ form.accion.label }}{% if form.accion.field.required %} *{% endif %}</label>
+        {{ form.accion }}
+        {% if form.accion.help_text %}<span class="ui-field-help">{{ form.accion.help_text }}</span>{% endif %}
+        {% if form.accion.errors %}<div class="ui-field-error">{{ form.accion.errors }}</div>{% endif %}
+      </div>
+
+      <div class="ui-field ui-field--full">
+        <label for="{{ form.descripcion.id_for_label }}">{{ form.descripcion.label }}{% if form.descripcion.field.required %} *{% endif %}</label>
+        {{ form.descripcion }}
+        {% if form.descripcion.help_text %}<span class="ui-field-help">{{ form.descripcion.help_text }}</span>{% endif %}
+        {% if form.descripcion.errors %}<div class="ui-field-error">{{ form.descripcion.errors }}</div>{% endif %}
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Vínculo comunal (opcional)</legend>
+      {% include "actividades/partials/vinculos_comunales.html" %}
+    </fieldset>
+
+    <div class="acts ui-form-actions">
+      <button class="ui-button ui-button--primary" type="submit">Asignar actividad</button>
+      <a class="ui-button ui-button--text" href="{% url 'cuentas:inicio' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "agenda/base_agenda.html" %}
+{% block title %}Administración · SGR{% endblock %}
+{% block agenda_content %}
+{% include "agenda/partials/cabecera.html" with titulo="Administración" subtitulo="Configuración y consultas canónicas" %}
+<div class="grid g3">
+<a class="card act" href="{% url 'cuentas:usuarios_list' %}"><h3>Usuarios</h3><p class="note">Cuentas y roles</p></a>
+<a class="card act" href="{% url 'organizacion:delegacion_list' %}"><h3>Organización · Delegaciones</h3></a>
+<a class="card act" href="{% url 'organizacion:cargo_list' %}"><h3>Organización · Cargos</h3></a>
+<a class="card act" href="{% url 'indicadores:periodos' %}"><h3>Períodos</h3><p class="note">Fechas y apertura</p></a>
+<a class="card act" href="{% url 'agenda:delegaciones' %}"><h3>Resumen global</h3><p class="note">Cumplimiento por delegación y cargo</p></a>
+<a class="card act" href="{% url 'agenda:tubo' %}"><h3>El Tubo</h3><p class="note">Conteos agregados, sin actividades individuales</p></a>
+</div>
+{% endblock %}

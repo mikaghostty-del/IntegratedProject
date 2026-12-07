@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de metas y asignaciones · tema claro</title>
+<style>
+  :root{
+    --bg:#F6F2EA; --surface:#FFFDF9; --ink:#1F2A33; --muted:#4A5560; --line:#E2DACB;
+    --accent:#7A1B1E; --action:#7A1B1E; --accent-fg:#FFFFFF;
+    --nav:#7A1B1E; --nav-2:#591314; --soft:#F6E9E7;
+    --focus:#7A1B1E; --control-border:#897A69; --trazo:#897A69;
+    --ok:#166534; --warn:#92400E; --bad:#991B1B;
+    --ok-bg:#DCFCE7; --warn-bg:#FEF3C7; --bad-bg:#FEE2E2;
+    --ok-action:#166534; --bad-action:#991B1B;
+    --f-display:Georgia,"Times New Roman",serif;
+    --f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --radio:8px; --radio-chico:6px; --radio-pastilla:99px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+  h1,h2,h3{margin:0;font-family:var(--f-display);line-height:1.15;font-weight:600}
+  p{margin:0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radio-chico)}
+  .salto{position:absolute;left:-9999px;top:0;min-height:44px;background:var(--surface);color:var(--ink);padding:10px 14px;z-index:9}
+  .salto:focus{left:12px;top:12px}
+  .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:900px}
+
+  /* ---------- barra lateral ---------- */
+  .lateral{min-width:0;background:var(--nav-2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px 12px;gap:18px}
+  .marca{min-width:0;display:flex;align-items:center;gap:10px;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .escudo{position:relative;width:30px;height:34px;flex:none;background:var(--nav);border:1px solid rgba(255,255,255,.28);clip-path:polygon(50% 0,100% 16%,100% 60%,50% 100%,0 60%,0 16%)}
+  .escudo::after{content:"";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:8px;height:2px;background:#fff;opacity:.85;box-shadow:0 -4px 0 #fff,0 4px 0 #fff}
+  .marca-txt{display:flex;flex-direction:column;line-height:1.2}
+  .marca-txt strong{font-family:var(--f-display);font-size:16px;color:#fff;letter-spacing:.4px}
+  .marca-txt span{font-size:11px;color:rgba(255,255,255,.62)}
+  .grupo{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .grupo h2{font-family:var(--f-body);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;padding:0 8px 4px}
+  .grupo a{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 9px;border-radius:var(--radio-chico);color:rgba(255,255,255,.82);font-size:13.5px;border-left:3px solid transparent}
+  .grupo a:hover{background:rgba(255,255,255,.07);text-decoration:none}
+  .grupo a[aria-current="page"]{background:var(--soft);color:var(--accent);border-left:3px solid var(--accent);font-weight:650}
+  .punto{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+  .lateral-pie{margin-top:auto;font-size:11px;color:rgba(255,255,255,.5);padding:10px 8px 0;border-top:1px solid rgba(255,255,255,.14)}
+
+  /* ---------- contenido ---------- */
+  .contenido{display:flex;flex-direction:column;min-width:0}
+  .barra-sup{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .busqueda{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--control-border);border-radius:var(--radio-chico);padding:7px 10px;color:var(--muted);font-size:13px}
+  .oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .busqueda input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font:inherit;font-size:13px;min-height:44px;padding:0}
+  .busqueda input::placeholder{color:var(--muted)}
+  .busqueda:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+  .busqueda input:focus-visible{outline:none}
+  .busqueda kbd{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+  .barra-acciones{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+  .campana{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:transparent;color:var(--ink);cursor:pointer}
+  .campana::after{content:"";position:absolute;top:12px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--bad);border:1px solid var(--surface)}
+  .usuario{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:var(--radio-pastilla)}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--nav);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.4px;flex:none}
+  .usuario-txt{display:flex;flex-direction:column;line-height:1.15}
+  .usuario-txt strong{font-size:12.5px;font-weight:650}
+  .usuario-txt span{font-size:10.5px;color:var(--muted)}
+
+  main{padding:22px 24px 32px;display:flex;flex-direction:column;gap:18px}
+  .banner{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--nav-2),var(--nav));color:#fff;border:1px solid var(--line);border-radius:var(--radio);padding:18px 20px 16px}
+  .banner .migas,.banner .sub,.banner .rotulo{color:rgba(255,255,255,.72)}
+  .banner .migas strong,.banner h1{color:#fff}
+  .banner-pie{border-top-color:rgba(255,255,255,.22)}
+  .banner .pastilla{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+  .banner .pastilla.abierta{background:rgba(255,255,255,.14);border-color:var(--ok);color:#EAF7EF}
+  .banner .pastilla .fechas{color:rgba(255,255,255,.85)}
+  .banner::after{background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 62%)}
+  .banner::after{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:230px;background:linear-gradient(135deg,var(--soft),transparent 62%);transform:rotate(-12deg);pointer-events:none}
+  .banner > *{position:relative;z-index:1}
+  .migas{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .migas strong{color:var(--ink);font-weight:600}
+  .banner h1{font-size:30px;letter-spacing:-.01em;margin-top:10px}
+  .banner .sub{font-size:13px;color:var(--muted);margin-top:4px}
+  .banner-pie{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .rotulo{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .filtros{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}
+  .campo{display:flex;flex-direction:column;gap:4px}
+  .campo label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  select{appearance:none;background:var(--surface);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--radio-chico);padding:8px 30px 8px 10px;font:inherit;font-size:13px;min-height:44px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 17px,calc(100% - 11px) 17px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .pastilla{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 11px;border-radius:var(--radio-pastilla);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .pastilla b{font-weight:650}
+  .pastilla.abierta{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  .pastilla.cerrada{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+  .pastilla .fechas{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pastilla.abierta .fechas{color:var(--ok)}
+  .boton{font:inherit;font-size:13px;font-weight:650;min-height:44px;padding:8px 14px;border-radius:var(--radio-chico);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .boton.principal{background:var(--action);color:var(--accent-fg);border-color:var(--action)}
+  .boton.principal:hover{background:var(--nav-2)}
+  .boton.secundario{background:transparent;color:var(--ink);border-color:var(--control-border)}
+  .boton.secundario:hover{background:var(--soft)}
+  .boton.chico{min-height:44px;font-size:12px;padding:6px 11px}
+  .boton.secundario.peligro{color:var(--bad);border-color:var(--bad)}
+  .boton.secundario.peligro:hover{background:var(--bad-bg)}
+  .boton.fantasma{background:transparent;color:var(--accent);border-color:transparent;padding:6px 8px;min-height:auto;font-weight:600}
+
+  /* ---------- tarjetas ---------- */
+  .tarjeta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radio);padding:16px 18px}
+  .tarjeta-cab{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .tarjeta-cab h2{font-size:17px}
+  .tarjeta-cab .nota{font-size:12.5px;color:var(--muted);margin-top:4px;max-width:76ch}
+  .tarjeta-cab .acciones{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .etiqueta{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radio-pastilla);border:1px solid transparent;white-space:nowrap}
+  .etiqueta.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .etiqueta.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+  .etiqueta.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+  .etiqueta.neutra{background:var(--soft);color:var(--ink);border-color:var(--line)}
+
+  .tabla-marco{overflow-x:auto;margin:14px -18px -16px;padding:0 18px 16px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  caption{text-align:left;font-size:12px;color:var(--muted);padding-bottom:8px}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:700;padding:0 10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody th[scope="row"]{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);font-weight:650;padding-top:11px;border-bottom:1px solid var(--line);min-width:210px}
+  .ind{border-bottom:none;padding-top:0}
+  .ind .desc{font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+  .barra{display:flex;flex-direction:column;gap:4px;min-width:120px}
+  .barra-top{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+  .barra-top b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+  .barra-top span{color:var(--muted);font-size:10.5px}
+  .riel{height:6px;border-radius:var(--radio-pastilla);background:var(--line);overflow:hidden}
+  .relleno{height:100%;border-radius:var(--radio-pastilla);background:var(--ok)}
+  .relleno.medio{background:var(--warn)}
+  .fila-acciones{display:flex;gap:4px;flex-wrap:wrap}
+  .peligro{color:var(--bad)}
+  tfoot td{border-bottom:none;padding-top:12px;font-size:12px;color:var(--muted)}
+  tfoot .total{color:var(--ink);font-weight:650}
+
+  /* ---------- personas ---------- */
+  .seccion-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .seccion-cab h2{font-size:20px}
+  .seccion-cab .cuenta{font-size:12.5px;color:var(--muted)}
+  .seccion-cab .acciones{margin-left:auto}
+  .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+  .persona{background:var(--surface);border:1px solid var(--line);border-radius:var(--radio);padding:13px 14px;display:flex;flex-direction:column;gap:9px}
+  .persona.activa{border-color:var(--accent)}
+  .persona.sin{border-style:dashed;background:transparent}
+  .persona-cab{display:flex;align-items:center;gap:10px}
+  .persona-cab .avatar{width:34px;height:34px;font-size:12px}
+  .persona-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .persona-txt strong{font-size:14px;font-weight:650}
+  .persona-txt span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .persona .etiqueta{align-self:flex-start}
+  .persona dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px}
+  .persona dt{color:var(--muted)}
+  .persona dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:650}
+  .persona .pie-persona{margin-top:auto;display:flex;gap:8px}
+  .persona .pie-persona .boton{min-height:44px;font-size:12px;padding:6px 10px}
+  .suave{color:var(--muted);font-size:11px}
+  .vacio{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+  .pie-pagina{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;border-top:1px solid var(--line);background:var(--surface);font-size:11px;color:var(--muted)}
+  .pie-pagina .estado-servidor{display:inline-flex;align-items:center;gap:6px}
+  .pie-pagina .estado-servidor::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  .pie-pagina nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+  .pie-pagina a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0;font-size:11px;color:var(--muted)}
+
+  @media (max-width:1100px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .lateral{min-width:0;border-right:none;border-bottom:1px solid var(--line)}
+    .marca{min-width:0}
+    .grupos{display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0;overflow:visible}
+    .grupo{min-width:0}
+    .grupo h2{width:100%}
+    .grupo a{white-space:nowrap}
+    .barra-sup{flex-wrap:wrap}
+    .barra-acciones{margin-left:0;flex-wrap:wrap;width:100%}
+    .rejilla{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido principal</a>
+<div class="app">
+
+  <aside class="lateral" aria-label="Navegación principal">
+    <div class="marca">
+      <div class="escudo" aria-hidden="true"></div>
+      <div class="marca-txt"><strong>SGR</strong><span>Sistema de Requerimientos</span></div>
+    </div>
+    <div class="grupos">
+      <div class="grupo">
+        <h2 id="g-principal">Principal</h2>
+        <nav aria-labelledby="g-principal">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Inicio y resumen</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Agenda</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-operacion">Operación y actividades</h2>
+        <nav aria-labelledby="g-operacion">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Revisión</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Asignar actividad</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-equipo">Equipo y metas</h2>
+        <nav aria-labelledby="g-equipo">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Organizaciones comunitarias</a>
+          <a href="#"><span class="punto" aria-hidden="true"></span>Funcionarios</a>
+          <a href="#" aria-current="page"><span class="punto" aria-hidden="true"></span>Metas y asignaciones</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-reconocimientos">Reconocimientos</h2>
+        <nav aria-labelledby="g-reconocimientos">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Felicitaciones y reclamos</a>
+        </nav>
+      </div>
+      <div class="grupo">
+        <h2 id="g-auditoria">Auditoría y sistema</h2>
+        <nav aria-labelledby="g-auditoria">
+          <a href="#"><span class="punto" aria-hidden="true"></span>Historial de cambios</a>
+        </nav>
+      </div>
+    </div>
+    <div class="lateral-pie">v5.4.1 · entorno sintético</div>
+  </aside>
+
+  <div class="contenido">
+    <header class="barra-sup">
+      <div class="busqueda" role="search">
+        <label for="buscar-global" class="oculto">Buscar actividad, funcionario o meta</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="buscar-global" type="search" placeholder="Buscar actividad, funcionario o meta…" autocomplete="off">
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </div>
+      <div class="barra-acciones">
+        <button class="campana" type="button" aria-label="Notificaciones, 1 sin leer"></button>
+        <div class="usuario">
+          <span class="avatar" aria-hidden="true">DA</span>
+          <span class="usuario-txt"><strong>Delegado Aurora</strong><span>Delegación activa</span></span>
+        </div>
+        <a class="boton secundario chico" href="#">Mi perfil</a>
+        <button class="boton secundario chico" type="button">Salir</button>
+      </div>
+    </header>
+
+    <main id="principal">
+      <section class="banner" aria-labelledby="titulo-pantalla">
+        <div class="migas">
+          <span>Delegado</span><span aria-hidden="true">·</span>
+          <span class="miga-fuerte">Delegación Aurora (sintética)</span><span aria-hidden="true">·</span>
+          <strong>Metas y asignaciones</strong>
+        </div>
+        <h1 id="titulo-pantalla">Gestión de metas y asignaciones</h1>
+        <p class="sub">Pauta del cargo por un lado; asignaciones personales por otro. Editar una no sobrescribe la otra.</p>
+        <div class="banner-pie">
+          <div class="campo">
+            <span class="rotulo">Período</span>
+            <span class="pastilla abierta"><b>Período abierto</b><span class="fechas">05-11-2026 → 13-12-2026</span></span>
+          </div>
+          <div class="filtros">
+            <div class="campo">
+              <label for="cargo">Cargo</label>
+              <select id="cargo">
+                <option>Analista territorial (sintético)</option>
+                <option>Técnico en terreno (sintético)</option>
+              </select>
+            </div>
+            <button class="boton principal" type="button">Completar asignaciones faltantes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="pauta-titulo">
+        <div class="tarjeta-cab">
+          <div>
+            <h2 id="pauta-titulo">Pauta general base · Analista territorial (sintético)</h2>
+            <p class="nota">Plantilla del cargo: valores que se heredan al asignar. La edición de la plantilla no toca las asignaciones ya guardadas.</p>
+          </div>
+          <span class="etiqueta ok">Ponderación 100% válida</span>
+          <div class="acciones">
+            <button class="boton secundario" type="button">Editar pauta general</button>
+          </div>
+        </div>
+
+        <div class="tabla-marco">
+          <table>
+            <caption>Ítems de desempeño del cargo y avance del equipo en el período abierto.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ítem de desempeño</th>
+                <th scope="col">Ponderación</th>
+                <th scope="col">Meta estándar</th>
+                <th scope="col">Avance del equipo</th>
+                <th scope="col">Cumplimiento ponderado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Llamadas telefónicas
+                  <div class="ind"><div class="desc">Contacto telefónico efectivo con organizaciones.</div></div>
+                </th>
+                <td class="num">60%</td>
+                <td class="num">12 llamadas</td>
+                <td>
+                  <div class="barra">
+                    <div class="barra-top"><b>5 / 12</b><span>promedio equipo</span></div>
+                    <div class="riel"><div class="relleno medio" style="width:42%"></div></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="barra">
+                    <div class="barra-top"><b>42%</b><span>aporta 25,2 pts</span></div>
+                    <div class="riel"><div class="relleno medio" style="width:42%"></div></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="fila-acciones">
+                    <button class="boton secundario chico" type="button">Editar</button>
+                    <button class="boton secundario chico peligro" type="button">Desactivar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Visitas a terreno y mediación
+                  <div class="ind"><div class="desc">Visitas presenciales con registro de conflicto o acuerdo.</div></div>
+                </th>
+                <td class="num">40%</td>
+                <td class="num">8 visitas</td>
+                <td>
+                  <div class="barra">
+                    <div class="barra-top"><b>7 / 8</b><span>promedio equipo</span></div>
+                    <div class="riel"><div class="relleno" style="width:88%"></div></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="barra">
+                    <div class="barra-top"><b>88%</b><span>aporta 35,2 pts</span></div>
+                    <div class="riel"><div class="relleno" style="width:88%"></div></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="fila-acciones">
+                    <button class="boton secundario chico" type="button">Editar</button>
+                    <button class="boton secundario chico peligro" type="button">Desactivar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="total">Total pauta marco</td>
+                <td class="num total">100%</td>
+                <td class="total">20 requerimientos</td>
+                <td class="total">12 realizados</td>
+                <td class="num total">60,4% ponderado</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <div class="seccion-cab">
+        <h2>Asignaciones individuales por funcionario</h2>
+        <span class="cuenta">3 funcionarios en nómina · 2 con asignaciones</span>
+        <div class="acciones">
+          <button class="boton secundario" type="button">Ver matriz comparativa del equipo</button>
+        </div>
+      </div>
+
+      <div class="rejilla">
+        <article class="persona activa" aria-labelledby="p-ana">
+          <div class="persona-cab">
+            <span class="avatar" aria-hidden="true">AS</span>
+            <span class="persona-txt"><strong id="p-ana">Ana Sintética</strong><span>Analista territorial (sintético)</span></span>
+          </div>
+          <span class="etiqueta warn">Edición reciente</span>
+          <dl>
+            <dt>Metas asignadas</dt><dd>2</dd>
+            <dt>Ponderación</dt><dd>100%</dd>
+            <dt>Cumplimiento</dt><dd>60%</dd>
+          </dl>
+          <div class="pie-persona">
+            <button class="boton secundario" type="button">Ver asignación</button>
+          </div>
+        </article>
+
+        <article class="persona" aria-labelledby="p-bruno">
+          <div class="persona-cab">
+            <span class="avatar" aria-hidden="true">BS</span>
+            <span class="persona-txt"><strong id="p-bruno">Bruno Sintético</strong><span>Analista territorial (sintético)</span></span>
+          </div>
+          <span class="etiqueta neutra">Guardado</span>
+          <dl>
+            <dt>Metas asignadas</dt><dd>2</dd>
+            <dt>Ponderación</dt><dd>100%</dd>
+            <dt>Cumplimiento</dt><dd>35%</dd>
+          </dl>
+          <div class="pie-persona">
+            <button class="boton secundario" type="button">Ver asignación</button>
+          </div>
+        </article>
+
+        <article class="persona sin" aria-labelledby="p-carla">
+          <div class="persona-cab">
+            <span class="avatar" aria-hidden="true">CS</span>
+            <span class="persona-txt"><strong id="p-carla">Carla Sintética</strong><span>Analista territorial (sintético)</span></span>
+          </div>
+          <span class="etiqueta bad">Sin asignaciones</span>
+          <p class="vacio">No tiene metas asignadas en este período. No es 0% de avance: simplemente no hay pauta personal todavía.</p>
+          <div class="pie-persona">
+            <button class="boton principal" type="button">Asignar metas</button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="pie-pagina">
+      <span class="estado-servidor">Servidor en línea · v5.4.1</span>
+      <span>Ilustre Municipalidad de La Serena · Sistema de Gestión de Requerimientos y Metas</span>
+      <nav aria-label="Enlaces institucionales">
+        <a href="#">Manual de pautas</a>
+        <a href="#">Normativa de cumplimiento</a>
+        <a href="#">Delegación Municipal Aurora</a>
+      </nav>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

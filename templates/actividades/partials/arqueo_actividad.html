@@ -1,0 +1,29 @@
+{% comment %}
+Arqueo completo de la actividad (T2b). Un mismo parcial alimenta los dos
+detalles autorizados: la ficha del dueño Funcionario en Mis actividades y
+la revisión de la Mesa del Delegado. Muestra todos los campos del registro
+—descripción, acción, contacto declarado, teléfono, territorio y vínculo
+comunal con su conciliación entre la instantánea guardada
+(organizacion_nombre) y el nombre vigente del catálogo— sin ocultar nada
+del estado que cada rol ya puede consultar. Sin vínculo no inventa valores.
+
+La clase ``revision-meta`` conserva el contrato de marcado de la revisión
+SaaS; los llamadores con ``con_contacto``/``con_descripcion`` (el listado
+del Funcionario) añaden las filas que su página no muestra en otro lugar,
+para no duplicar datos que la Mesa ya presenta en su encabezado y en «Ver
+contacto».
+{% endcomment %}
+<dl class="revision-meta">
+  <div><dt>Responsable</dt><dd>{{ actividad.funcionario.get_full_name }}</dd></div>
+  <div><dt>Ítem</dt><dd>{{ actividad.item.nombre }}</dd></div>
+  <div><dt>Fecha</dt><dd><time datetime="{{ actividad.fecha|date:'Y-m-d' }}">{{ actividad.fecha|date:"d-m-Y" }}</time></dd></div>
+  <div class="arqueo-ancho"><dt>Organización comunal</dt><dd>{% if actividad.organizacion_id and actividad.organizacion.nombre != actividad.organizacion_nombre %}{{ actividad.organizacion_nombre|default:"Sin nombre registrado" }} · hoy en el catálogo: {{ actividad.organizacion.nombre }}{% elif actividad.organizacion_id or actividad.organizacion_nombre %}{{ actividad.organizacion_nombre }}{% else %}Sin organización comunal{% endif %}</dd></div>
+  <div><dt>Persona de contacto</dt><dd>{{ actividad.contacto_persona.nombre|default:"Sin persona de contacto" }}</dd></div>
+  <div><dt>Territorio</dt><dd>{{ actividad.territorio|default:"Sin territorio" }}</dd></div>
+  <div><dt>Acción</dt><dd>{{ actividad.accion|default:"Sin acción" }}</dd></div>
+  <div><dt>En El Tubo</dt><dd>{% if actividad.ingresa_agenda %}Visible en El Tubo{% else %}No está en El Tubo{% endif %}</dd></div>
+  {% if actividad.asignada_por_id %}<div><dt>Asignada por</dt><dd>{{ actividad.asignada_por.get_full_name }}</dd></div>{% endif %}
+  {% if con_descripcion %}<div class="arqueo-ancho"><dt>Descripción</dt><dd>{{ actividad.descripcion|linebreaksbr }}</dd></div>{% endif %}
+  {% if con_contacto %}<div><dt>Contacto declarado</dt><dd>{{ actividad.contacto|default:"Sin contacto" }}</dd></div>
+  <div><dt>Teléfono</dt><dd>{{ actividad.telefono|default:"Sin teléfono" }}</dd></div>{% endif %}
+</dl>

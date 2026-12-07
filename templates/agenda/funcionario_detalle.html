@@ -1,0 +1,10 @@
+{% extends "agenda/base_agenda.html" %}
+{% block title %}Detalle de funcionario · SGR{% endblock %}
+{% block agenda_content %}
+<a class="volver" href="{% url 'cuentas:inicio' %}{% if periodo %}?periodo={{ periodo.pk }}{% endif %}">← Mi delegación</a>
+{% include "agenda/partials/cabecera.html" with titulo=persona.get_full_name subtitulo=persona.cargo.nombre %}
+<div class="card acts"><a class="btn sec" href="{% url 'indicadores:metas' %}?cargo={{ persona.cargo_id }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}&amp;funcionario={{ persona.pk }}">Metas</a><a class="btn sec" href="{% url 'organizacion:felicitacion_reclamo_list' %}?funcionario={{ persona.pk }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}">Felicitaciones y reclamos</a><a class="btn sec" href="{% url 'actividades:historial_validaciones' %}?funcionario={{ persona.pk }}">Actividades</a><a class="btn sec" href="{% url 'agenda:tubo' %}?funcionario={{ persona.pk }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}&amp;seccion=compromisos">Compromisos</a></div>
+{% include "agenda/partials/conteos.html" %}
+{% include "agenda/partials/reconocimiento.html" with recon=reconocimiento %}
+{% include "agenda/partials/metas.html" %}
+{% endblock %}

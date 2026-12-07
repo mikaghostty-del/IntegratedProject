@@ -1,0 +1,24 @@
+/* Reconocimientos · presentación del listado (odd/tasks/ui-banner-sgr.md, T2)
+   Sólo tokens existentes. Sin colores nuevos. */
+
+.chip-filtro{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:6px 11px;border-radius:99px;
+  border:1px solid var(--accent);background:var(--soft);color:var(--ink);min-height:44px}
+.chip-filtro b{font-weight:650}
+
+.vacio-caja{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}
+.vacio-caja strong{display:block;font-size:14px;margin-bottom:4px}
+.vacio-caja span{font-size:12.5px;color:var(--muted)}
+
+/* objetivos táctiles en paginación y acciones del listado */
+.acts > a, .acts > button{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+.acts > span{align-self:center}
+
+/* tabla: contención y corte de tokens largos */
+.tw{overflow-x:auto}
+.tw table th, .tw table td{overflow-wrap:anywhere}
+.tw table td a{min-height:24px;display:inline-flex;align-items:center}
+
+@media (max-width:640px){
+  .hero .acts{width:100%;flex-wrap:wrap;gap:8px}
+  .card.acts > label, .card.acts > .note{width:100%}
+}

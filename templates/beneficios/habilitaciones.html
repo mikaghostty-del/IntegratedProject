@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}?v=beneficios-tabla-5">
+<link rel="stylesheet" href="{% static 'beneficios/habilitaciones.css' %}?v=3">
+<script src="{% static 'beneficios/habilitaciones.js' %}" defer></script>
+{% endblock %}
+{% block title %}Habilitar inscripción · Beneficios · SGR{% endblock %}
+{% block content %}
+<div class="beneficios-pantalla">
+<section class="beneficios-hero" aria-labelledby="beneficios-titulo">
+  <p class="beneficios-contexto">
+    <span class="beneficios-contexto-modulo">Beneficios</span>
+    {% if seleccionada %}
+      <span class="beneficios-contexto-sep" aria-hidden="true">/</span>
+      <span>{{ seleccionada.delegacion.nombre }}</span>
+    {% endif %}
+  </p>
+  <div class="beneficios-hero-fila">
+    <h2 id="beneficios-titulo">Habilitar inscripción</h2>
+    <div class="beneficios-hero-acciones">
+      {% if seleccionada %}<a class="btn lt" href="{% url 'beneficios:cierre_cobertura' %}?cobertura={{ seleccionada.pk }}">Cerrar inscripciones</a>{% endif %}
+      <a class="btn lt" href="{% url 'beneficios:inscripcion_listado' %}">Ver inscripciones</a>
+    </div>
+  </div>
+</section>
+
+{% if not coberturas %}
+<div class="card">
+  <h3>Sin beneficios con cobertura</h3>
+  <p class="note">No hay beneficios disponibles para tu delegación.</p>
+</div>
+{% else %}
+<div class="card habilitaciones-tarjeta">
+  <form method="post" aria-describedby="habilitaciones-ayuda" data-habilitaciones novalidate>
+    {% csrf_token %}
+    <div class="habilitaciones-cabecera">
+      <div>
+        <h3>Habilitar por cargo o funcionario</h3>
+        <p class="note">Define quién puede inscribir en tu delegación.</p>
+        <p class="note" id="habilitaciones-ayuda">Elige al menos un cargo o funcionario.</p>
+      </div>
+      <div>
+        <label for="{{ form.cobertura.id_for_label }}">{{ form.cobertura.label }} *</label>
+        {{ form.cobertura }}
+        {% if form.cobertura.errors %}<div class="emsg" id="{{ form.cobertura.auto_id }}_error" role="alert">{{ form.cobertura.errors }}</div>{% endif %}
+      </div>
+    </div>
+    {% if form.non_field_errors %}<div class="emsg" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="habilitaciones-paneles">
+      {% for campo in form %}
+      {% if campo.use_fieldset %}
+      <fieldset class="habilitaciones-opciones" aria-describedby="{{ campo.auto_id }}_helptext{% if campo.errors %} {{ campo.auto_id }}_error{% endif %}">
+        <legend>{{ campo.label }}</legend>
+        <p class="note" id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</p>
+        {% if campo.errors %}<div class="emsg" id="{{ campo.auto_id }}_error" role="alert">{{ campo.errors }}</div>{% endif %}
+        {% if campo.name == 'funcionarios' %}
+        <div class="habilitaciones-filtro" data-filtro-funcionarios hidden>
+          <label for="filtrar-funcionarios">Filtrar funcionarios</label>
+          <input type="search" id="filtrar-funcionarios" aria-controls="habilitaciones-funcionarios">
+        </div>
+        {% endif %}
+        <div class="habilitaciones-lista" id="habilitaciones-{{ campo.name }}">
+          {% for opcion in campo %}
+            <div class="habilitaciones-opcion" data-opcion>{{ opcion }}</div>
+          {% empty %}
+            <p class="note">No hay opciones disponibles.</p>
+          {% endfor %}
+        </div>
+        {% if campo.name == 'funcionarios' %}<p class="note" data-filtro-estado role="status"></p>{% endif %}
+      </fieldset>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="habilitaciones-pie">
+      <p class="note habilitaciones-aviso"><span aria-hidden="true">i</span>Las habilitaciones se aplican al guardar.</p>
+      <div class="acts habilitaciones-acciones">
+        <button class="btn sec" type="reset">Restablecer selección</button>
+        <button class="btn" type="submit"><span aria-hidden="true">✓</span> Habilitar inscripción</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Habilitaciones registradas</h3>
+  {% if seleccionada %}
+    <p class="note">{{ seleccionada }}</p>
+  {% else %}
+    <p class="note">Seleccione un beneficio para ver sus habilitaciones.</p>
+  {% endif %}
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th scope="col">Fuente</th>
+        <th scope="col">Habilitación</th>
+      </tr></thead>
+      <tbody>
+      {% for habilitacion in habilitaciones_cargo %}
+        <tr>
+          <td data-label="Fuente">Cargo</td>
+          <td data-label="Habilitación">{{ habilitacion.cargo.nombre }}</td>
+        </tr>
+      {% endfor %}
+      {% for habilitacion in habilitaciones_funcionario %}
+        <tr>
+          <td data-label="Fuente">Funcionario</td>
+          <td data-label="Habilitación">{{ habilitacion.funcionario.get_full_name }}</td>
+        </tr>
+      {% endfor %}
+      {% if not habilitaciones_cargo and not habilitaciones_funcionario %}
+        <tr><td colspan="2" class="vacio">Sin habilitaciones registradas.</td></tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </div>
+  {% if funcionarios_autorizados %}
+  <p class="note">Funcionarios autorizados: {{ funcionarios_autorizados|length }}.</p>
+  <details>
+    <summary>Ver funcionarios autorizados</summary>
+    <ul>
+      {% for funcionario in funcionarios_autorizados %}<li>{{ funcionario.get_full_name }}</li>{% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</div>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+<h2 id="item-panel-title">{% if item %}Editar ítem{% else %}Agregar ítem{% endif %}</h2>
+<p>Delegación: {{ delegacion.nombre|default:"No disponible" }} · Cargo: {{ cargo.nombre|default:"No disponible" }}</p>
+<form method="post" action="{% if item %}{% url 'indicadores:item_editar' item.pk %}{% else %}{% url 'indicadores:item_nuevo' %}{% endif %}" data-item-form>
+  {% csrf_token %}
+  {% if not item %}<input type="hidden" name="cargo" value="{{ form.cargo.value|default_if_none:'' }}">{% if form.delegacion %}<input type="hidden" name="delegacion" value="{{ form.delegacion.value|default_if_none:'' }}">{% endif %}{% endif %}
+  {{ form.non_field_errors }}{{ form.cargo.errors }}{{ form.delegacion.errors }}
+  <p><label for="{{ form.nombre.id_for_label }}">Nombre</label> {{ form.nombre }} {{ form.nombre.errors }}</p>
+  <div class="acts"><button type="submit" class="btn">Guardar ítem</button><button type="button" class="btn sec" data-cancel-panel>Cancelar</button></div>
+</form>

@@ -1,0 +1,7 @@
+<span class="tubo-codigo">{{ act.codigo }}</span><h4>{{ act.descripcion }}</h4>
+<p>{{ act.item.nombre }}</p>
+<dl><div><dt>Responsable</dt><dd>{{ act.funcionario.get_full_name }}</dd></div><div><dt>Cargo</dt><dd>{{ act.item.cargo.nombre }}</dd></div><div><dt>Contacto</dt><dd>{{ act.contacto|default:'Sin informar' }}</dd></div><div><dt>Teléfono</dt><dd>{{ act.telefono|default:'Sin informar' }}</dd></div><div><dt>Fecha registrada</dt><dd>{{ act.fecha|date:'d-m-Y' }}</dd></div><div><dt>Evidencia</dt><dd>{% include 'agenda/partials/estado_evidencia.html' with estado=act.evidencia.estado %}</dd></div></dl>
+{% if es_delegado or act.funcionario_id == request.user.pk %}
+<p class="tubo-nota">{{ act.accion|default:'Sin informar' }}</p>
+{% if act.evidencia %}<div class="tubo-ficha-acciones"><a href="{% url 'actividades:archivo_evidencia' act.evidencia.pk %}">Ver foto protegida</a>{% if es_delegado and request.user.is_active and act.evidencia.estado == 'pendiente' %}<a href="{% url 'actividades:validar' act.evidencia.pk %}">Revisar evidencia</a>{% endif %}</div>{% endif %}
+{% else %}<p>Solo consulta del equipo</p>{% endif %}

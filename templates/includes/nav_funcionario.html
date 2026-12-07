@@ -1,0 +1,16 @@
+{# Cargo: Funcionario. Registra actividades y evidencias. #}
+{% with route=request.resolver_match.view_name|default:'' %}
+<nav class="nav" id="nav-principal" aria-label="Navegación principal">
+  <a class="brand" href="{% url 'cuentas:inicio' %}">{% include "includes/_marca.html" %}<small>Mi ficha</small></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-principal" data-nav-toggle>Menú</button>
+  <a class="l{% if route == 'agenda:perfil' %} on{% endif %}" href="{% url 'agenda:perfil' %}"{% if route == 'agenda:perfil' %} aria-current="page"{% endif %}>Mi cumplimiento</a>
+  <a class="l{% if route == 'actividades:registrar' or route == 'actividades:actividad_realizada' %} on{% endif %}" href="{% url 'actividades:actividad_realizada' %}"{% if route == 'actividades:registrar' or route == 'actividades:actividad_realizada' %} aria-current="page"{% endif %}>Registrar actividad</a>
+  <a class="l{% if route == 'actividades:mis_actividades' %} on{% endif %}" href="{% url 'actividades:mis_actividades' %}"{% if route == 'actividades:mis_actividades' %} aria-current="page"{% endif %}>Mis actividades</a>
+  <a class="l{% if route == 'actividades:cambios' %} on{% endif %}" href="{% url 'actividades:cambios' %}"{% if route == 'actividades:cambios' %} aria-current="page"{% endif %}>Historial de cambios</a>
+  <a class="l{% if route == 'agenda:tubo' %} on{% endif %}" href="{% url 'agenda:tubo' %}"{% if route == 'agenda:tubo' %} aria-current="page"{% endif %}>Agenda colectiva</a>
+  <a class="l{% if 'beneficios:' in route %} on{% endif %}" href="{% url 'beneficios:inscripcion_listado' %}"{% if 'beneficios:' in route %} aria-current="page"{% endif %}>Beneficios</a>
+  <a class="l{% if 'organizacion:comunitaria_' in route %} on{% endif %}" href="{% url 'organizacion:comunitaria_list' %}"{% if 'organizacion:comunitaria_' in route %} aria-current="page"{% endif %}>Organizaciones comunitarias</a>
+  <a class="l{% if 'organizacion:felicitacion_reclamo_' in route %} on{% endif %}" href="{% url 'organizacion:felicitacion_reclamo_list' %}"{% if 'organizacion:felicitacion_reclamo_' in route %} aria-current="page"{% endif %}>Felicitaciones y reclamos</a>
+  {% include "includes/_usuario_nav.html" %}
+</nav>
+{% endwith %}

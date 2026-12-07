@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Formulario de delegación · SGR{% endblock %}
+
+{# Este template lo usan DOS vistas: DelegacionCreateView (crear) y DelegacionUpdateView (editar). #}
+{# "object" es la delegación que se edita; al CREAR no existe (es None). Por eso se pregunta {% if object %}. #}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">Organización</span><h2>Formulario de delegación</h2></div></div>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form">
+        <label>Nombre{{ form.nombre }}
+        {{form.nombre.errors}}</label>
+        {# LUGAR 1: la casilla Activa solo se muestra al CREAR. Al editar, el estado se cambia con los botones de abajo. #}
+        {% if not object %}
+          <label class="campo-checkbox">{{ form.activa }} <span>Activa</span>
+          {{form.activa.errors}}</label>
+        {% endif %}
+      </div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit">Guardar</button>
+        {# LUGAR 2: botones de estado, solo al EDITAR. type="button" evita que envíen el formulario. #}
+        {# popovertarget="conf-N" abre el aviso que tiene id="conf-N" (se define abajo, en el LUGAR 3). #}
+        {% if object %}
+          {% if object.activa %}
+            <button class="btn bad" type="button" popovertarget="conf-{{ object.pk }}">Desactivar</button>
+          {% else %}
+            <button class="btn ok" type="button" popovertarget="conf-{{ object.pk }}">Activar</button>
+          {% endif %}
+        {% endif %}
+        <a class="btn sec" href="{% url 'organizacion:delegacion_list' %}">Cancelar</a>
+      </div>
+    </form>
+
+    {# LUGAR 3: el aviso de confirmación va FUERA del <form> (no se pueden anidar formularios). #}
+    {# "as url_estado" guarda la dirección en una variable, que el include usa como destino del POST. #}
+    {# Parámetros del include: id (une botón y aviso), nombre (texto), url, accion y clase (color del botón). #}
+    {% if object %}
+      {% if object.activa %}
+        {% url 'organizacion:delegacion_delete' pk=object.pk as url_estado %}
+        {% include "includes/_confirmar_desactivar.html" with id=object.pk nombre=object.nombre url=url_estado accion="desactivar" clase="bad" %}
+      {% else %}
+        {% url 'organizacion:delegacion_activar' pk=object.pk as url_estado %}
+        {% include "includes/_confirmar_desactivar.html" with id=object.pk nombre=object.nombre url=url_estado accion="activar" clase="ok" %}
+      {% endif %}
+    {% endif %}
+  </div>
+{% endblock %}

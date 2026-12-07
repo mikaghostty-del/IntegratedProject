@@ -1,0 +1,18 @@
+<form method="get" class="resumen-filtros">
+  <label>Período<select name="periodo">
+    <option value=""{% if not periodo %} selected{% endif %}>Período abierto</option>
+    {% for p in periodos %}<option value="{{ p.pk }}"{% if periodo.pk == p.pk %} selected{% endif %}>{{ p.nombre }}{% if not p.abierto %} · cerrado{% endif %}</option>{% endfor %}
+  </select></label>
+  <label>Ordenar por<select name="orden">{% for clave, etiqueta in campos_orden %}<option value="{{ clave }}"{% if orden == clave %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></label>
+  <label>Dirección<select name="direccion"><option value="asc"{% if direccion == 'asc' %} selected{% endif %}>Ascendente</option><option value="desc"{% if direccion == 'desc' %} selected{% endif %}>Descendente</option></select></label>
+  <button class="btn" type="submit">Aplicar</button>
+</form>
+{% if periodo %}<p class="resumen-periodo">{{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% if not periodo.abierto %} · Período cerrado{% endif %}</p>
+{% else %}<p class="banner">No hay un período abierto. Selecciona uno del historial.</p>{% endif %}
+<details class="resumen-calculo">
+  <summary>Cómo se calcula</summary>
+  <div>
+    <p>Conteos personales de funcionarios activos en el período seleccionado: estados actuales de evidencia, no decisiones históricas. Total = aprobadas + en revisión + rechazadas + sin evidencia.</p>
+    <p>El cumplimiento se comparte por cargo; no es una puntuación individual. La delegación muestra el promedio canónico de sus funcionarios activos por cargo, no la proporción de sus actividades aprobadas. Las aprobaciones históricas de personal inactivo siguen aportando al avance del cargo.</p>
+  </div>
+</details>

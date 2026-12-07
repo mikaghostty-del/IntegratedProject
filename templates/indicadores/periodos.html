@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Períodos · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Administrador</span><h2>Períodos</h2></div>
+    <div class="acts"><a class="btn lt" href="#">+ Nuevo período</a></div>
+  </div>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Período</th><th>Inicio</th><th>Término</th><th>Días</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {# TODO: recorrer los objetos con un for de Django #}
+        <tr><td colspan="6" class="vacio">Sin registros todavía.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

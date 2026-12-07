@@ -1,0 +1,120 @@
+{% if personas_ind or busqueda %}
+<section class="ind-seccion" aria-label="Metas por funcionario">
+  <form class="metas-filtros metas-busqueda" method="get" role="search" aria-label="Buscar funcionarios">
+    {% if es_admin and delegacion %}<input type="hidden" name="delegacion" value="{{ delegacion.pk }}">{% endif %}
+    <input type="hidden" name="cargo" value="{{ cargo.pk }}">
+    <input type="hidden" name="periodo" value="{{ periodo.pk }}">
+    {% if funcionario_ind %}<input type="hidden" name="funcionario" value="{{ funcionario_ind.pk }}">{% endif %}
+    <label>Buscar por nombre o apellido <input type="search" name="q" value="{{ busqueda }}" maxlength="120"></label>
+    <button class="btn sec" type="submit">Buscar</button>
+    {% if busqueda %}<a class="btn sec" href="{% querystring q=None %}">Limpiar búsqueda</a>{% endif %}
+  </form>
+  {% if busqueda %}<p class="note" role="status">{% if resultados %}{{ resultados }} resultado{{ resultados|pluralize }}{% else %}No se encontraron funcionarios. Prueba con otro nombre o apellido.{% endif %}</p>{% endif %}
+
+  {% if not funcionario_ind or busqueda %}
+  <nav class="metas-personas" aria-label="Funcionarios del cargo">
+    {% for fila in personas_ind %}{% if fila.persona.pk != funcionario_ind.pk %}
+    <a class="metas-persona-card" href="{% querystring funcionario=fila.persona.pk cargo=cargo.pk periodo=periodo.pk delegacion=delegacion.pk q=busqueda vista='funcionario' %}">
+      <span class="metas-persona-iniciales" aria-hidden="true">{{ fila.persona.first_name|slice:':1' }}{{ fila.persona.last_name|slice:':1' }}</span>
+      <span class="metas-persona-cuerpo">
+        <span class="metas-persona-fila">
+          <strong>{{ fila.persona.get_full_name }}</strong>
+          {% if fila.metas %}<span class="metas-persona-logro {{ fila.nivel }}">{{ fila.logro }}% de logro</span>
+          {% else %}<span class="metas-persona-sin-meta">Sin asignar</span>{% endif %}
+        </span>
+        <span class="note">{{ fila.persona.cargo.nombre }}</span>
+        <span class="metas-persona-fila metas-persona-datos">
+          {% if fila.metas %}<span>{{ fila.metas }} meta{{ fila.metas|pluralize }} asignada{{ fila.metas|pluralize }}</span><span>{{ fila.peso }}% ponderado</span>
+          {% else %}<span>Heredará la plantilla del cargo</span>{% endif %}
+        </span>
+        {% if fila.metas %}<span class="metas-persona-barra {{ fila.nivel }}" aria-hidden="true"><span style="width:{% if fila.logro > 100 %}100{% else %}{{ fila.logro }}{% endif %}%"></span></span>{% endif %}
+      </span>
+    </a>
+    {% endif %}{% endfor %}
+  </nav>
+  {% endif %}
+
+  {% if funcionario_ind %}
+  <nav class="ind-acciones metas-accesos" aria-label="Accesos del funcionario">
+    {% if es_admin and delegacion %}
+    <a class="btn sec" href="{% url 'agenda:delegacion_detalle' delegacion.pk %}?periodo={{ periodo.pk }}">Detalle de la delegación</a>
+    {% else %}
+    <a class="btn sec" href="{% url 'agenda:funcionario_detalle' funcionario_ind.pk %}?periodo={{ periodo.pk }}">Detalle del funcionario</a>
+    {% endif %}
+    <a class="btn sec" href="{% url 'organizacion:felicitacion_reclamo_list' %}?funcionario={{ funcionario_ind.pk }}&amp;periodo={{ periodo.pk }}">Felicitaciones y reclamos</a>
+    <a class="btn sec" href="{% url 'cuentas:ausencias_list' %}?funcionario={{ funcionario_ind.pk }}&amp;periodo={{ periodo.pk }}">Registro de ausencias</a>
+  </nav>
+  <div class="ind-panel">
+    <div class="ind-panel-cab">
+      <div>
+        <h4>{{ funcionario_ind.get_full_name }}</h4>
+        <p class="note">Las metas individuales no cambian la plantilla del cargo.</p>
+        <a class="btn sec" href="{% querystring delegacion=delegacion.pk cargo=cargo.pk periodo=periodo.pk q=busqueda funcionario=funcionario_ind.pk vista='plantilla' %}#metas-nuevo-item">Añadir ítem en la plantilla</a>
+      </div>
+      <div class="metas-resumen metas-resumen--{{ cumplimiento.nivel }}">
+        <label for="cumplimiento-total">Cumplimiento total</label>
+        <output id="cumplimiento-total">{{ cumplimiento.total }}%</output>
+        <span class="note">Con felicitaciones y reclamos</span>
+      </div>
+    </div>
+
+    {% if error %}<div class="banner bad" role="alert">No se guardó: {{ error }}</div>{% endif %}
+    <form method="post" class="ind-form">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="guardar_individual">
+      <input type="hidden" name="funcionario" value="{{ funcionario_ind.pk }}">
+      <input type="hidden" name="cargo" value="{{ cargo.pk }}">
+      {% if periodo %}<input type="hidden" name="periodo" value="{{ periodo.pk }}">{% endif %}
+      {% if es_admin and delegacion %}<input type="hidden" name="delegacion" value="{{ delegacion.pk }}">{% endif %}
+    <div class="tw" id="ind-tabla" tabindex="-1" role="region" aria-label="Asignaciones del funcionario elegido"><table class="mc-tabla ind-tabla">
+      <thead><tr>
+        <th scope="col">Ítem</th>
+        <th scope="col">Objetivo</th>
+        <th scope="col">Ponderación</th>
+        <th scope="col">Avance</th>
+      </tr></thead>
+      <tbody>
+      {% for f in filas_ind %}<tr>
+        <td class="item">{{ f.item.nombre }}
+          <p class="mc-sub ind-herencia">Base: {{ f.base_objetivo }} · {{ f.base_peso }}%</p>
+        </td>
+        <td class="r" data-label="Objetivo">{% if editable_ind and f.item.activo is False %}{{ f.objetivo }} <span class="note">(fija)</span>{% elif editable_ind %}<input type="number" name="objetivo_{{ f.item.pk }}" value="{{ f.objetivo|default_if_none:'' }}" min="1" max="2147483647" aria-label="Cantidad exigida de {{ f.item.nombre }}">{% elif f.objetivo %}{{ f.objetivo }}{% else %}<span class="note">sin asignar</span>{% endif %}</td>
+        <td class="r" data-label="Ponderación">{% if editable_ind and f.item.activo is False %}{{ f.peso }}% <span class="note">(fija)</span>{% elif editable_ind %}<input type="number" name="peso_{{ f.item.pk }}" value="{{ f.peso|default_if_none:'' }}" min="1" max="100" aria-label="Ponderación individual de {{ f.item.nombre }}">{% elif f.peso %}{{ f.peso }}%{% else %}<span class="note">—</span>{% endif %}</td>
+        <td class="r metas-avance" data-label="Avance">{% if f.objetivo %}{{ f.avance }} / {{ f.objetivo_ejecutado|default:f.objetivo }} · <strong>{{ f.pct }}%</strong>
+          <span class="barra {{ f.nivel }}" aria-hidden="true"><i style="width:{% if f.pct > 100 %}100{% else %}{{ f.pct }}{% endif %}%"></i></span>
+        {% else %}<span class="note">Sin asignar</span>{% endif %}</td>
+      </tr>{% empty %}<tr><td colspan="4" class="vacio">La plantilla del cargo no tiene ítems para comparar.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+
+    <div class="ind-pie">
+      <span>Ponderación total: <strong>{{ total_ind }}%</strong></span>
+      {% if editable_ind %}
+        <div class="metas-acciones-individual">
+          <button class="btn sec" type="submit" name="accion" value="restablecer" formnovalidate>Restablecer plantilla</button>
+          <button class="btn" type="submit">Guardar metas individuales</button>
+        </div>
+      {% else %}<span class="note">Período cerrado: solo lectura</span>{% endif %}
+    </div>
+    </form>
+    {% include 'indicadores/_metas_reconocimientos.html' %}
+    {% if actualizado %}
+    <p class="note ind-actualizado">Última actualización: {{ actualizado.cuando|date:"d-m-Y H:i" }}{% if actualizado.quien %} por {{ actualizado.quien }}{% endif %}</p>
+    {% endif %}
+  </div>
+  {% elif personas_ind %}
+  {% if error %}<p class="banner bad" role="alert">{{ error }}</p>{% endif %}
+  <p class="note">Elige una persona para ver sus metas.</p>
+  {% endif %}
+<script>
+  (function () {
+    var pedido = new URLSearchParams(window.location.search).get('funcionario');
+    if (!pedido) return;
+    var region = document.getElementById('ind-tabla');
+    if (region) { region.focus({ preventScroll: true }); }
+  })();
+</script>
+</section>
+{% endif %}
+
+{% if not personas_ind and not busqueda %}<p class="note">No hay funcionarios para el cargo y período seleccionados.</p>{% endif %}

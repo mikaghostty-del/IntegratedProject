@@ -1,0 +1,13 @@
+{
+  "title": "El Tubo · Mesa de trabajo municipal",
+  "brief": "Propuesta visual basada en la captura del Excel municipal del 29 de octubre y las dos capturas del 23 de octubre de 2026. Tabla compacta, detalle lateral, filtros agrupados y colores semánticos. Datos ficticios; sin implementación de producción ni cambios de permisos. Los campos de origen, territorio, área/persona y unidad son propuestas, no compromisos de backend. Paleta base y familias fallback del inventario existente design/system.md; no se modificó ese inventario histórico.",
+  "artboards": [
+    {
+      "file": "01-mesa-de-trabajo.html",
+      "title": "Tabla operativa con ficha lateral",
+      "tradeoff": "Mantiene el barrido por filas del Excel y evita columnas interminables; los avances y campos secundarios requieren seleccionar una solicitud. Desarrolla el seguimiento, no una segunda pantalla de histórico.",
+      "width": 1440,
+      "height": 1100
+    }
+  ]
+}

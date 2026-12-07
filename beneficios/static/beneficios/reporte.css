@@ -1,0 +1,621 @@
+/* Estilos del reporte analítico de Beneficios (Cifras del proceso por
+   festividad). Todo vive bajo .beneficios-reporte para no tocar el listado de
+   inscripciones, el alta ni el detalle. La paleta sale de tema.css (--surface,
+   --ink, --line, --accent, --nav, --nav-2, --accent-fg, --soft y los estados
+   --ok, --warn, --bad); el granate del sistema da la cabecera degradada, el
+   encabezado oscuro de las tablas y los detalles translúcidos. No se redefine
+   --bg ni el fondo del documento: el reporte se apoya en la superficie del
+   tema, en claro y en oscuro. */
+
+/* Escala local del reporte: una medida para cada nivel de lectura. */
+.beneficios-reporte {
+  --br-nota: .875rem;
+  --br-dato: 1rem;
+  --br-cifra: 1.125rem;
+  --br-titulo: 1.25rem;
+  --br-kpi: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.beneficios-reporte > * {
+  min-width: 0;
+}
+
+/* Superficies comunes: tarjetas y encabezados de sección. */
+.beneficios-reporte .br-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.beneficios-reporte .br-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  min-width: 0;
+}
+
+.beneficios-reporte .br-cabecera h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: var(--br-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.beneficios-reporte .br-cabecera p,
+.beneficios-reporte .br-cabecera span,
+.beneficios-reporte .br-cabecera small {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--br-nota);
+}
+
+.beneficios-reporte .br-cabecera small {
+  margin-left: auto;
+}
+
+.beneficios-reporte .br-cabecera small strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.beneficios-reporte .br-cabecera-flex > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.beneficios-reporte .br-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-family: var(--f-mono);
+  font-size: var(--br-nota);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.beneficios-reporte .br-bad > .br-chip {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.beneficios-reporte .br-pie {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--br-nota);
+  line-height: 1.5;
+}
+
+.beneficios-reporte .br-pie strong {
+  color: var(--ink);
+}
+
+.beneficios-reporte .br-vacio {
+  padding: 22px 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Filtros: festividad, acción y cobertura en una fila; fechas debajo. */
+.beneficios-reporte .br-filtros {
+  gap: 16px;
+}
+
+.beneficios-reporte .br-fila-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+}
+
+.beneficios-reporte .br-fila-filtros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.beneficios-reporte .br-etiqueta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.beneficios-reporte .br-etiqueta label {
+  color: var(--ink);
+}
+
+.beneficios-reporte .br-etiqueta small {
+  color: var(--muted);
+  font-size: var(--br-nota);
+}
+
+.beneficios-reporte .br-fila-filtros :is(label, select) {
+  max-width: 100%;
+  font-size: var(--br-dato);
+}
+
+.beneficios-reporte .br-fila-filtros .btn {
+  flex: 0 0 auto;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: var(--br-nota);
+}
+
+.beneficios-reporte .br-cobertura {
+  flex: 1 1 auto;
+  align-self: center;
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: var(--br-nota);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.beneficios-reporte .br-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--br-nota);
+}
+
+.beneficios-reporte .br-fechas strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Cinco indicadores con cifra serif, color de estado y pista de avance. */
+.beneficios-reporte .br-indicadores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.beneficios-reporte .br-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.beneficios-reporte .br-indicador h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--f-body);
+  font-size: var(--br-nota);
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.beneficios-reporte .br-indicador h2 > span {
+  flex: 0 0 auto;
+  font-size: var(--br-nota);
+}
+
+.beneficios-reporte .br-indicador strong {
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: var(--br-kpi);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.beneficios-reporte .br-indicador p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--br-nota);
+  line-height: 1.4;
+}
+
+/* Estados: la cifra, el icono y la barra toman el mismo color semántico. */
+.beneficios-reporte .br-ok {
+  color: var(--ok);
+}
+
+.beneficios-reporte .br-warn {
+  color: var(--warn);
+}
+
+.beneficios-reporte .br-bad {
+  color: var(--bad);
+}
+
+.beneficios-reporte .br-muted {
+  color: var(--muted);
+}
+
+.beneficios-reporte .br-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-style: normal;
+  vertical-align: middle;
+}
+
+.beneficios-reporte .br-icono {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--muted);
+  font-size: var(--br-nota);
+}
+
+/* Pistas de avance: una sola forma para indicadores, edad y entrega. */
+.beneficios-reporte progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  accent-color: var(--br-barra, var(--accent));
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.beneficios-reporte progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.beneficios-reporte progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--br-barra, var(--accent));
+  transition: width .2s ease;
+}
+
+.beneficios-reporte progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--br-barra, var(--accent));
+}
+
+.beneficios-reporte progress.br-ok {
+  --br-barra: var(--ok);
+}
+
+.beneficios-reporte .br-indicador progress {
+  margin-top: 2px;
+}
+
+/* Tablas: el desplazamiento vive en la tarjeta, nunca en el documento. */
+.beneficios-reporte .br-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 10px;
+}
+
+/* El contenedor recibe foco para desplazarse con teclado: el anillo se dibuja
+   por dentro para que el recorte horizontal no lo esconda. */
+.beneficios-reporte .br-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.beneficios-reporte .br-scroll table {
+  width: 100%;
+  min-width: 42rem;
+  table-layout: auto;
+  font-size: var(--br-dato);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.beneficios-reporte .br-scroll thead th {
+  padding: 10px 12px;
+  border-bottom: 0;
+  background: var(--nav-2);
+  color: color-mix(in srgb, var(--accent-fg) 88%, transparent);
+  font-size: var(--br-nota);
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-align: right;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.beneficios-reporte .br-scroll thead th:first-child {
+  text-align: left;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.beneficios-reporte .br-scroll thead th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.beneficios-reporte .br-scroll tbody tr {
+  height: 3rem;
+}
+
+.beneficios-reporte .br-scroll tbody :is(td, th) {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: var(--br-dato);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.beneficios-reporte .br-scroll tbody th,
+.beneficios-reporte .br-scroll tbody td.br-texto {
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-transform: none;
+}
+
+.beneficios-reporte .br-scroll tbody td.br-texto {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.beneficios-reporte .br-scroll tbody tr:last-child :is(td, th) {
+  border-bottom: 0;
+}
+
+.beneficios-reporte .br-avance {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.beneficios-reporte .br-avance progress {
+  flex: 1 1 auto;
+  height: 6px;
+}
+
+.beneficios-reporte .br-avance span {
+  min-width: 3ch;
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: var(--br-nota);
+  text-align: right;
+}
+
+.beneficios-reporte :is(.br-avance span, .br-scroll .br-chip, .br-cabecera small .br-chip) {
+  font-size: var(--br-dato);
+}
+
+/* Distribución 50/50: rango de edad y género, antes de las agrupaciones. */
+.beneficios-reporte .br-distribucion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  min-width: 0;
+}
+
+.beneficios-reporte .br-grafico {
+  align-self: stretch;
+}
+
+.beneficios-reporte .br-edades {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios-reporte .br-edades li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--br-dato);
+}
+
+.beneficios-reporte .br-edades li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.beneficios-reporte .br-edades strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.beneficios-reporte .br-edades li > div > span {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.beneficios-reporte .br-barra-genero {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+/* El ancho de cada tramo sale del conteo que la plantilla expone en
+   --br-cantidad: flex-grow proporcional, sin cálculos en la vista. */
+.beneficios-reporte .br-barra-genero span {
+  flex: var(--br-cantidad, 1) 1 0;
+  min-width: 2px;
+  background: var(--accent);
+}
+
+.beneficios-reporte .br-barra-genero span:nth-child(2) {
+  background: var(--ok);
+}
+
+.beneficios-reporte .br-barra-genero span:nth-child(3) {
+  background: var(--faro-b);
+}
+
+.beneficios-reporte .br-barra-genero span:nth-child(4) {
+  background: var(--warn);
+}
+
+.beneficios-reporte .br-barra-genero span:nth-child(5) {
+  background: var(--muted);
+}
+
+.beneficios-reporte .br-generos {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios-reporte .br-generos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: var(--br-dato);
+}
+
+.beneficios-reporte .br-generos li > span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.beneficios-reporte .br-edades li > div > span,
+.beneficios-reporte .br-generos strong {
+  color: var(--ink);
+  font-size: var(--br-cifra);
+  font-weight: 700;
+}
+
+.beneficios-reporte .br-generos strong {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.beneficios-reporte .br-edades small,
+.beneficios-reporte .br-generos small {
+  color: var(--ink);
+  font-size: var(--br-dato);
+  font-weight: 600;
+}
+
+.beneficios-reporte .br-generos small {
+  min-width: 4ch;
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.beneficios-reporte { container-type: inline-size; }
+
+@container (min-width: 900px) {
+  .beneficios-reporte .br-fechas { justify-content: space-between; }
+}
+
+.beneficios-reporte [aria-labelledby="br-agrupaciones"] thead th:nth-child(2) {
+  text-align: left;
+}
+
+/* Responsive: el reporte apila indicadores, gráficos y filtros sin que la
+   página gane ancho; las tablas siguen desplazándose dentro de su tarjeta. */
+@media (max-width: 1020px) {
+  .beneficios-reporte .br-indicadores {
+    grid-template-columns: repeat(auto-fit, minmax(186px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .beneficios-reporte .br-distribucion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .beneficios-reporte {
+    gap: 20px;
+  }
+
+  .beneficios-reporte .br-card {
+    padding: 16px;
+  }
+
+  .beneficios-reporte .br-cabecera small {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .beneficios-reporte .br-fila-filtros > div {
+    flex-basis: 100%;
+  }
+
+  .beneficios-reporte .br-cobertura {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .beneficios-reporte .br-fila-filtros .btn {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beneficios-reporte progress::-webkit-progress-value { transition: none; }
+}

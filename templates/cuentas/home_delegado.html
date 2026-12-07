@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load agenda_extras static %}
+{% block title %}Delegación {{ request.user.delegacion.nombre }} · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/agenda.css' %}?v=20261020-2"><link rel="stylesheet" href="{% static 'agenda/delegado_inicio.css' %}?v=stitch-7">{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <span class="tag"><span class="tag-dot"></span> Delegado <span class="tag-sep">•</span> {{ request.user.delegacion.nombre }}</span>
+    <h1>Delegación {{ request.user.delegacion.nombre }}</h1>
+    <p><span class="hero-icon" aria-hidden="true">📅</span> {% if periodo %}Período actual: {{ periodo.nombre }} · {{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% if not periodo.abierto %} · Período cerrado{% endif %}{% else %}No hay un período abierto.{% endif %}</p>
+  </div>
+</div>
+
+<div class="grid g4 mesa-kpis">
+  <div class="card kpi">
+    <div class="n">{{ equipo|length }}</div>
+    <div class="l">Funcionarios del equipo</div>
+    <span class="kpi-tag"><span>Plantilla</span> <span>👥</span></span>
+  </div>
+  <div class="card kpi">
+    <div class="n">{{ conteos.total }}</div>
+    <div class="l">Actividades registradas</div>
+    <span class="kpi-tag"><span>Período actual</span> <span>✓</span></span>
+  </div>
+  <div class="card kpi">
+    <div class="n">{{ total|entero }}%</div>
+    <div class="l">Resultado de mi equipo</div>
+    <div class="kpi-progreso"><div class="kpi-barra" style="width: {{ total|entero }}%"></div></div>
+  </div>
+  <div class="card kpi">
+    <div class="n">{{ atrasados }}</div>
+    <div class="l">Funcionarios atrasados</div>
+    <span class="kpi-tag"><span>Plantilla</span> <span>👥</span></span>
+  </div>
+  <div class="card kpi">
+    <div class="n">{{ conteos.pendientes }}</div>
+    <div class="l">Evidencias por validar</div>
+    <span class="kpi-tag"><span>Período actual</span> <span>⌛</span></span>
+  </div>
+  <div class="card kpi">
+    <div class="n">{{ mesa.cantidad }}</div>
+    <div class="l">Decisiones a tu cargo</div>
+    <span class="kpi-tag"><span>Períodos abiertos</span> <span>⏱</span></span>
+  </div>
+</div>
+
+<section class="tablero-delegacion" aria-labelledby="tablero-titulo">
+  <div class="tablero-cabecera">
+    <h2 id="tablero-titulo">Cumplimiento del equipo activo</h2>
+    <div class="acts"><a class="btn" href="{% url 'actividades:asignar' %}">Asignar actividad</a><a class="btn sec" href="{% url 'actividades:cola_validacion' %}">Validación</a><a class="btn sec" href="{% url 'actividades:historial_validaciones' %}">Historial</a><a class="btn sec" href="{% url 'indicadores:metas' %}">Metas</a></div>
+  </div>
+
+  <form method="get" class="card acts periodo-filtro">
+    {% if cargo_actual %}<input type="hidden" name="cargo" value="{{ cargo_actual }}">{% endif %}
+    <label>Período<select name="periodo">
+      <option value="">Período abierto</option>
+      {% for p in periodos %}<option value="{{ p.pk }}"{% if periodo.pk == p.pk %} selected{% endif %}>{{ p.nombre }}{% if not p.abierto %} · cerrado{% endif %}</option>{% endfor %}
+    </select></label><button class="btn sec" type="submit">Consultar</button>
+  </form>
+
+  {% include "agenda/partials/conteos.html" %}
+
+  <nav class="cargos-filtro" aria-label="Funcionarios por cargo">
+    {% for c in cargos %}
+    <a class="btn{% if cargo_actual != c.cargo.pk|stringformat:'s' %} sec{% endif %}" href="?cargo={{ c.cargo.pk }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}"{% if cargo_actual == c.cargo.pk|stringformat:'s' %} aria-current="true"{% endif %}>{{ c.cargo.nombre }} <span class="cargos-cantidad">{{ c.cantidad }}</span></a>
+    {% endfor %}
+  </nav>
+
+  <div class="grid tablero-equipo">
+    <div class="card center tablero-medidor">{% include "agenda/partials/medidor.html" with pct=total %}<div><p class="eyebrow">Delegación</p><h3>{{ request.user.delegacion.nombre }}</h3><p class="mini">{{ equipo|length }} funcionarios activos · promedio del equipo</p></div></div>
+    <div class="grid g3">
+      {% for emp in equipo_cargo %}<div class="card persona">
+        <div class="id"><span class="avatar sm">{{ emp.funcionario|iniciales }}</span><div><b>{{ emp.funcionario.get_full_name }}</b><span>{{ emp.funcionario.cargo.nombre }}</span></div></div>
+        <div class="linea">{% include "agenda/partials/semaforo.html" with pct=emp.total %}<span class="mini">Cumplimiento del cargo</span></div>
+        <div class="linea">{% include "agenda/partials/semaforo.html" with pct=emp.reconocimiento.puntaje %}<span class="mini">Resultado individual</span></div>
+        <p class="mini">Base de su resultado {{ emp.reconocimiento.base|entero }}% · ajuste personal {{ emp.reconocimiento.delta|entero }} puntos · {{ emp.reconocimiento.felicitaciones }} felicitaciones y {{ emp.reconocimiento.reclamos }} reclamos del período</p>
+        <a class="btn sec sm" href="{% url 'agenda:funcionario_detalle' emp.funcionario.pk %}{% if periodo %}?periodo={{ periodo.pk }}{% endif %}">Ver detalle</a>
+      </div>{% empty %}<div class="card vacio">No hay funcionarios activos en tu delegación.</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

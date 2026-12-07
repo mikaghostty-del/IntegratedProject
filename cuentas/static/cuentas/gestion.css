@@ -1,0 +1,32 @@
+.gestion-cuentas{display:grid;gap:24px;min-width:0;max-width:100%}
+.gestion-cuentas .gestion-cabecera{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;min-width:0}
+.gestion-cuentas .gestion-cabecera-titulos{display:grid;gap:8px;min-width:0;flex:1}
+.gestion-cuentas .gestion-cabecera-botones{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.gestion-cuentas .gestion-cabecera-botones .btn{min-width:160px;text-align:center;justify-content:center}
+.gestion-cuentas .note{max-width:80ch;overflow-wrap:anywhere}
+.gestion-cuentas .gestion-busqueda{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+.gestion-cuentas .gestion-campo{display:grid;gap:8px;min-width:0}
+.gestion-cuentas .gestion-filtros,.gestion-cuentas .gestion-acciones{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gestion-cuentas .btn{min-height:44px;padding:10px 16px;line-height:1.5}
+.gestion-cuentas .gestion-tabla{min-width:0;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.gestion-cuentas table{min-width:720px}
+.gestion-cuentas caption{text-align:left;padding:16px 20px;font-weight:600;color:var(--ink)}
+.gestion-cuentas th{background:var(--bg);padding:12px 20px;font-size:12px}
+.gestion-cuentas td{padding:16px 20px;overflow-wrap:anywhere}
+.gestion-cuentas .gestion-acciones{min-width:224px}
+.gestion-cuentas .gestion-insignia{display:inline-flex;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.gestion-cuentas .activa{background:var(--ok-bg);color:var(--ok)}
+.gestion-cuentas .inactiva{background:var(--bg);color:var(--muted)}
+.gestion-cuentas .gestion-estado.bad{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad)}
+.gestion-cuentas .gestion-estado.ok{color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok)}
+.gestion-cuentas .btn:hover{outline:1px solid currentColor;outline-offset:1px}
+.gestion-cuentas :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.gestion-cuentas .gestion-paginacion{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  .gestion-cuentas .gestion-busqueda{grid-template-columns:minmax(0,1fr);padding:16px}
+  .gestion-cuentas .gestion-filtros{align-items:stretch}
+  .gestion-cuentas .gestion-filtros .btn{flex:1}
+  .gestion-cuentas .gestion-cabecera .btn,
+  .gestion-cuentas .gestion-cabecera-botones,
+  .gestion-cuentas .gestion-cabecera-botones .btn{width:100%;align-items:stretch}
+}

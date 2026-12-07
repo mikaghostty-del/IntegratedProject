@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo registro · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>Nueva felicitación o reclamo</h2></div></div>
+<div class="card"><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+<p>Asigne el registro a un funcionario activo de su delegación. La felicitación requiere respaldo formal en PDF, JPG o PNG de hasta 5 MB; el reclamo registra mala atención del funcionario y no lleva respaldo.</p>
+<div class="form">{% for field in form %}<label>{{ field.label }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</label>{% endfor %}</div>
+<div class="acts"><button class="btn" type="submit">Guardar</button><a class="btn sec" href="{{ volver }}">Cancelar</a></div>
+</form></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Agenda colectiva · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Agenda</span><h2>Agenda colectiva</h2></div>
+    <div class="acts"><a class="btn lt" href="#">+ Nuevo compromiso</a></div>
+  </div>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Compromiso</th><th>Solicitante</th><th>Responsable</th><th>Fecha</th><th>Estado</th><th>Apoyo</th></tr></thead>
+      <tbody>
+        {# TODO: recorrer los objetos con un for de Django #}
+        <tr><td colspan="6" class="vacio">Sin registros todavía.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

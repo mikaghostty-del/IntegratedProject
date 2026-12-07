@@ -1,0 +1,14 @@
+{
+  "title": "Delegado · Mesa unificada",
+  "brief": "Implementation reference for the selected delegate workspace.",
+  "feature": "odd/tasks/delegado-mesa-unificada.md",
+  "artboards": [
+    {
+      "file": "01-mesa.html",
+      "title": "Mesa de revisión",
+      "tradeoff": "Chosen direction: operational overview and review in context.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

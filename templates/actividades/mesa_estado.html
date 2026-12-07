@@ -1,0 +1,6 @@
+{% if etapa == 'aprobada' %}Evidencia aprobada · puntaje pendiente
+{% elif etapa == 'solicitada' %}Corrección solicitada al funcionario
+{% elif etapa == 'enviada' %}Corrección enviada · revisión pendiente
+{% elif etapa == 'sin_evidencia' %}Evidencia pendiente de entrega
+{% else %}Evidencia pendiente de revisión
+{% endif %}

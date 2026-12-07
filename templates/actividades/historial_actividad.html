@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Historial de {{ actividad.codigo }} · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/agenda.css' %}">{% endblock %}
+
+{% block content %}
+  <a class="volver" href="{% url 'actividades:cambios' %}">← Historial de cambios</a>
+  <div class="pg-head">
+    <div>
+      <h1>Historial de la actividad <span class="mono">{{ actividad.codigo }}</span></h1>
+      <p class="pg-sub">{{ actividad.item.nombre }} · {{ actividad.fecha|date:"d-m-Y" }}{% if es_delegado %} · {{ actividad.funcionario.get_full_name }}{% endif %}</p>
+    </div>
+    <div class="pg-actions">
+      {% if evidencia %}<span class="st {% if evidencia.estado == 'aprobada' %}ok{% elif evidencia.estado == 'rechazada' %}no{% else %}wa{% endif %}">Evidencia {{ evidencia.get_estado_display|lower }}</span>{% else %}<span class="st">Sin evidencia</span>{% endif %}
+    </div>
+  </div>
+
+  {% if actividad.correccion_activa %}
+  <div class="card"><p>Corrección solicitada · <a href="{% url 'actividades:foto_correccion' actividad.correccion_activa.pk %}">Ver foto anterior</a></p></div>
+  {% endif %}
+  <div class="card">
+    <p class="mini" style="margin-bottom:12px">{{ actividad.descripcion|truncatechars:200 }}</p>
+    {% include "actividades/_linea_tiempo_actividad.html" %}
+  </div>
+{% endblock %}

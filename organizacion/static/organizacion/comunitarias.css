@@ -1,0 +1,282 @@
+/* Estilos propios del catálogo y ficha de organizaciones comunitarias. */
+
+/* Tabla responsiva en móvil: se apila por fila conservando etiquetas legibles. */
+@media (max-width: 700px) {
+  .comunitarias-tabla,
+  .comunitarias-tabla tbody,
+  .comunitarias-tabla tr,
+  .comunitarias-tabla td {
+    display: block;
+    width: 100%;
+  }
+
+  .comunitarias-tabla thead {
+    display: none;
+  }
+
+  .comunitarias-tabla .comunitarias-fila {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .comunitarias-tabla .comunitarias-fila:last-child {
+    border-bottom: 0;
+  }
+
+  .comunitarias-tabla .comunitarias-fila td {
+    padding: 5px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .comunitarias-tabla [data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+
+  .comunitarias-tabla .comunitarias-acciones .btn {
+    margin: 4px 4px 0 0;
+  }
+}
+
+/* El RUT nunca se parte en dos líneas. */
+.comunitarias-rut {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Detalle secundario desplegable dentro de las filas de directiva/historial. */
+.comunitarias-detalle {
+  margin-top: 6px;
+}
+
+.comunitarias-detalle > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  list-style-position: inside;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.comunitarias-meta {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--line);
+  background: var(--soft);
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+
+.comunitarias-meta dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.comunitarias-meta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Estado de vigencia: el color acompaña al texto, nunca lo reemplaza. */
+.estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.estado-vigente {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.estado-proximo {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.estado-vencido {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.estado-futuro {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.estado-sin-fechas {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.estado-alerta {
+  outline: 1px solid currentColor;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aviso {
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-bg);
+  border-radius: 4px;
+}
+
+/* Barra de búsqueda principal y panel colapsable de filtros adicionales. */
+.comunitarias-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comunitarias-filtros-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.comunitarias-busqueda-principal {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.comunitarias-filtros-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.comunitarias-filtros-extra {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.comunitarias-filtros-extra[hidden],
+.comunitarias-alta-panel[hidden] {
+  display: none;
+}
+
+.comunitarias-conteo {
+  margin: 0;
+  font-size: 13px;
+}
+
+.comunitarias-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 6px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Grilla coherente para formularios y filtros: 1 columna en móvil, multi-columna en escritorio. */
+.comunitarias-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.comunitarias-form-grid label,
+.comunitarias-form-grid .comunitarias-campo {
+  width: 100%;
+  min-width: 0;
+}
+
+.comunitarias-campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.comunitarias-alta-cabecera {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.comunitarias-alta-panel {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Casillas de verificación alineadas en fila junto a su etiqueta y con área táctil cómoda. */
+.comunitarias-check-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comunitarias-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.comunitarias-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.comunitarias-alta-cabecera small,
+.comunitarias-check-grupo small,
+.comunitarias-form-grid small {
+  display: block;
+  font-weight: 400;
+}
+
+.comunitarias-tabla td .chip {
+  margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .comunitarias-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comunitarias-busqueda-principal {
+    flex-basis: 100%;
+  }
+
+  .comunitarias-filtros-acciones {
+    width: 100%;
+  }
+}

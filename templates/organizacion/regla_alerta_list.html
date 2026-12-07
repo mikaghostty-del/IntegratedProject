@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reglas de alerta · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>Reglas de alerta globales</h2></div><div class="acts"><a class="btn lt" href="{% url 'organizacion:regla_alerta_create' %}">+ Nueva regla</a></div></div>
+<p>Existe una sola regla por tipo, también cuando está inactiva. Las reglas iniciales ocupan los tipos: edite o reactive la regla existente.</p>
+<form method="get" class="card acts">
+  <label>Buscar por nombre<input name="q" value="{{ q }}"></label>
+  <label>Estado<select name="estado"><option value="">Todos</option><option value="activo"{% if estado == 'activo' %} selected{% endif %}>Activas</option><option value="inactivo"{% if estado == 'inactivo' %} selected{% endif %}>Inactivas</option></select></label>
+  <button class="btn sec" type="submit">Filtrar</button><a class="btn sec" href="{% url 'organizacion:regla_alerta_list' %}">Limpiar</a>
+</form>
+<div class="card"><div class="tw"><table>
+<thead><tr><th>Nombre</th><th>Tipo</th><th>Anticipación</th><th>Prioridad</th><th>Estado</th><th>Última modificación</th><th>Acciones</th></tr></thead>
+<tbody>{% for regla in reglas %}<tr>
+<td>{{ regla.nombre }}</td><td>{{ regla.get_tipo_display }}</td><td>{{ regla.dias_anticipacion }} días</td><td>{{ regla.get_prioridad_display }}</td>
+<td>{% if regla.activa %}Activa{% else %}Inactiva{% endif %}</td>
+<td>{{ regla.actualizado_por|default:'Sistema' }} · {{ regla.actualizado_en }}</td>
+<td><a class="btn sm" href="{% url 'organizacion:regla_alerta_update' regla.pk %}">Editar</a>
+{% if regla.activa %}<button type="button" class="btn sm" popovertarget="conf-{{ regla.pk }}">Desactivar</button>
+{% url 'organizacion:regla_alerta_desactivar' regla.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=regla.pk nombre=regla.nombre url=url_estado accion='desactivar' clase='bad' %}
+{% else %}<button type="button" class="btn sm ok" popovertarget="conf-{{ regla.pk }}">Activar</button>
+{% url 'organizacion:regla_alerta_activar' regla.pk as url_estado %}{% include 'includes/_confirmar_desactivar.html' with id=regla.pk nombre=regla.nombre url=url_estado accion='activar' clase='ok' %}{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7">No hay reglas que coincidan.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

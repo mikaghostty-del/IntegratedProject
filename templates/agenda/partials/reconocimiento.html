@@ -1,0 +1,17 @@
+{% load agenda_extras %}
+<div class="card stack reconocimiento" aria-labelledby="reconocimiento-titulo">
+  <h3 id="reconocimiento-titulo">Felicitaciones y reclamos</h3>
+  <p class="note">Cada felicitación suma 10 puntos y cada reclamo resta 30, con límite de 0 a 120. No cambia el resultado del cargo ni el de los compañeros.</p>
+  <dl class="split reconocimiento-cifras">
+    <div><dt>Base propia del funcionario</dt><dd>{{ recon.base|entero }}%</dd></div>
+    <div><dt>Felicitaciones del período</dt><dd>{{ recon.felicitaciones }} × 10 puntos</dd></div>
+    <div><dt>Reclamos del período</dt><dd>{{ recon.reclamos }} × -30 puntos</dd></div>
+    <div><dt>Ajuste individual</dt><dd>{{ recon.delta|entero }} puntos</dd></div>
+    <div><dt>Resultado individual (límite 0–120)</dt><dd><b>{{ recon.puntaje|entero }}%</b></dd></div>
+  </dl>
+  <p class="mini">El resultado individual usa los registros asignados con fecha dentro del período de reporte. La base propia del funcionario no se modifica.</p>
+  {% if recon.recortado %}<p class="mini">El límite de 0 a 120 cambió el resultado: sin tope serían {{ recon.sin_tope|meta }}%.</p>{% endif %}
+  {% if recon.minimo_felicitaciones is not None or recon.maximo_reclamos is not None %}
+  <p class="mini">Ítems de felicitaciones y reclamos{% if recon.periodo %} del período {{ recon.periodo.nombre }}{% endif %}: {% if recon.minimo_felicitaciones is not None %}{{ recon.felicitaciones }} de {{ recon.minimo_felicitaciones }} felicitaciones ({% if recon.ref_felicitaciones.alcanzada %}mínimo alcanzado{% else %}bajo el mínimo{% endif %}){% endif %}{% if recon.minimo_felicitaciones is not None and recon.maximo_reclamos is not None %} · {% endif %}{% if recon.maximo_reclamos is not None %}{{ recon.reclamos }} de {{ recon.maximo_reclamos }} reclamos ({% if recon.ref_reclamos.excedida %}máximo excedido{% else %}dentro del máximo{% endif %}){% endif %}. Las metas comparan cantidades y no cambian el puntaje.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'organizacion/comunitarias.css' %}">{% endblock %}
+{% block title %}Categorías de organizaciones · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Organización</span><h2>Categorías de organizaciones</h2></div>
+    <div class="acts"><a class="btn lt" href="{% url 'organizacion:categoria_create' %}">+ Nueva categoría</a></div>
+  </div>
+  <form method="get" class="card acts">
+    <label>Buscar por nombre o descripción<input type="text" name="q" value="{{ q }}"></label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todas</option>
+        <option value="activo"{% if f_estado == 'activo' %} selected{% endif %}>Activas</option>
+        <option value="inactivo"{% if f_estado == 'inactivo' %} selected{% endif %}>Inactivas</option>
+      </select>
+    </label>
+    <button class="btn sec" type="submit">Filtrar</button>
+    {% if q or f_estado %}<a class="btn sec" href="{% url 'organizacion:categoria_list' %}">Limpiar</a>{% endif %}
+  </form>
+  <div class="card">
+    <div class="tw"><table class="comunitarias-tabla">
+      <thead><tr><th>Categoría</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+      {% for categoria in categorias %}
+        <tr class="comunitarias-fila">
+          <td data-label="Categoría">{{ categoria.nombre }}</td>
+          <td data-label="Descripción">{{ categoria.descripcion|default:"—" }}</td>
+          {% if categoria.activa %}
+            <td data-label="Estado"><span class="st ok">Activa</span></td>
+          {% else %}
+            <td data-label="Estado"><span class="st no">Inactiva</span></td>
+          {% endif %}
+          <td class="comunitarias-acciones" data-label="Acciones">
+            <a class="btn sm" href="{% url 'organizacion:categoria_update' categoria.pk %}">Editar</a>
+            {% if categoria.activa %}
+              <button type="button" class="btn sm" popovertarget="conf-{{ categoria.pk }}">Desactivar</button>
+              {% url 'organizacion:categoria_delete' categoria.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=categoria.pk nombre=categoria.nombre url=url_estado accion="desactivar" clase="bad" %}
+            {% else %}
+              <button type="button" class="btn sm ok" popovertarget="conf-{{ categoria.pk }}">Activar</button>
+              {% url 'organizacion:categoria_activar' categoria.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=categoria.pk nombre=categoria.nombre url=url_estado accion="activar" clase="ok" %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="vacio">{% if q or f_estado %}Ninguna categoría coincide con el filtro.{% else %}Sin categorías todavía.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

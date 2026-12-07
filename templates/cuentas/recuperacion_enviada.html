@@ -1,0 +1,24 @@
+{% extends "cuentas/base_auth.html" %}
+{% block title %}Solicitud recibida · SGR{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  {% include "includes/_auth_panel.html" with panel_titulo="Revisá tu correo institucional." panel_texto="El enlace llega a la casilla registrada en tu ficha de funcionario. Si no aparece, revisá la carpeta de correo no deseado antes de pedir otro." paso1="El enlace sirve una sola vez y vence en una hora." paso2="Al abrirlo se te pide elegir una contraseña nueva." %}
+
+  <div class="auth-acceso">
+    <div class="auth-caja">
+      <a class="auth-volver" href="{% url 'cuentas:login' %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Volver al inicio de sesión
+      </a>
+
+      <h2 class="auth-titulo">Solicitud recibida</h2>
+      <p class="auth-sub">Si existe una cuenta activa con ese correo y una contraseña habilitada, recibirás un enlace para recuperarla. Revisá también la carpeta de spam.</p>
+
+      <p class="auth-nota"><b>¿No llega el correo?</b> Esperá unos minutos antes de repetir la solicitud: cada enlace nuevo invalida el anterior.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

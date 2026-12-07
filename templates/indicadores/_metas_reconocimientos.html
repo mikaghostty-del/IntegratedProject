@@ -1,0 +1,24 @@
+<form method="post" id="metas-reconocimientos" class="ind-form" aria-labelledby="metas-reconocimientos-titulo">
+  {% csrf_token %}
+  <input type="hidden" name="accion" value="guardar_reconocimientos">
+  <input type="hidden" name="funcionario" value="{{ funcionario_ind.pk }}">
+  <input type="hidden" name="periodo" value="{{ periodo.pk }}">
+  {% if es_admin %}<input type="hidden" name="delegacion" value="{{ delegacion.pk }}">{% endif %}
+  <div class="metas-ref-cab">
+    <div><h4 id="metas-reconocimientos-titulo">Felicitaciones y reclamos</h4><p class="note">Sin ponderación. Conteos del período seleccionado.</p></div>
+    <div class="metas-resumen"><label for="ajuste-reconocimientos">Ajuste</label><output id="ajuste-reconocimientos">{% if cumplimiento.delta > 0 %}+{% endif %}{{ cumplimiento.delta|floatformat:"0" }}%</output></div>
+  </div>
+  {% if error_referencias %}<div class="banner bad" role="alert">No se guardó: {{ error_referencias }}</div>{% endif %}
+  <div class="tw"><table class="mc-tabla ind-tabla">
+    <thead><tr><th scope="col">Ítem</th><th scope="col">Objetivo</th><th scope="col">Registros</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+    {% for fila in referencias %}
+      <tr><th scope="row">{{ fila.nombre }}</th>
+        <td>{% if editable_ind %}{{ fila.campo.label_tag }} {{ fila.campo }}
+          {% else %}{{ fila.tipo }}: {{ fila.objetivo|default_if_none:'—' }}{% endif %}</td>
+        <td>{{ fila.cantidad }}</td><td>{{ fila.estado }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% if editable_ind %}<button class="btn" type="submit">Guardar metas de felicitaciones y reclamos</button>{% endif %}
+</form>

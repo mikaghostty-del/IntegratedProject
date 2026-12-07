@@ -1,0 +1,44 @@
+.items-metas .tw { overflow-x: auto; }
+[data-items-metas] .item-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.items-metas button { min-height: 44px; }
+.items-metas dialog { width: min(32rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: 12px; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+.items-metas dialog::backdrop { background: rgba(0,0,0,.45); }
+.items-metas dialog input { max-width: 100%; min-height: 44px; }
+.items-metas [data-status]:empty { display: none; }
+
+/* Acciones de la plantilla y del funcionario en el canvas de Metas. */
+[data-items-metas] :is(.metas-iconos,.metas-acciones-individual,.metas-accesos){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+[data-items-metas] .metas-accesos{margin:8px 0 16px}
+[data-items-metas] .metas-accesos a.btn.sec{background:var(--soft);color:var(--ink);border-color:var(--control-border);border-radius:99px}
+[data-items-metas] .metas-accesos a.btn.sec:hover{background:var(--surface);color:var(--accent);border-color:var(--accent)}
+[data-items-metas] .metas-accesos button:disabled{background:transparent;color:var(--muted);border:1px dashed var(--control-border);border-radius:99px;cursor:default}
+[data-items-metas] .metas-iconos button{display:inline-grid;place-items:center;min-width:44px;padding:8px;background:var(--surface);color:var(--ink);border-color:var(--control-border)}
+[data-items-metas] .metas-iconos button:hover{background:var(--soft);border-color:var(--accent)}
+[data-items-metas] .metas-iconos svg{display:block;flex-shrink:0}
+[data-items-metas] .metas-iconos [data-state-action=desactivar]{color:var(--bad)}
+/* Fichas por funcionario del canvas de Metas. */
+[data-items-metas] .metas-personas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:12px 0}
+[data-items-metas] .metas-persona-card{display:flex;gap:12px;min-width:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+[data-items-metas] .metas-persona-card:hover,[data-items-metas] .metas-persona-card:focus-visible{border-color:var(--accent);background:var(--soft)}
+[data-items-metas] .metas-persona-iniciales{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:600}
+[data-items-metas] .metas-persona-cuerpo{display:grid;gap:2px;min-width:0;flex:1}
+[data-items-metas] .metas-persona-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+[data-items-metas] .metas-persona-fila strong{min-width:0;overflow-wrap:anywhere}
+[data-items-metas] .metas-persona-datos{color:var(--muted);font-size:13px}
+[data-items-metas] .metas-persona-logro{font-weight:600}
+[data-items-metas] .metas-persona-logro.verde{color:var(--ok)}
+[data-items-metas] .metas-persona-logro.ambar{color:var(--warn)}
+[data-items-metas] .metas-persona-logro.rojo{color:var(--bad)}
+[data-items-metas] .metas-persona-sin-meta{color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:2px 10px;font-size:13px}
+[data-items-metas] .metas-persona-barra{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+[data-items-metas] .metas-persona-barra span{display:block;height:100%;border-radius:inherit;background:var(--ok)}
+[data-items-metas] .metas-persona-barra.ambar span{background:var(--warn)}
+[data-items-metas] .metas-persona-barra.rojo span{background:var(--bad)}
+@media(max-width:640px){[data-items-metas] .metas-personas{grid-template-columns:1fr}}
+
+/* Refuerzo de contraste: la ficha usa borde de control y el acceso desactivado deja de exigir borde para barribos. */
+[data-items-metas] .metas-persona-card{border-color:var(--control-border)}
+[data-items-metas] .metas-persona-logro.rojo,[data-items-metas] .metas-persona-logro.ambar{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+[data-items-metas] .metas-persona-sin-meta{color:inherit;border-color:var(--warn)}
+[data-theme="oscuro"] [data-items-metas] .metas-persona-iniciales{background:var(--surface);border:1px solid var(--control-border);color:var(--accent)}
+[data-theme="oscuro"] [data-items-metas] .metas-persona-barra{background:color-mix(in srgb, var(--line) 45%, transparent)}

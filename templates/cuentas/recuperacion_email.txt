@@ -1,0 +1,7 @@
+Solicitaste recuperar la contraseña de tu cuenta SGR.
+
+Abrí este enlace para elegir una nueva contraseña:
+{{ protocol }}://{{ domain }}{% url 'cuentas:recuperacion_confirmar' uidb64=uid token=token %}
+
+El enlace vence en una hora y deja de funcionar después de cambiar la contraseña.
+Si no hiciste esta solicitud, ignorá este mensaje. Tu contraseña no cambió.

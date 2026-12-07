@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static l10n %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}?v=beneficios-cabecera-1">
+<link rel="stylesheet" href="{% static 'beneficios/reporte.css' %}?v=beneficios-cabecera-1">
+{% endblock %}
+{% block title %}Reporte de beneficios · SGR{% endblock %}
+{% block content %}
+<div class="beneficios-reporte">
+  <header class="beneficios-hero" aria-labelledby="beneficios-reporte-titulo">
+    <p class="beneficios-contexto">
+      <span class="beneficios-contexto-modulo">Beneficios</span>
+      <span class="beneficios-contexto-sep" aria-hidden="true">/</span>
+      <span>{{ delegacion_seleccionada.nombre|default:'Todas las delegaciones' }}</span>
+      {% if reporte.festividad %}<span class="beneficios-contexto-sep" aria-hidden="true">/</span><span>{{ reporte.festividad }}</span>{% endif %}
+    </p>
+    <div class="beneficios-hero-fila">
+      <h2 id="beneficios-reporte-titulo">Cifras del proceso por festividad</h2>
+      <div class="beneficios-hero-acciones">
+        <a class="btn beneficios-boton-hero" href="{% url 'beneficios:inscripcion_listado' %}{% if reporte.festividad %}?festividad={{ reporte.festividad.pk|unlocalize }}{% if delegacion_seleccionada %}&amp;delegacion={{ delegacion_seleccionada.pk|unlocalize }}{% endif %}{% endif %}">Ver inscripciones</a>
+      </div>
+    </div>
+  </header>
+  <div class="beneficios-barra">
+    <nav class="beneficios-tabs" aria-label="Secciones de beneficios">
+      <a class="beneficios-tab" href="{% url 'beneficios:inscripcion_listado' %}">Listado de inscripciones y gestión</a>
+      <a class="beneficios-tab" href="{% url 'beneficios:reporte' %}" aria-current="page">Reportes</a>
+    </nav>
+    <p class="beneficios-barra-alcance">Solo datos agregados, sin datos personales de menores.</p>
+  </div>
+  {% if reporte.festividad %}
+  {% with f=reporte.festividad t=reporte.totales %}
+  <form method="get" class="br-card br-filtros" aria-label="Filtros del reporte">
+    <div class="br-fila-filtros">
+      <div>
+        <div class="br-etiqueta"><label for="id_festividad">Festividad de referencia</label><small>Sin selección se muestra la festividad más reciente</small></div>
+        <select name="festividad" id="id_festividad">
+          {% for festividad in festividades %}<option value="{{ festividad.pk|unlocalize }}"{% if f.pk == festividad.pk %} selected{% endif %}>{{ festividad }}{% if festividad.activa %} (Activa){% endif %}</option>{% endfor %}
+        </select>
+      </div>
+      {% if puede_filtrar_delegacion %}
+      <div>
+        <label for="id_delegacion">Delegación</label>
+        <select name="delegacion" id="id_delegacion">
+          <option value="">Todas</option>
+          {% for delegacion in delegaciones %}<option value="{{ delegacion.pk|unlocalize }}"{% if delegacion_seleccionada.pk == delegacion.pk %} selected{% endif %}>{{ delegacion.nombre }}</option>{% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <button class="btn" type="submit"><span aria-hidden="true">↻</span> Actualizar reporte</button>
+      <p class="br-cobertura">{{ f }} · {% if delegacion_seleccionada %}{{ delegacion_seleccionada.nombre }}{% else %}Cobertura comunal{% endif %}</p>
+    </div>
+    <div class="br-fechas">
+      <span>Período de inscripción: <strong>{{ f.apertura_inscripcion|date:'d/m/Y' }} al {{ f.cierre_inscripcion|date:'d/m/Y' }}</strong></span>
+      <span>{% if reporte.flujo_cobertura %}Fecha del beneficio{% else %}Evento de entrega{% endif %}: <strong>{{ f.fecha_evento|date:'j \d\e F \d\e Y' }}</strong></span>
+    </div>
+  </form>
+  {% if reporte.flujo_cobertura %}
+  <section class="br-indicadores" aria-label="Indicadores de inscripción">
+    <article class="br-indicador"><h2>Total inscritos <span aria-hidden="true">◎</span></h2><strong>{{ t.inscritos }}</strong><p>Menores inscritos</p></article>
+    <article class="br-indicador"><h2>Anuladas <span class="br-muted" aria-hidden="true">⊘</span></h2><strong class="br-muted">{{ t.anuladas }}</strong><p>Inscripciones anuladas</p></article>
+    <article class="br-indicador"><h2>Prevención de duplicados <span class="br-bad" aria-hidden="true">◈</span></h2><strong class="br-bad">{{ reporte.intentos_totales }}</strong><p>Intentos rechazados</p></article>
+  </section>
+  {% else %}
+  {% widthratio t.validados t.inscritos 100 as validacion %}
+  {% widthratio t.entregados t.inscritos 100 as avance %}
+  <section class="br-indicadores" aria-label="Indicadores principales">
+    <article class="br-indicador"><h2>Total inscritos <span aria-hidden="true">◎</span></h2><strong>{{ t.inscritos }}</strong><p>Menores inscritos</p></article>
+    <article class="br-indicador"><h2>Validados <span class="br-ok" aria-hidden="true">✓</span></h2><strong class="br-ok">{{ t.validados }}</strong><p>{{ validacion }}% del padrón total</p><progress class="br-ok" value="{{ validacion }}" max="100" aria-label="Porcentaje de validación"></progress></article>
+    <article class="br-indicador"><h2>Entregados <span class="br-bad" aria-hidden="true">◇</span></h2><strong>{{ t.entregados }}</strong><p>{{ avance }}% de los inscritos</p><progress value="{{ avance }}" max="100" aria-label="Porcentaje de entrega"></progress></article>
+    <article class="br-indicador"><h2>Pendientes <span class="br-warn" aria-hidden="true">◷</span></h2><strong class="br-warn">{{ t.pendientes }}</strong><p>Por retirar o distribuir</p></article>
+    <article class="br-indicador"><h2>Prevención de duplicados <span class="br-bad" aria-hidden="true">◈</span></h2><strong class="br-bad">{{ reporte.intentos_totales }}</strong><p>Intentos rechazados</p></article>
+  </section>
+  {% endif %}
+  <section class="br-card" aria-labelledby="br-totales">
+    <header class="br-cabecera br-sumario"><h2 id="br-totales">Totales generales{% if not delegacion_seleccionada %} · Comuna de La Serena{% endif %}</h2><span>{{ f }}</span></header>
+    <div class="br-scroll" tabindex="0" role="region" aria-labelledby="br-totales">
+      {% if reporte.flujo_cobertura %}
+      <table><thead><tr><th scope="col">Festividad</th><th scope="col">Total inscritos</th><th scope="col">Anuladas</th><th scope="col">Intentos de duplicado rechazados</th></tr></thead>
+        <tbody><tr><th scope="row"><span class="br-dot" aria-hidden="true"></span>{{ f }}</th>{% include 'beneficios/_reporte_cifras.html' with fila=t %}<td class="br-bad"><strong class="br-chip">{{ reporte.intentos_totales }}</strong></td></tr></tbody>
+      </table>
+      {% else %}
+      <table><thead><tr><th scope="col">Festividad</th><th scope="col">Total inscritos</th><th scope="col">Validados</th><th scope="col">Entregados</th><th scope="col">Pendientes de entrega</th><th scope="col">Anuladas</th><th scope="col">Intentos de duplicado rechazados</th></tr></thead>
+        <tbody><tr><th scope="row"><span class="br-dot" aria-hidden="true"></span>{{ f }}</th>{% include 'beneficios/_reporte_cifras.html' with fila=t %}<td class="br-bad"><strong class="br-chip">{{ reporte.intentos_totales }}</strong></td></tr></tbody>
+      </table>
+      {% endif %}
+    </div>
+    <p class="br-pie">{% if reporte.flujo_cobertura %}Las anuladas se informan aparte y no cuentan como inscritas. La entrega del beneficio es una tarea del Funcionario fuera del SGR: este reporte no informa entregas ni pendientes.{% else %}Los pendientes son inscritos sin entrega registrada. Las anuladas se informan aparte y no cuentan como inscritas.{% endif %}</p>
+  </section>
+  <section class="br-card" aria-labelledby="br-delegaciones">
+    <header class="br-cabecera br-cabecera-flex">
+      <div><h2 id="br-delegaciones">Por delegación territorial</h2><p>{% if reporte.flujo_cobertura %}Inscripciones y cierre de cada cobertura{% else %}Distribución del proceso por territorio{% endif %}</p></div>
+      {% if reporte.flujo_cobertura %}<small>Sin cifras de entrega: se informan inscripciones y cierre</small>{% else %}<small>Tasa de entrega del reporte: <strong class="br-chip">{{ avance }}%</strong></small>{% endif %}
+    </header>
+    <div class="br-scroll" tabindex="0" role="region" aria-labelledby="br-delegaciones">
+      {% if reporte.flujo_cobertura %}
+      <table><thead><tr><th scope="col">Delegación</th><th scope="col">Inscritos</th><th scope="col">Anuladas</th><th scope="col">Duplicados</th><th scope="col">Cierre</th><th scope="col">Constancias</th></tr></thead>
+        <tbody>{% for fila in reporte.por_cobertura %}
+          <tr><th scope="row"><span class="br-dot" aria-hidden="true"></span>{{ fila.delegacion.nombre }}</th>{% include 'beneficios/_reporte_cifras.html' %}<td class="br-bad">{{ fila.intentos }}</td><td>{% if fila.cierre %}<strong class="br-ok">Cerrada el {{ fila.cierre.cerrado_en|date:'d/m/Y' }}</strong>{% else %}<span class="br-warn">Abierta</span>{% endif %}</td><td>{% if fila.constancias %}<strong>{{ fila.constancias }}</strong>{% else %}<span class="br-muted">0</span>{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="6" class="br-vacio">Todavía no hay inscripciones ni intentos rechazados en este beneficio.</td></tr>{% endfor %}</tbody>
+      </table>
+      {% else %}
+      <table><thead><tr><th scope="col">Delegación</th><th scope="col">Inscritos</th><th scope="col">Validados</th><th scope="col">Entregados</th><th scope="col">Pendientes</th><th scope="col">Anuladas</th><th scope="col">Duplicados</th><th scope="col">Avance entrega</th></tr></thead>
+        <tbody>{% for fila in reporte.por_delegacion %}
+          {% widthratio fila.entregados fila.inscritos 100 as porcentaje %}
+          <tr><th scope="row"><span class="br-dot" aria-hidden="true"></span>{{ fila.delegacion.nombre }}</th>{% include 'beneficios/_reporte_cifras.html' %}<td class="br-bad">{{ fila.intentos }}</td><td><div class="br-avance"><progress class="br-ok" value="{{ porcentaje }}" max="100" aria-hidden="true"></progress><span>{{ porcentaje }}%</span></div></td></tr>
+        {% empty %}<tr><td colspan="8" class="br-vacio">Todavía no hay inscripciones ni intentos rechazados en esta festividad.</td></tr>{% endfor %}</tbody>
+      </table>
+      {% endif %}
+    </div>
+    <p class="br-pie">{% if reporte.flujo_cobertura %}<span class="br-bad" aria-hidden="true">◈</span> Un intento de duplicado rechazado es un alta que no se registró porque ese RUT ya estaba inscrito en el beneficio. El cierre lo registra el Delegado de cada delegación y genera una constancia por Funcionario autor; las inscripciones no se validan ni se entregan en el SGR.{% else %}<span class="br-bad" aria-hidden="true">◈</span> Un intento de duplicado rechazado es un alta que no se registró porque ese RUT ya estaba inscrito en la festividad. Se cuenta por la delegación desde la que se intentó.{% endif %}</p>
+  </section>
+  <div class="br-distribucion">
+    <section class="br-card br-grafico" aria-labelledby="br-edad">
+      <header class="br-cabecera"><h2 id="br-edad">Por rango de edad</h2><p>{% if reporte.flujo_cobertura %}Distribución de menores inscritos{% else %}Distribución de menores para la logística de entrega{% endif %}</p></header>
+      <ul class="br-edades">{% for fila in reporte.por_rango_edad %}
+        {% widthratio fila.total t.inscritos 100 as proporcion %}
+        <li><div><strong>{{ fila.rango_edad.nombre }}</strong><span>{{ fila.total }} <small>({{ proporcion }}%)</small></span></div><progress value="{{ proporcion }}" max="100" aria-hidden="true"></progress></li>
+      {% empty %}<li>Sin inscripciones vigentes.</li>{% endfor %}</ul>
+      <p class="br-pie">Total de inscritos: <strong>{{ t.inscritos }}</strong></p>
+    </section>
+    <section class="br-card br-grafico" aria-labelledby="br-genero">
+      <header class="br-cabecera"><h2 id="br-genero">Por género</h2><p>Distribución según los datos de inscripción</p></header>
+      {% if reporte.por_genero %}
+        <div class="br-barra-genero" aria-hidden="true">{% for fila in reporte.por_genero %}<span style="--br-cantidad: {{ fila.total|unlocalize }}"></span>{% endfor %}</div>
+        <ul class="br-generos">{% for fila in reporte.por_genero %}<li><span><i class="br-dot" aria-hidden="true"></i>{{ fila.genero }}</span><strong>{{ fila.total }}</strong><small>{% widthratio fila.total t.inscritos 100 %}%</small></li>{% endfor %}</ul>
+      {% else %}<p class="br-pie">Sin inscripciones vigentes.</p>{% endif %}
+      <p class="br-pie">Fuente: inscripciones de la festividad</p>
+    </section>
+  </div>
+  <section class="br-card" aria-labelledby="br-agrupaciones">
+    <header class="br-cabecera"><h2 id="br-agrupaciones">Por agrupación comunitaria</h2><p>Juntas de Vecinos y otras organizaciones con inscripciones</p></header>
+    <div class="br-scroll" tabindex="0" role="region" aria-labelledby="br-agrupaciones">
+      <table><thead><tr><th scope="col">Agrupación / JJ.VV.</th><th scope="col">Delegación</th>{% if reporte.flujo_cobertura %}<th scope="col">Inscritos</th><th scope="col">Anuladas</th>{% else %}<th scope="col">Inscritos</th><th scope="col">Validados</th><th scope="col">Entregados</th><th scope="col">Pendientes</th><th scope="col">Anuladas</th>{% endif %}</tr></thead>
+        <tbody>{% for fila in reporte.por_agrupacion %}
+          <tr><th scope="row"><span class="br-icono" aria-hidden="true">⌂</span>{{ fila.agrupacion.nombre }}</th><td class="br-texto">{{ fila.agrupacion.delegacion.nombre }}</td>{% include 'beneficios/_reporte_cifras.html' %}</tr>
+        {% empty %}<tr><td colspan="{% if reporte.flujo_cobertura %}4{% else %}7{% endif %}" class="br-vacio">Todavía no hay inscripciones registradas para esta festividad.</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="br-pie">Agrupaciones informadas: {{ reporte.por_agrupacion|length }}</p>
+  </section>
+  {% endwith %}
+  {% else %}
+    <p class="br-card br-pie">No hay festividades registradas: el reporte se muestra cuando exista al menos una.</p>
+  {% endif %}
+</div>
+{% endblock %}

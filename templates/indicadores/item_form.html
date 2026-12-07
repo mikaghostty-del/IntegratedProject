@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Formulario de ítem · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">Maqueta de configuración</span><h2>Formulario de ítem</h2></div></div>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form">
+        <label>Nombre<input></label>
+        <label>Cargo<select><option value="">Seleccionar</option></select></label>
+        <label>Activo<input type="checkbox" checked></label>
+      </div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn sec" href="#">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

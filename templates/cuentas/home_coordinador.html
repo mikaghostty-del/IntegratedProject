@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load agenda_extras %}
+{% block title %}Resumen de las delegaciones · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Coordinación</span><h2>Resumen de las delegaciones</h2>
+      <p>{% if periodo %}{{ periodo.nombre }} · {{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% else %}No hay un período abierto.{% endif %}</p></div>
+    <div class="acts"><a class="btn lt" href="{% url 'agenda:delegaciones' %}">Ver detalle</a></div>
+  </div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">{{ total|entero }}%</div><div class="l">Resultado de la organización</div></div>
+    <div class="card kpi"><div class="n">{{ atrasados }}</div><div class="l">Funcionarios atrasados</div></div>
+    <div class="card kpi"><div class="n">{{ delegaciones|length }}</div><div class="l">Delegaciones</div></div>
+    <div class="card kpi"><div class="n">{{ conteos.pendientes }}</div><div class="l">Evidencias sin validar</div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:8px">Resultado por delegación</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Delegación</th><th>Funcionarios</th><th>Resultado</th><th>Semáforo</th></tr></thead>
+      <tbody>
+        {% for d in delegaciones %}
+        <tr><td><a href="{% url 'agenda:delegacion_detalle' d.delegacion.pk %}">{{ d.delegacion.nombre }}</a></td>
+          <td>{{ d.numero }}</td><td>{{ d.total|entero }}%</td>
+          <td>{% include "agenda/partials/semaforo.html" with pct=d.total %}</td></tr>
+        {% empty %}
+        <tr><td colspan="4" class="vacio">No hay delegaciones.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

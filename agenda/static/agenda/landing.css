@@ -1,0 +1,85 @@
+/* Landing pública de SGR · Sistema de Gestión de Requerimientos.
+   Depende de agenda/tema.css (paletas) y agenda/base.css (tokens y componentes).
+   No define colores propios: solo tokens, para que el tema oscuro funcione igual. */
+
+.lp-wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.lp-franja{background:var(--nav);color:#F6E9E7;font-size:12.5px;letter-spacing:.3px}
+.lp-franja .lp-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px;flex-wrap:wrap}
+
+.lp-nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.lp-nav .lp-wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap}
+.lp-marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.lp-marca svg{display:block;flex:none}
+.lp-marca-txt{display:flex;flex-direction:column;line-height:1.15}
+.lp-marca-txt strong{font-family:var(--f-display);font-size:21px;font-weight:600;letter-spacing:.5px;color:var(--ink)}
+.lp-marca-txt span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}
+.lp-acc{display:flex;align-items:center;gap:14px}
+/* .tema-sw de base.css es blanco porque vive en la barra granate; en el nav claro no se ve. */
+.lp-nav .tema-sw{border-color:var(--control-border)}
+.lp-nav .tema-sw button{color:var(--ink);opacity:.75}
+.lp-nav .tema-sw button:hover{opacity:1;background:var(--soft)}
+.lp-nav .tema-sw button[aria-pressed="true"]{background:var(--soft);color:var(--accent);opacity:1}
+
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:6px;background:var(--action);color:var(--accent-fg);font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background .15s ease}
+.lp-btn:hover{background:var(--nav-2);color:var(--accent-fg)}
+
+/* base.css pinta .hero como banner granate; aqui la landing lo usa como hero a sangre. */
+.hero{display:block;background:none;color:var(--ink);border-radius:0;padding:80px 0 72px}
+.hero .lp-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+.hero .lp-kicker{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:600;margin:0 0 18px;opacity:1}
+.hero h1{font-family:var(--f-display);font-weight:500;font-size:46px;line-height:1.15;margin:0;max-width:17ch;color:var(--ink)}
+.hero .lp-lead{font-size:17px;line-height:1.65;color:var(--muted);margin:22px 0 0;max-width:46ch;opacity:1}
+.hero .lp-cta{display:flex;align-items:center;gap:24px;margin-top:34px;flex-wrap:wrap}
+.hero .lp-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+.lp-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.lp-panel-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.lp-dot{width:8px;height:8px;border-radius:999px;background:var(--control-border);opacity:.55}
+.lp-panel-top span{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-left:4px}
+.lp-panel-body{padding:6px 0}
+.lp-fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.lp-fila:last-child{border-bottom:0}
+.lp-fila b{font-family:var(--f-display);font-size:16px;font-weight:600;color:var(--ink)}
+.lp-fila i{font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.lp-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
+
+.lp-seccion{padding:72px 0}
+.lp-seccion.lp-borde{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lp-eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.lp-h2{font-family:var(--f-display);font-size:30px;font-weight:500;line-height:1.25;margin:0 0 10px;max-width:24ch;color:var(--ink)}
+.lp-sub{color:var(--muted);font-size:16px;max-width:62ch;margin:0}
+
+.lp-obj-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.lp-obj-txt{font-family:var(--f-display);font-size:24px;line-height:1.5;margin:0;color:var(--ink)}
+.lp-obj-nota{margin:0;color:var(--muted);font-size:13px}
+
+.lp-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.lp-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px 24px}
+.lp-num{font-family:var(--f-display);font-size:13px;color:var(--accent);font-weight:600;letter-spacing:1px}
+.lp-card h3{font-size:16px;margin:12px 0 8px;font-weight:600;color:var(--ink)}
+.lp-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+
+.lp-tabla{border-top:1px solid var(--line);margin-top:36px}
+.lp-tfila{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lp-tfila b{font-family:var(--f-display);font-size:18px;font-weight:600;color:var(--ink)}
+.lp-tfila span{color:var(--muted);font-size:14px}
+
+.lp-foot{background:var(--nav);color:#F6E9E7;padding:56px 0 34px;margin-top:24px}
+.lp-mision{font-family:var(--f-display);font-size:19px;line-height:1.6;max-width:62ch;margin:0 0 34px;color:#F6E9E7}
+.lp-foot-linea{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+
+/* base.css pinta el foco del hero de blanco heredando de la barra granate;
+   sobre fondo claro eso no contrasta, así que el hero usa el token de foco. */
+.nav :focus-visible,.hero :focus-visible{outline-color:#FFFFFF}
+.hero :focus-visible{outline-color:var(--focus)}
+
+@media (max-width:900px){
+  .hero .lp-hero-grid,.lp-obj-grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:34px;max-width:none}
+  .lp-h2{font-size:25px}
+  .lp-tres{grid-template-columns:1fr}
+  .lp-tfila{grid-template-columns:1fr;gap:6px}
+  .hero{padding:56px 0 48px}
+  .lp-seccion{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

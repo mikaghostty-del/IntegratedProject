@@ -1,0 +1,10 @@
+<form method="get" class="card acts periodo-filtro">
+  {% if orden_periodo %}<input type="hidden" name="orden" value="{{ orden }}"><input type="hidden" name="direccion" value="{{ direccion }}">{% endif %}
+  {% if codigo %}<input type="hidden" name="codigo" value="{{ codigo }}">{% endif %}
+  <label>Período<select name="periodo">
+    <option value="">Período abierto</option>
+    {% for p in periodos %}<option value="{{ p.pk }}"{% if periodo.pk == p.pk %} selected{% endif %}>{{ p.nombre }}{% if not p.abierto %} · cerrado{% endif %}</option>{% endfor %}
+  </select></label><button class="btn sec" type="submit">Consultar</button>
+</form>
+{% if periodo %}<p class="note">{{ periodo.nombre }} · {{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% if not periodo.abierto %} · Período cerrado{% endif %}</p>
+{% else %}<p class="banner">No hay un período abierto. Selecciona uno del historial o consulta al Administrador.</p>{% endif %}

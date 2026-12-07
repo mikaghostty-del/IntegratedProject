@@ -1,0 +1,35 @@
+{% comment %}
+Resumen de registro (T2, S5): panel del lado derecho compartido entre el
+ingreso guiado de actividad y el compromiso separado. Muestra solo datos
+reales del servidor —el responsable o quien ingresa, la delegación, el ítem
+elegido y la evidencia de verdad— sin inventar porcentajes ni puntos.
+
+``mostrar_evidencia``: en el compromiso delegado todavía no hay foto, así
+que la fila no se dibuja; en el alta propia y en la actividad sí.
+{% endcomment %}
+<aside class="ingreso-resumen" id="ingreso-resumen" aria-labelledby="ingreso-resumen-titulo">
+  <h2 id="ingreso-resumen-titulo">Resumen de registro</h2>
+  <dl class="ingreso-resumen-filas">
+    <div class="ingreso-fila">
+      <dt>Funcionario</dt>
+      <dd data-resumen="funcionario">{% if form.funcionario %}{% if form.funcionario.value %}{% for valor, etiqueta in form.funcionario.field.choices %}{% if valor|stringformat:'s' == form.funcionario.value|stringformat:'s' %}{{ etiqueta }}{% endif %}{% endfor %}{% else %}—{% endif %}{% else %}{{ user.get_full_name|default:user.get_username }}{% endif %}</dd>
+    </div>
+    {% if user.delegacion %}
+    <div class="ingreso-fila">
+      <dt>Delegación</dt>
+      <dd data-resumen="delegacion">{{ user.delegacion.nombre }}</dd>
+    </div>
+    {% endif %}
+    <div class="ingreso-fila">
+      <dt>Ítem</dt>
+      <dd data-resumen="item">{% if form.item.value %}{% for valor, etiqueta in form.item.field.choices %}{% if valor|stringformat:'s' == form.item.value|stringformat:'s' %}{{ etiqueta }}{% endif %}{% endfor %}{% else %}—{% endif %}</dd>
+    </div>
+    {% if mostrar_evidencia %}
+    <div class="ingreso-fila">
+      <dt>Evidencia</dt>
+      <dd data-resumen="evidencia">{% if form.foto.value %}{{ form.foto.value.name|default:form.foto.value }}{% else %}Sin evidencia adjunta{% endif %}</dd>
+    </div>
+    {% endif %}
+  </dl>
+  <p class="note">Solo la evidencia aprobada y una decisión de puntaje favorable suman a las metas.</p>
+</aside>

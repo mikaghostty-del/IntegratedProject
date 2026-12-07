@@ -1,0 +1,1 @@
+{% if solo_texto %}{% if estado == 'pendiente' %}Pendiente{% elif estado == 'aprobada' %}Aprobada{% elif estado == 'rechazada' %}Rechazada{% else %}Sin evidencia{% endif %}{% else %}<span class="tubo-estado estado-{{ estado|default:'sin_evidencia' }}">{% include 'agenda/partials/estado_evidencia.html' with solo_texto=True %}</span>{% endif %}

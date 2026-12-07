@@ -1,0 +1,29 @@
+<span class="tubo-codigo">{{ solicitud.codigo }}</span>
+<h4>{{ solicitud.descripcion }}</h4>
+<p class="tubo-estado operativo-{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</p>
+{% if solicitud.cierre_fuera_de_plazo %}<p class="tubo-meta">Cerrado fuera de plazo</p>{% endif %}
+<div class="tubo-ficha-acciones">
+{% if es_delegado and request.user.is_active and solicitud.estado == 'por_verificar' and solicitud.foto %}<a class="btn" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}#revision-evidencia">Revisar evidencia</a>{% endif %}
+{% if es_delegado or solicitud.funcionario_id == request.user.pk %}<a class="btn{% if es_delegado and request.user.is_active and solicitud.estado == 'por_verificar' and solicitud.foto %} sec{% endif %}" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}">{% if es_delegado %}Gestionar solicitud{% else %}Abrir mi solicitud{% endif %}</a>{% if request.user.is_active and solicitud.estado != 'por_verificar' and solicitud.estado != 'realizado' %}<a class="btn sec" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}#actualizar-avance">Registrar avance</a>{% else %}<a class="btn sec" href="{% url 'actividades:solicitud_detalle' solicitud.pk %}#historial-seguimiento">Consultar historial</a>{% endif %}{% if solicitud.foto %}<a class="tubo-enlace" href="{% url 'actividades:solicitud_foto' solicitud.pk %}">Ver foto protegida</a>{% endif %}{% else %}<p class="tubo-meta">Solo consulta del equipo</p>{% endif %}
+</div>
+<p class="tubo-meta">{{ solicitud.contacto|default:'Sin informar' }} · {{ solicitud.telefono|default:'Sin informar' }}{% if solicitud.organizacion_nombre or solicitud.junta_vecinos %} · {{ solicitud.organizacion_nombre|default:solicitud.junta_vecinos }}{% endif %}</p>
+<dl>
+  <div><dt>Responsable</dt><dd>{{ solicitud.funcionario.get_full_name|default:'Sin informar' }}</dd></div>
+  <div><dt>Territorio</dt><dd>{{ solicitud.territorio|default:'Sin informar' }}</dd></div>
+  <div><dt>Fecha de ingreso</dt><dd>{{ solicitud.creada_en|date:'d-m-Y' }}</dd></div>
+  <div><dt>Fecha límite</dt><dd><time datetime="{{ solicitud.fecha_limite|date:'Y-m-d' }}">{{ solicitud.fecha_limite|date:'d-m-Y' }}</time></dd></div>
+  <div><dt>Área / persona</dt><dd>{{ solicitud.area_persona|default:'Sin informar' }}</dd></div>
+  <div><dt>Origen</dt><dd>{{ solicitud.get_origen_display|default:'Sin informar' }}</dd></div>
+  <div><dt>Ítem / cargo</dt><dd>{{ solicitud.item.nombre }} · {{ solicitud.item.cargo.nombre }}</dd></div>
+  <div><dt>Plazo</dt><dd>{% if solicitud.alerta == 'vencida' %}Vencida{% elif solicitud.alerta == 'por_vencer' %}Por vencer{% elif solicitud.alerta == 'realizado' %}Realizado{% else %}En plazo{% endif %}{% if not solicitud.aviso and solicitud.alerta == 'vencida' or not solicitud.aviso and solicitud.alerta == 'por_vencer' %} · Aviso desactivado{% endif %}</dd></div>
+</dl>
+{% if es_delegado or solicitud.funcionario_id == request.user.pk %}<h3>Dependencia externa / qué falta</h3><p class="tubo-nota">{{ solicitud.dependencia|default:'Sin informar'|linebreaksbr }}</p><h3>Último avance / observaciones</h3><p class="tubo-nota">{{ solicitud.ultimo_avance|default:'Sin informar'|linebreaksbr }}{% if solicitud.ultimo_avance_fecha %}<time class="tubo-meta">{{ solicitud.ultimo_avance_fecha|date:'d-m-Y H:i' }}</time>{% endif %}</p><p class="tubo-meta">Historial completo en el detalle autorizado.</p>{% endif %}
+<section aria-label="Trazabilidad de la solicitud">
+<h3>Trazabilidad</h3>
+<div class="tubo-timeline">
+{% if es_delegado or solicitud.funcionario_id == request.user.pk %}{% if solicitud.ultimo_avance_fecha %}
+<p data-evento="movimiento"><strong>Actualización de seguimiento</strong><time datetime="{{ solicitud.ultimo_avance_fecha|date:'c' }}">{{ solicitud.ultimo_avance_fecha|date:'d-m-Y H:i' }}</time>{{ solicitud.ultimo_avance|linebreaksbr }}</p>
+{% endif %}{% endif %}
+<p data-evento="ingreso"><strong>Solicitud ingresada</strong><time datetime="{{ solicitud.creada_en|date:'c' }}">{{ solicitud.creada_en|date:'d-m-Y H:i' }}</time></p>
+</div>
+</section>

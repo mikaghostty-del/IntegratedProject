@@ -1,0 +1,39 @@
+{% comment %}
+Panel de marca de las pantallas de acceso. Uso:
+  {% include "includes/_auth_panel.html" with panel_titulo="…" panel_texto="…" paso1="…" paso2="…" %}
+Los pasos son opcionales y se numeran automáticamente.
+{% endcomment %}
+<aside class="auth-panel" aria-label="SGR · Sistema de Gestión de Requerimientos">
+  <div class="auth-panel-top">
+    <svg class="auth-escudo" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+      <g transform="translate(0,2)">
+        <path d="M 10 4 H 42 V 32 C 42 46, 10 46, 10 32 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 15 36 V 23 H 19 V 20 H 23 V 23 H 29 V 18 H 33 V 23 H 37 V 36" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 23 36 V 29 C 23 27, 29 27, 29 29 V 36" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+      </g>
+    </svg>
+    <span class="auth-panel-txt">
+      <strong>SGR</strong>
+      <span>Sistema de Gestión de Requerimientos</span>
+    </span>
+  </div>
+
+  <div class="auth-claim">
+    {% if panel_etiqueta %}<p class="auth-claim-etiqueta">{{ panel_etiqueta }}</p>{% endif %}
+    {% if panel_titulo %}<p class="auth-claim-titulo">{{ panel_titulo }}</p>{% endif %}
+    {% if panel_texto %}<p class="auth-claim-lead">{{ panel_texto }}</p>{% endif %}
+    {% if paso1 %}
+      <ol class="auth-pasos">
+        <li><span class="auth-paso-num">1</span><span>{{ paso1 }}</span></li>
+        {% if paso2 %}<li><span class="auth-paso-num">2</span><span>{{ paso2 }}</span></li>{% endif %}
+        {% if paso3 %}<li><span class="auth-paso-num">3</span><span>{{ paso3 }}</span></li>{% endif %}
+        {% if paso4 %}<li><span class="auth-paso-num">4</span><span>{{ paso4 }}</span></li>{% endif %}
+      </ol>
+    {% endif %}
+  </div>
+
+  <div class="auth-panel-foot">
+    <span>Ilustre Municipalidad de La Serena</span>
+    <span>Dirección de Delegaciones</span>
+  </div>
+</aside>

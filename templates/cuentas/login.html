@@ -1,0 +1,36 @@
+{% extends "cuentas/base_auth.html" %}
+{% block title %}Iniciar sesión · SGR{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  {% include "includes/_auth_panel.html" with panel_titulo="El registro de hoy es el indicador de mañana." panel_texto="Una sola sesión para registrar actividades, verificar evidencias y medir el cumplimiento de las seis delegaciones." paso1="Acceso por cargo: cada rol ve solo su superficie" paso2="Evidencia adjunta y trazabilidad en cada cambio de estado" paso3="Cupo diario y tope de cumplimiento controlados al guardar" %}
+
+  <div class="auth-acceso">
+    <div class="auth-caja">
+      <h2 class="auth-titulo">Iniciar sesión</h2>
+      <p class="auth-sub">Usá tu cuenta institucional para acceder al sistema.</p>
+
+      <form method="post" action="{% url 'cuentas:login' %}" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="banner bad" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form auth-form">
+          {% for campo in form %}
+            <div>
+              {{ campo.label_tag }}
+              {{ campo }}
+              {% if campo.errors %}<div class="emsg" role="alert">{{ campo.errors }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <input type="hidden" name="next" value="{{ next }}">
+          <div class="acts"><button class="btn auth-btn" type="submit">Ingresar</button></div>
+        </div>
+      </form>
+
+      <p class="auth-extra"><a href="{% url 'cuentas:recuperar_contrasena' %}">¿Olvidaste tu contraseña?</a></p>
+      <p class="auth-nota"><b>¿Sin acceso todavía?</b> Las cuentas las crea el Administrador de tu delegación. Si tu cargo cambió, pedí la actualización antes de reintentar.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

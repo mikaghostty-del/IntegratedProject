@@ -1,0 +1,1780 @@
+{
+  "command": "DJANGO_DB_NAME=:memory: DJANGO_DEBUG=1 .venv/Scripts/python.exe (Django DiscoverRunner; resultado individual por test.id())",
+  "started_at": "2026-10-20T21:52:03-03:00",
+  "finished_at": "2026-10-20T21:55:18-03:00",
+  "python": "3.12.8",
+  "django": "6.1.2",
+  "database": "SQLite de pruebas en memoria; sin --keepdb",
+  "exit_code": 0,
+  "count": 442,
+  "results": [
+    {
+      "test": "actividades.tests.test_actividad.AvanceDesdeActividades.test_actividad_sin_evidencia_no_suma",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.AvanceDesdeActividades.test_aprobar_tras_correccion_cuenta_una_sola_vez",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.AvanceDesdeActividades.test_no_cuenta_fuera_del_periodo_consultado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.AvanceDesdeActividades.test_solo_las_aprobadas_suman",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CodigoDeActividad.test_codigo_es_inmutable",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CodigoDeActividad.test_codigo_tiene_formato_y_es_unico",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CodigoDeActividad.test_editar_otros_campos_conserva_el_codigo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_guarda_actividad_valida_con_los_datos_del_registro",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_a_quien_no_es_funcionario",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_descripcion_vacia_y_telefono_invalido",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_fecha_fuera_del_periodo_abierto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_item_de_otro_cargo_o_de_otra_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_item_inactivo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.CrearActividad.test_rechaza_si_no_hay_periodo_abierto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.PuedeEditar.test_dueno_edita_si_no_hay_evidencia_o_fue_rechazada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.PuedeEditar.test_nadie_mas_edita_ni_siquiera_el_delegado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_actividad.PuedeEditar.test_no_edita_una_actividad_aprobada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_asigna_solo_actividad_canonica",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_conflictos_entrega_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_entrega_protegida_y_validada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_entrega_revision_y_correccion_canonicas",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_imagen_invalida_no_muta_y_foto_real_se_acepta",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_items_y_periodo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_limites_inclusivos_y_aprobacion_falsificada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_rechaza_destinatarios_fuera_de_alcance",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_registro_previo_sigue_exigiendo_foto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_roles_no_autorizados",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_asignacion.AsignacionTests.test_sesiones_revocadas_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_anonimo_es_enviado_al_acceso",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_coordinador_y_administrador_reciben_403",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_el_delegado_de_otra_delegacion_no_la_encuentra",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_el_delegado_encuentra_actividades_de_su_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_el_funcionario_encuentra_su_actividad",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_el_funcionario_no_encuentra_la_de_un_companero",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_el_resultado_enlaza_a_la_foto_y_el_delegado_tambien_a_revisar",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_ignora_mayusculas_y_espacios",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_sin_codigo_solo_muestra_el_formulario",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_busqueda.BuscarPorCodigo.test_un_codigo_inexistente_responde_igual_que_uno_ajeno",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_decisiones.DecisionesDeEvidencia.test_correccion_desactualizada_no_reemplaza_pendiente_ni_aprobada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_decisiones.DecisionesDeEvidencia.test_correccion_preserva_validacion_y_propiedad",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_decisiones.DecisionesDeEvidencia.test_el_autor_no_valida_su_evidencia_al_cambiar_a_delegado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_decisiones.DecisionesDeEvidencia.test_el_rechazo_registra_la_fecha_de_decision",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_decisiones.DecisionesDeEvidencia.test_una_instancia_desactualizada_no_puede_resolver_de_nuevo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Aprobar.test_deja_registro_en_el_historial",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Aprobar.test_el_delegado_de_la_misma_delegacion_aprueba",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Corregir.test_el_dueno_reenvia_una_evidencia_rechazada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Corregir.test_no_se_corrige_una_aprobada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Corregir.test_solo_el_dueno_y_solo_si_fue_rechazada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.EstadoInicial.test_nace_pendiente_y_sin_validador",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.EstadoInicial.test_rechaza_archivo_con_formato_no_permitido",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.EstadoInicial.test_una_actividad_tiene_una_sola_evidencia",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.HistorialInmutable.test_un_registro_de_validacion_no_se_edita_ni_se_borra",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.NoSeResuelveDosVeces.test_una_evidencia_resuelta_no_se_vuelve_a_aprobar_ni_rechazar",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.QuienPuedeValidar.test_deniega_a_quien_no_es_el_delegado_de_la_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.QuienPuedeValidar.test_deniega_a_un_anonimo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.QuienPuedeValidar.test_deniega_a_un_delegado_inactivo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.QuienPuedeValidar.test_no_confia_en_un_rol_obsoleto_en_memoria",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.QuienPuedeValidar.test_otro_funcionario_tampoco_valida_a_su_companero",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Rechazar.test_rechazar_exige_motivo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_evidencia.Rechazar.test_rechazar_guarda_motivo_y_historial",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_coordinador_y_administrador_no_entran",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_detalle_de_una_actividad_solo_para_su_alcance",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_el_delegado_ve_su_delegacion_y_no_la_ajena",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_el_funcionario_ve_solo_sus_cambios",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_el_historial_no_expone_fotos",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_filtros_por_codigo_y_por_tipo_de_cambio",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.PantallasDelHistorialTests.test_flujo_completo_por_las_pantallas_deja_su_historial",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_aprobar_deja_quien_y_cuando",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_asignar_y_entrega_posterior",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_crear_una_actividad_deja_un_solo_cambio",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_el_registro_no_se_edita_ni_se_borra",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_guardar_sin_cambios_no_registra_nada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_la_evidencia_se_registra_al_entregarla",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_modificar_datos_registra_el_antes_y_el_despues",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_historial.RegistroDeCambiosTests.test_rechazar_guarda_el_motivo_y_corregir_vuelve_a_registrar",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_integracion.IntegracionActividades.test_registrar_rechazar_corregir_y_aprobar_con_permisos",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_navegacion.NavegacionActividadesTests.test_delegado_accede_a_validacion_e_historial",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_navegacion.NavegacionActividadesTests.test_delegado_conserva_cuenta_y_salida_post",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_navegacion.NavegacionActividadesTests.test_funcionario_accede_a_registro_y_actividades",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_navegacion.NavegacionActividadesTests.test_funcionario_conserva_cuenta_y_salida_post",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_paginacion.PaginacionDeActividadesTests.test_cola_de_validacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_paginacion.PaginacionDeActividadesTests.test_historial_de_cambios",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_paginacion.PaginacionDeActividadesTests.test_historial_de_validaciones",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_paginacion.PaginacionDeActividadesTests.test_mis_actividades",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_periodo_cerrado.PeriodoCerrado.test_al_reabrir_el_periodo_se_puede_resolver",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_periodo_cerrado.PeriodoCerrado.test_la_vista_responde_409_y_no_cambia_nada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_periodo_cerrado.PeriodoCerrado.test_lo_aprobado_antes_del_cierre_sigue_contando",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_periodo_cerrado.PeriodoCerrado.test_no_se_aprueba_en_un_periodo_cerrado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_periodo_cerrado.PeriodoCerrado.test_no_se_rechaza_en_un_periodo_cerrado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Accesos.test_anonimo_es_enviado_al_acceso",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Accesos.test_las_escrituras_exigen_csrf",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Accesos.test_roles_ajenos_reciben_403",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Accesos.test_un_rol_ajeno_no_crea_actividades",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.ArchivoDeEvidencia.test_dueno_y_delegado_de_la_delegacion_reciben_la_imagen",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.ArchivoDeEvidencia.test_los_demas_no_acceden",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.ColaDeValidacion.test_el_delegado_ve_solo_pendientes_de_su_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Corregir.test_correccion_que_pierde_la_carrera_responde_conflicto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Corregir.test_el_dueno_reenvia_una_evidencia_rechazada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Corregir.test_otro_funcionario_no_corrige_lo_ajeno",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Corregir.test_sin_archivo_no_cambia_nada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Corregir.test_solo_se_corrige_una_rechazada",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.HistorialDeValidaciones.test_cada_decision_enlaza_al_detalle_de_su_evidencia",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.HistorialDeValidaciones.test_el_delegado_ve_solo_las_decisiones_de_su_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.MisActividades.test_cada_actividad_con_evidencia_enlaza_a_su_foto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.MisActividades.test_lista_solo_las_propias_con_su_estado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.MisActividades.test_una_rechazada_muestra_motivo_y_enlace_para_corregir",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Registrar.test_el_formulario_ofrece_solo_los_items_del_funcionario",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Registrar.test_el_funcionario_sale_de_la_sesion_no_del_formulario",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Registrar.test_registro_valido_crea_actividad_y_evidencia_pendiente",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Registrar.test_un_registro_invalido_no_deja_nada_guardado",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_accion_desconocida_es_400",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_aprobar",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_el_detalle_muestra_la_actividad_y_enlaza_la_foto",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_el_detalle_permite_volver_a_la_cola",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_no_se_resuelve_dos_veces",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_rechazar_con_motivo",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_rechazar_sin_motivo_vuelve_al_formulario",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_vistas.Validar.test_un_delegado_de_otra_delegacion_no_ve_ni_valida",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.TemaTests.test_landing_y_login_ofrecen_el_selector",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.TuboPaginadoTests.test_20_por_pagina_y_conserva_filtros",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.TuboPaginadoTests.test_el_resumen_global_no_se_pagina",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_alias_canonico_no_admite_limpiar_ni_forzar",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_base_canonica_no_admite_forzar",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_crea_un_usuario_por_rol_con_actividades_e_historial",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_exige_desarrollo_incluso_con_forzar",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_rechaza_cantidades_no_positivas_antes_de_limpiar",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_rechaza_catalogos_ajenos_sin_usuarios",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_rechaza_datos_mixtos_sin_tocar_actividad_ni_media",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_rechaza_usuario_y_actividad_ajenos_en_demo",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.test_complementos.UsuariosDeDemostracionTests.test_repeticion_avisa_y_reset_conserva_contratos",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_agregados_promedian_topes_individuales_y_excluyen_inactivos",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_catalogos_inactivos_conservan_lecturas_historicas",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_consultas_no_crecen_por_cada_miembro",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_detalle_delegado_exige_funcionario_y_misma_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_entrada_por_rol_y_login",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_estados_del_tubo_tampoco_filtran_metadatos_ajenos",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_filtros_malformados_y_periodos_solapados_controlados",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_fotos_siguen_endpoint_canonico_sin_apertura_por_agenda",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_globales_solo_agregados_incluso_tubo_y_detalle_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_limites_inclusivos_y_exclusion_fuera_de_periodo",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_matriz_roles_directos_y_post_no_escribe",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_navegacion_preserva_operaciones_canonicas",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_no_periodo_no_convierte_todo_el_historial_en_avance",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_perfil_cuenta_solo_aprobacion_actual_en_periodo",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_periodo_cerrado_mantiene_identidad_y_avance_tras_editar_meta_actual",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_sesion_revocada_no_accede",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_tubo_delegado_solo_su_delegacion_y_filtros",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.PortalTests.test_tubo_funcionario_solo_propias_y_metadatos_del_mismo_alcance",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_banderas_tecnicas_no_reemplazan_rol_persistido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_clave_con_espacios_no_autentica_clave_sin_espacios",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_contrasena_con_espacios_conserva_valor_exacto",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_correo_normalizado_autentica_y_redirige_al_inicio",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_csrf_login_real_rechaza_sin_token_y_admite_token",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_csrf_salida_real_y_formulario_de_navegacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_cuatro_roles_redirigen_a_agenda_y_renderizan_su_tablero",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_errores_genericos_no_distinguen_cuenta_inactiva_o_desconocida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_errores_obligatorios_localizados_y_accesibles",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_etiquetas_autocompletado_y_clave_sin_recorte",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_https_no_redirige_a_http_del_mismo_host",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_inicio_anonimo_exige_login_con_next",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_inicio_compatible_no_acepta_next_externo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_login_rota_sesion_anonima_y_conserva_dato_inocuo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_login_usa_vista_y_formulario_de_django",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_next_externo_o_esquema_inseguro_rechazado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_next_local_permitido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_next_operativo_local_permitido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_reingreso_del_mismo_usuario_tambien_rota_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_rol_falsificado_en_sesion_no_cambia_menu_ni_persona",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_rutas_nombradas_de_inicio_y_salida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_acceso.AccesoBasicoTests.test_salida_get_no_cierra_y_post_vacia_toda_la_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.AsignacionesUsuarioTests.test_cache_y_retiro_opcional",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.AsignacionesUsuarioTests.test_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.AsignacionesUsuarioTests.test_opciones_y_rechazo_formulario",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.FronterasAsignacionesUsuarioTests.test_historicas_conservan_login_perfil_y_cambio_de_clave",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.FronterasAsignacionesUsuarioTests.test_http_y_servicios_rechazan_altas_y_reasignaciones_sin_mutar",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_asignaciones_inactivas.FronterasAsignacionesUsuarioTests.test_password_parcial_ignora_fk_inactiva_no_escrita",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_actor_con_rol_revocado_no_escribe_con_sesion_anterior",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_actor_desactivado_redirigido_sin_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_administrador_activo_accede_a_todas_las_pantallas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_administrador_inactivo_no_cuenta_como_reemplazo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_alta_con_csrf_valido_normaliza_y_cifra",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_alta_correo_duplicado_renderiza_error_sin_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_anonimo_redirigido_antes_de_buscar_objeto",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_baja_propia_rechazada_sin_cambios_parciales",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_busqueda_acotada_a_cien_caracteres",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_busqueda_escapa_html_y_conserva_parametro_codificado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_busqueda_por_correo_nombres_y_apellidos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_busqueda_y_paginacion_estables_con_query_conservada",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_cambio_de_rol_propio_con_reemplazo_redirige_al_inicio",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_clave_propia_conserva_cliente_y_revoca_cookie_capturada_y_otras_sesiones",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_csrf_requerido_en_cada_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_desactivar_y_reactivar_no_recupera_cookie_antigua",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_duplicado_sql_al_guardar_revierte_alta_y_no_filtra_detalles",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_edicion_con_clave_nueva_cifra_y_revoca_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_edicion_sin_clave_conserva_hash_y_privilegios_tecnicos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_editar_administrador_inactivo_no_lo_confunde_con_ultimo_activo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_eliminacion_fisica_invalida_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_error_de_bloqueo_posterior_al_cas_revierte_estado_y_version",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_error_operativo_ajeno_a_conflicto_no_se_oculta",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_forja_tecnica_http_no_modifica_objetivo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_get_no_muta_y_confirmacion_conserva_usuario",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_historial_administrativo_del_autor_impide_borrado_en_cascada",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_historial_administrativo_del_objetivo_impide_eliminacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_http_conflicto_entre_validacion_y_servicio_devuelve_409",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_metodos_no_permitidos_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_objeto_inexistente_devuelve_404_a_administrador",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_otro_administrador_puede_reducirse_si_queda_actor_activo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_otros_roles_reciben_403_incluso_con_objeto_inexistente",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_permiso_se_verifica_antes_de_buscar_en_todos_los_metodos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_protected_error_se_presenta_sin_detalles_sql",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_relaciones_salientes_no_impiden_eliminar_usuario",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_rutas_estables_del_contrato",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_servicio_detecta_estado_original_obsoleto_sin_sobrescribir",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_servicio_no_confia_en_actor_con_rol_falsificado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_servicio_rechaza_campos_tecnicos_aunque_omita_formulario",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_servicio_revalida_actor_revocado_en_las_tres_mutaciones",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_superusuario_tecnico_sin_rol_de_producto_recibe_403",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasCrudUsuarios.test_ultimo_administrador_no_puede_cambiar_su_rol",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_asignaciones_obligatorias_por_rol",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_campos_explicitos_sin_asignacion_masiva",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_campos_obligatorios_y_rol_sin_privilegio_por_defecto",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_campos_tecnicos_inyectados_se_rechazan_no_se_ignoran",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_confirmacion_de_contrasena",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_contrasenas_comunes_y_similares_se_rechazan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_correo_duplicado_sin_distincion_de_mayusculas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_correo_malformado_y_nombres_vacios_producen_errores_de_campo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_edicion_conserva_correo_propio",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_edicion_exige_confirmar_cualquier_contrasena_nueva",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_error_de_modelo_en_campo_excluido_es_no_asociado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_espacios_de_contrasena_no_se_recortan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_formulario_no_guarda_sin_actor_autorizado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_funcionario_con_referencias_validas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_identidad_normalizada_antes_de_validar",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_rol_y_referencias_inexistentes_rechazados",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_validadores_django_reciben_identidad_normalizada",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_formularios_usuario.PruebasFormulariosUsuario.test_validar_no_persiste_ni_modifica_el_hash",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.EsqueletoPublicoTests.test_login_ofrece_formulario_funcional_con_csrf",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.EsqueletoPublicoTests.test_login_rechaza_credenciales_sin_crear_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.EsqueletoPublicoTests.test_login_renderiza_pagina_y_navegacion_publica",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.EsqueletoPublicoTests.test_nombre_login_resuelve_ruta_publica",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.EsqueletoPublicoTests.test_portada_publica_renderiza_enlace_login",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_actualizacion_correo_con_update_fields_normaliza",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_base_rechaza_correo_exactamente_duplicado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_base_rechaza_duplicado_ascii_sin_normalizacion_python",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_base_rechaza_relaciones_condicionales_ausentes",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_base_rechaza_roles_invalidos_en_escritura_directa",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_cambio_de_rol_revalida_relaciones_en_save",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_catalogos_se_reutilizan_y_su_borrado_esta_protegido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_clean_valida_rol_y_relaciones_condicionales",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_correo_duplicado_con_otras_mayusculas_es_rechazado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_correo_obligatorio_unico_y_longitud_254",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_create_user_admite_desactivacion_booleana",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_create_user_rechaza_banderas_privilegiadas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_delegado_exige_delegacion_y_admite_cargo_opcional",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_full_clean_normaliza_antes_de_validar_correo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_funcionario_exige_ambas_relaciones",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_exige_rol_explicito",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_normaliza_correo_completo_y_guarda_hash",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_rechaza_booleanos_ambiguos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_rechaza_correo_ausente_vacio_o_invalido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_rechaza_nombres_vacios",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestor_rechaza_roles_ajenos_al_contrato",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_gestores_rechazan_clave_debil_o_ausente_antes_de_persistir",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_directo_normaliza_correo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_directo_rechaza_correo_y_nombres_invalidos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_parcial_admite_cambio_coherente_con_attname_fk",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_parcial_no_usa_delegacion_excluida_para_validar",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_parcial_no_usa_rol_excluido_para_quitar_delegacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_guardado_parcial_vacio_no_modifica_la_base",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_modelo_personalizado_es_usuario_de_django",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_modelo_rechaza_referencias_inexistentes",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_nombres_y_apellidos_obligatorios",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_relaciones_opcionales_en_esquema_y_protegidas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_rol_unico_obligatorio_sin_valor_predeterminado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_roles_globales_admiten_relaciones_ausentes_o_presentes",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_save_valida_rol_y_relaciones_sin_full_clean_externo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_superusuario_exige_rol_explicito_y_valido",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_superusuario_no_deriva_rol_de_banderas_tecnicas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_superusuario_rechaza_banderas_falsas_o_ambiguas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.IdentidadTests.test_usuario_sin_referencias_puede_borrarse",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_credentials_share_generic_accessible_banner",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_email_length_feedback_and_exact_boundary",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_get_defers_validation_to_server_without_errors",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_invalid_email_is_a_spanish_field_error",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_invalid_post_preserves_email_and_next_but_not_password",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_null_character_feedback_is_spanish",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_required_fields_are_spanish_and_associated",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mensajes_login.MensajesLoginTests.test_valid_login_for_all_roles_keeps_normalization_and_password_spaces",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_anonimo_redirigido_en_ambas_rutas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_ayudas_espanolas_en_get_y_post_sin_cambiar_formulario_administrativo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_cambio_propio_para_cuatro_roles_sin_otros_campos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_campos_forjados_no_mutan_ninguna_cuenta",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_conflicto_http_entre_validacion_y_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_conserva_banderas_tecnicas_y_datos_de_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_csrf_real_rechaza_sin_token_y_acepta_token",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_errores_de_clave_no_mutan_ni_rotan_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_errores_del_servicio_se_resuelven_en_espanol_sin_filtrar_idioma",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_errores_django_en_espanol_con_idioma_activo_ingles",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_fallo_despues_de_escritura_revierte_y_devuelve_409",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_inactivo_y_reactivado_no_recuperan_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_metodos_no_permitidos_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_perfil_propio_solo_lectura_para_cuatro_roles",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_rota_actual_y_revoca_cookie_capturada_y_otro_cliente",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_rutas_sin_identificador",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_servicio_rechaza_actor_inactivo_eliminado_y_anonimo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_servicio_rechaza_hash_obsoleto_tras_clave_o_reactivacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_servicio_relee_actor_y_solo_guarda_password",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasMiCuenta.test_servicio_revalida_actual_y_validadores",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_acceso_no_consulta_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_advertencias_no_son_una_entrada_post_permitida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_avisos_con_delegacion_sola_cargo_solo_y_ambos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_avisos_reflejan_querysets_actuales_sin_cache_permanente",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_demo_confirmada_permite_altas_reales_y_repetir_preserva_cuentas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_edicion_conserva_relaciones_y_rechaza_quitar_las_obligatorias",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_edicion_global_vacia_advierte_sin_exigir_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_formulario_vacio_advierte_sin_ocultar_roles_ni_agregar_campos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_http_roles_condicionados_rechazados_sin_crear_ni_omitir_avisos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_preparacion_equipo.PruebasPreparacionEquipo.test_http_roles_globales_se_crean_sin_catalogos_y_avisos_visibles",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_acceso_y_cambio_existentes_conservan_su_comportamiento",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_claves_invalidas_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_csrf_en_solicitud_y_confirmacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_fallo_smtp_no_revela_cuenta_ni_cambia_clave",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_flujo_cambia_solo_password_revoca_sesion_y_token",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_formulario_y_errores_en_espanol_sin_filtrar_idioma",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_inactiva_o_sin_clave_no_recibe_correo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_revalida_si_la_cuenta_cambia_antes_de_guardar",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_solicitud_generica_no_enumera_ni_modifica_identidad",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_recuperacion.RecuperacionTests.test_token_caducado_invalido_y_revocado_no_mutan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_bulk_update_rechaza_campos_protegidos_sin_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_cada_transicion_incrementa_exactamente_una_version",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_cambio_contrasena_revoca_cookie_anterior",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_cas_sin_fila_coincidente_falla_sin_persistir",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_cookie_con_secret_anterior_no_elude_revocacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_desactivar_revoca_en_siguiente_peticion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_escritura_masiva_no_protegida_sigue_disponible",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_estado_excluido_de_guardado_parcial_no_incrementa",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_estado_sin_cambio_y_guardado_ordinario_no_incrementan",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_fallo_de_guardado_posterior_a_cas_revierte_version",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_guardado_completo_obsoleto_no_revive_cookie",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_guardado_obsoleto_no_reactiva_estado_cambiado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_guardado_parcial_valida_estado_persistido_y_no_campos_excluidos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_hash_cambia_por_version_y_por_contrasena",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_hash_respeta_secret_explicito_y_claves_de_respaldo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_instancia_nueva_con_pk_existente_no_reinicia_version",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_reactivar_no_revive_dos_cookies_sin_peticion_intermedia",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_rollback_revierte_estado_version_y_mantiene_sesion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_rotacion_secret_con_respaldo_conserva_sesion_valida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_transicion_obsoleta_incrementa_version_autoritativa",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_update_rechaza_campos_protegidos_sin_escritura",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_validacion_fallida_no_persiste_estado_ni_version",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_version_manipulada_en_guardado_parcial_no_se_persiste",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_version_manipulada_no_se_persiste_ni_restaura_hash",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_revocacion.RevocacionSesionTests.test_version_persistida_entera_no_editable",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_asignaciones_inactivas.AsignacionesItemTests.test_admin_ambos_campos_alta_edicion_y_opciones_sin_mutar",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_asignaciones_inactivas.AsignacionesItemTests.test_admin_rechaza_post_inactivo",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_asignaciones_inactivas.AsignacionesItemTests.test_cache_activa_no_bypassa",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_asignaciones_inactivas.AsignacionesItemTests.test_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_cargo_ajeno_y_item_inactivo",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_crear_y_redistribuir",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_historia_y_referencias",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_identificador_opcional_positivo",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_invalidos_atomicos",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_nombres_existentes_solo_lectura",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_periodos",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_revocacion_y_delegacion_inactiva",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_roles_y_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "indicadores.test_gestion.GestionTests.test_validadores_previos_y_navegacion",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_crea_solo_dos_catalogos_y_repite_sin_guardar_ni_sobrescribir",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_duplicados_de_cualquier_muestra_abortan_antes_de_crear",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_error_de_programacion_no_se_oculta",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_esquema_no_disponible_da_ayuda_sin_detalles_sql",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_fallo_en_segunda_creacion_revierte_primera_y_no_expone_detalles",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_fuera_de_debug_no_consulta_ni_muta_incluso_con_confirmacion",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_reutiliza_una_muestra_existente_y_crea_solo_la_faltante",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_catalogos_demo.PruebasCatalogosDemo.test_sin_confirmacion_no_consulta_ni_muta_catalogos",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_admin_can_render_forms_and_lists_but_state_changes_require_post",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_admin_crud_preserves_names_duplicates_and_references",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_all_routes_reject_anonymous_without_changes",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_all_routes_reject_other_roles_and_inactive_admin",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_csrf_rejects_missing_and_invalid_tokens_without_changes",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizacionIntegrationTests.test_csrf_state_changes_preserve_assigned_users_and_catalogs",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_navegacion.NavegacionOrganizacionTests.test_administrador_navega_desde_inicio_listados_y_formularios",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_navegacion.NavegacionOrganizacionTests.test_conserva_usuarios_marca_y_menus_pendientes",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_navegacion.NavegacionOrganizacionTests.test_otros_roles_no_reciben_destinos_de_organizacion",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_cargo_rechaza_nombre_vacio_en_validacion_y_guardado",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_cargo_tiene_nombre_obligatorio_de_150_caracteres",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_cargo_valida_limite_y_no_impone_unicidad",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_catalogos_sin_referencias_pueden_borrarse",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_delegacion_rechaza_nombre_vacio_en_validacion_y_guardado",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_delegacion_tiene_nombre_obligatorio_de_150_caracteres",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.tests.CatalogosIdentidadTests.test_delegacion_valida_limite_y_no_impone_unicidad",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_callback_failure_closes_connections_and_propagates",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_callback_leaves_running_loop_and_closes_worker_connections",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_help_has_no_runtime_side_effects",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_missing_source_never_created",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_readonly_backup_is_independent_and_preserves_source",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_browser_runner.BrowserRunnerSafetyTests.test_same_path_rejected_without_mutation",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_validadores.ValidarArchivoEvidencia.test_acepta_formatos_permitidos",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_validadores.ValidarArchivoEvidencia.test_limite_de_tamano_es_5_mb",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_validadores.ValidarArchivoEvidencia.test_rechaza_formatos_no_permitidos",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_validadores.ValidarTelefono.test_acepta_vacio_y_formatos_razonables",
+      "status": "passed"
+    },
+    {
+      "test": "actividades.tests.test_validadores.ValidarTelefono.test_rechaza_letras_y_largos_invalidos",
+      "status": "passed"
+    },
+    {
+      "test": "agenda.tests.CalculoTests.test_ejemplos_y_limites_del_origen",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_base_anterior_sigue_protegida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_base_del_equipo_predeterminada",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_configuracion_regional_chilena",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_entorno_prevalece_y_conserva_rutas_y_memoria",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_nombre_vacio_se_rechaza",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_base.ConfiguracionBaseTests.test_zona_santiago_convierte_fechas_con_zona_en_verano_e_invierno",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_correo.ConfiguracionCorreoTests.test_consola_sigue_siendo_el_valor_predeterminado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_correo.ConfiguracionCorreoTests.test_smtp_gmail_y_cambio_de_cuenta_por_entorno",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_config_correo.ConfiguracionCorreoTests.test_smtp_sin_credenciales_o_modo_invalido_no_inicia",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_cada_campo_del_estado_detecta_mutaciones",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_campos_y_orden_del_contrato",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_clave_de_identidad_no_forma_parte_del_estado_editable",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_contrasena_opcional_conserva_validacion_de_confirmacion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_formularios_y_servicios_comparten_los_mismos_objetos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_instantanea_completa_con_claves_foraneas_sin_consultas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_servicio_rechaza_campos_privados_fuera_de_la_lista_permitida",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_contratos.PruebasContratoUsuario.test_servicios_no_importan_formularios_y_contrato_no_importa_capas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_crud_usuarios.PruebasConcurrenciaAdministrativa.test_reducciones_opuestas_en_conexiones_sqlite_conservan_administrador",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_booleanos_tecnicos_requieren_tipo_exacto",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_correo_normaliza_direccion_completa_y_rechaza_invalidos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_delegado_y_funcionario_exigen_relaciones_correctas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_nombre_recorta_espacios_y_valida_limite",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_referencias_multiples_no_cumplen_cardinalidad",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_rol_invalido_no_se_sustituye_por_otro",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_identidad.ValidadoresIdentidadTests.test_roles_globales_no_exigen_relaciones",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_mi_cuenta.PruebasIdiomaMiCuenta.test_solicitudes_solapadas_restauran_su_idioma_incluso_ante_excepcion",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_migracion_rol.MigracionRolTests.test_ida_y_vuelta_solo_modifica_rol_y_conserva_referencias",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.ContratoNombreAdministrador.test_campo_admite_nombre_completo_y_check_vigente",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.ContratoNombreAdministrador.test_enum_contiene_solo_los_cuatro_roles_vigentes",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.ContratoNombreAdministrador.test_formulario_ofrece_administrador_y_rechaza_valor_heredado",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.ContratoNombreAdministrador.test_modelo_rechaza_rol_heredado_sin_consultar_datos",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.ContratoNombreAdministrador.test_politica_reconoce_solo_nombre_vigente",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_administrador_activo_no_necesita_banderas_tecnicas",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_anonimo_no_tiene_autoridad",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_exigir_admite_administrador_activo",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_exigir_rechaza_cada_identidad_sin_autoridad",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_inactivo_y_no_autenticado_no_tienen_autoridad",
+      "status": "passed"
+    },
+    {
+      "test": "cuentas.tests.test_permisos.PruebasPermisos.test_roles_restantes_no_reciben_autoridad_tecnica",
+      "status": "passed"
+    },
+    {
+      "test": "organizacion.test_integracion.OrganizationMigrationTests.test_incremental_migration_preserves_existing_catalogs_and_user_references",
+      "status": "passed"
+    }
+  ]
+}

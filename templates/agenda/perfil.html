@@ -1,0 +1,24 @@
+{% extends "agenda/base_agenda.html" %}
+{% load agenda_extras %}
+{% block title %}Mi cumplimiento · SGR{% endblock %}
+{% block agenda_content %}
+{% include "agenda/partials/cabecera.html" with titulo="Mi cumplimiento" subtitulo="Tus metas y actividades del período" %}
+<div class="grid g3">
+  <div class="card center">
+    <div class="avatar lg">{{ persona|iniciales }}</div>
+    <div><b>{{ persona.get_full_name }}</b><p class="mini">{{ persona.email }}</p></div>
+    <div class="sep stack"><div class="split"><span class="muted">Delegación</span><b>{{ persona.delegacion.nombre }}</b></div><div class="split"><span class="muted">Cargo en pauta</span><b>{{ persona.cargo.nombre }}</b></div></div>
+  </div>
+  <div class="card center">{% include "agenda/partials/medidor.html" with pct=total %}<p class="mini">Cumplimiento ponderado</p></div>
+  <div class="card stack perfil-actividades">
+    <h3>Mis actividades</h3>
+    <a class="btn" href="{% url 'actividades:actividad_realizada' %}">Registrar actividad</a>
+    <a class="btn sec" href="{% url 'actividades:mis_actividades' %}">Consultar y entregar evidencia</a>
+    <a class="btn sec" href="{% url 'agenda:tubo' %}">El Tubo</a>
+    <a class="btn sec" href="{% url 'organizacion:felicitacion_reclamo_list' %}?funcionario={{ persona.pk }}{% if periodo %}&amp;periodo={{ periodo.pk }}{% endif %}">Mis felicitaciones y reclamos</a>
+  </div>
+</div>
+{% include "agenda/partials/conteos.html" %}
+{% include "agenda/partials/reconocimiento.html" with recon=reconocimiento %}
+{% include "agenda/partials/metas.html" %}
+{% endblock %}

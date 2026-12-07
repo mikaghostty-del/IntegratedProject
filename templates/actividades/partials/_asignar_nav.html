@@ -1,0 +1,18 @@
+<div class="hero">
+  <div>
+    <span class="tag">Delegación · Asignación</span>
+    <h2>Asignar actividad</h2>
+    <p>Asigne tareas directas al equipo o ingrese compromisos vecinales para seguimiento en El Tubo.</p>
+  </div>
+</div>
+
+<nav class="ui-segmented-tabs" aria-label="Modalidad de asignación">
+  <a href="{% url 'actividades:asignar' %}" class="ui-segmented-tab{% if modo == 'periodo' %} is-active{% endif %}"{% if modo == 'periodo' %} aria-current="page"{% endif %}>
+    <span class="tab-title">📅 Actividad del período</span>
+    <span class="tab-desc">Cumplimiento del trimestre actual con foto de evidencia</span>
+  </a>
+  <a href="{% url 'actividades:compromiso_nuevo' %}" class="ui-segmented-tab{% if modo == 'solicitud' %} is-active{% endif %}"{% if modo == 'solicitud' %} aria-current="page"{% endif %}>
+    <span class="tab-title">📋 Solicitud territorial / El Tubo</span>
+    <span class="tab-desc">Compromiso vecinal o futuro sin foto inmediata</span>
+  </a>
+</nav>

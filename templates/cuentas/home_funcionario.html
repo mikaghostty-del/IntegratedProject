@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load agenda_extras %}
+{% block title %}Mi ficha personal · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Funcionario</span><h2>Mi ficha personal</h2>
+      <p>{% if periodo %}{{ periodo.nombre }} · {{ periodo.fecha_inicio|date:"d-m-Y" }} al {{ periodo.fecha_fin|date:"d-m-Y" }}{% else %}No hay un período abierto.{% endif %}</p></div>
+    <div class="acts">
+      {% if ausencia_activa %}
+        <a class="btn lt" href="{% url 'actividades:registrar' %}" style="opacity: 0.85;" title="Ver detalle de ausencia">Ausencia activa ({{ ausencia_activa.get_motivo_display }})</a>
+      {% else %}
+        <a class="btn lt" href="{% url 'actividades:actividad_realizada' %}">Registrar actividad</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec-h"><h3>Límite diario: {{ cupo_diario.limite }} registros</h3></div>
+    <p>{% if cupo_diario.restantes == 1 %}Te queda 1 registro hoy.{% else %}Te quedan {{ cupo_diario.restantes }} de {{ cupo_diario.limite }} registros hoy.{% endif %} Las solicitudes del Tubo también consumen cupo.</p>
+  </div>
+  {% if ausencia_activa %}
+    <div class="banner bad" style="padding: 14px 18px; border-radius: 8px; font-size: 14px; line-height: 1.5;">
+      <strong>Ausencia justificada activa ({{ ausencia_activa.get_motivo_display }}):</strong>
+      Período desde el <strong>{{ ausencia_activa.fecha_inicio|date:"d/m/Y" }}</strong> hasta el <strong>{{ ausencia_activa.fecha_fin|date:"d/m/Y" }}</strong>.
+      El registro de actividades se encuentra bloqueado mientras dure este período. Podrá volver a ingresar actividades a partir del <strong>{{ ausencia_activa.fecha_reincorporacion|date:"d/m/Y" }}</strong> (en {{ ausencia_activa.dias_restantes|add:1 }} día(s)).
+      {% if ausencia_activa.observaciones %}<div style="margin-top:4px; font-style:italic; opacity: 0.9;">Detalle: {{ ausencia_activa.observaciones }}</div>{% endif %}
+    </div>
+  {% endif %}
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">{{ total|entero }}%</div><div class="l">Cumplimiento ponderado</div></div>
+    <div class="card kpi"><div class="n">{% include "agenda/partials/semaforo.html" with pct=total %}</div><div class="l">Semáforo de hoy</div></div>
+    <div class="card kpi"><div class="n">{{ conteos.pendientes }}</div><div class="l">Actividades por validar</div></div>
+    <div class="card kpi"><div class="n">{{ conteos.rechazadas }}</div><div class="l">Evidencias a corregir</div></div>
+  </div>
+  <div class="card">
+    <div class="sec-h"><h3>Mis metas del trimestre</h3><a href="{% url 'agenda:perfil' %}">Ver mi perfil completo</a></div>
+    <div class="tw"><table>
+      <thead><tr><th>Ítem</th><th class="r">Ponderador</th><th class="r">Meta</th><th class="r">Avance validado</th><th>Cumplimiento</th></tr></thead>
+      <tbody>
+        {% for f in filas %}
+        <tr><td>{{ f.item.nombre }}</td><td class="r">{{ f.peso }}%</td><td class="r">{{ f.meta|floatformat:"-1" }}</td><td class="r">{{ f.avance }}</td>
+          <td>{% include "agenda/partials/semaforo.html" with pct=f.porcentaje %}</td></tr>
+        {% empty %}
+        <tr><td colspan="5" class="vacio">Todavía no hay metas definidas para tu cargo en este período.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

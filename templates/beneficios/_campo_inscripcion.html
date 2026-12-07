@@ -1,0 +1,15 @@
+{% comment %}
+Un campo del alta de Beneficios (S4): etiqueta, control, ayuda y error.
+
+La ayuda y el error llevan los identificadores que Django enlaza en
+``aria-describedby``, y el control recibe ``aria-invalid`` del propio campo
+cuando la validación falla. Sin ese enlace el lector de pantalla anunciaría el
+error como texto suelto. El requerido se marca con texto para lectores de
+pantalla, no solo con el asterisco visual.
+{% endcomment %}
+<div class="beneficios-campo">
+  <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %}<span class="beneficios-campo-obligatorio" aria-hidden="true">*</span><span class="beneficios-solo-lectores"> (obligatorio)</span>{% endif %}</label>
+  {{ campo }}
+  {% if campo.help_text %}<p class="note" id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</p>{% endif %}
+  {% if campo.errors %}<div class="emsg" id="{{ campo.auto_id }}_error" role="alert">{{ campo.errors }}</div>{% endif %}
+</div>

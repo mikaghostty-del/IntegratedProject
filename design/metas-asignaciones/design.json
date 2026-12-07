@@ -1,0 +1,42 @@
+{
+  "title": "Gestión de metas y asignaciones",
+  "brief": "Portar el diseño de referencia de Stitch al sistema SGR usando sus propios tokens: pauta del cargo y asignaciones individuales por funcionario, con los estados reales del flujo (período abierto, borrador, sin asignaciones).",
+  "feature": "odd/tasks/integracion-asignaciones-nan1.md",
+  "artboards": [
+    {
+      "file": "01-oscuro-tokens.html",
+      "title": "Tema oscuro con tokens",
+      "tradeoff": "Fiel al diseño de referencia y coherente con el tema oscuro real del sistema; exige disciplina de contraste: el acento claro se usa para texto y el rojo sólo como relleno con texto blanco.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-claro-tokens.html",
+      "title": "Tema claro con tokens",
+      "tradeoff": "Demuestra que el mapeo funciona en el tema claro con el mismo marcado; las tarjetas pierden dramatismo y ganan legibilidad diurna.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-reconocimientos-filtro.html",
+      "title": "Reconocimientos con filtro, tema oscuro",
+      "tradeoff": "Muestra el filtro aplicado y su chip, la paginación que arrastra persona y período, y las dos escalas de tiempo; el panel lateral derecho carga cuatro bloques de contexto y compite con la tabla.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-reconocimientos-filtro-claro.html",
+      "title": "Reconocimientos con filtro, tema claro",
+      "tradeoff": "Mismo marcado en el tema claro; el bloque de trimestre en atención y los puntajes +10/−30 conservan contraste.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-estados.html",
+      "title": "Estados del listado",
+      "tradeoff": "Cubre vacío, cargando, sin permiso y período cerrado en un solo tablero de referencia; no es una pantalla navegable, se lee como hoja de estados.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ titulo }} · SGR{% endblock %}
+{% block extra_head %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'cuentas/gestion.css' %}?v=gestion-cuentas-1">
+{% endblock %}
+{% block content %}
+<section class="gestion-cuentas">
+<header class="gestion-cabecera">
+  <div class="gestion-cabecera-titulos">
+    <h1>{{ titulo }}</h1>
+    <p class="note">Solo cuentas de su ámbito. Las cuentas inactivas se conservan para permitir su reactivación; no se eliminan.</p>
+  </div>
+  <div class="gestion-cabecera-botones">
+    <a class="btn" href="{{ url_crear }}">Crear cuenta</a>
+    {% if ambito == "funcionarios" %}
+      <a class="btn sec" href="{% url 'cuentas:ausencias_list' %}" title="Consultar y registrar ausencias de funcionarios">Ausencias</a>
+    {% endif %}
+  </div>
+</header>
+<form method="get" class="gestion-busqueda">
+  <div class="gestion-campo"><label for="consulta">Buscar por correo, nombres o apellidos</label>
+  <input id="consulta" name="q" value="{{ q }}" maxlength="100" type="search"></div>
+  <div class="gestion-filtros"><button class="btn" type="submit">Buscar</button><a class="btn sec" href="{{ url_lista }}">Limpiar búsqueda</a></div>
+</form>
+<div class="gestion-tabla"><table>
+  <caption>Cuentas encontradas: {{ page_obj.paginator.count }}</caption>
+  <thead><tr><th scope="col">Correo</th><th scope="col">Nombre</th><th scope="col">Delegación</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+  <tbody>{% for usuario in page_obj %}
+  <tr><td>{{ usuario.email }}</td><td>{{ usuario.get_full_name }}</td><td>{{ usuario.delegacion }}</td>
+    <td>{% if usuario.is_active %}<span class="gestion-insignia activa">Activa</span>{% else %}<span class="gestion-insignia inactiva">Inactiva</span>{% endif %}</td>
+    <td><div class="gestion-acciones"><a class="btn sec" href="{{ usuario.url_editar }}" aria-label="Editar {{ usuario.email }}">Editar</a>
+      <button type="button" class="btn gestion-estado {% if usuario.is_active %}bad{% else %}ok{% endif %}" popovertarget="conf-{{ usuario.pk }}" aria-label="{{ usuario.accion|capfirst }} {{ usuario.email }}">{{ usuario.accion|capfirst }}</button>
+      </div>
+      {% if usuario.is_active %}
+        {% include "includes/_confirmar_desactivar.html" with id=usuario.pk nombre=usuario.email url=usuario.url_estado accion=usuario.accion clase="bad" %}
+      {% else %}
+        {% include "includes/_confirmar_desactivar.html" with id=usuario.pk nombre=usuario.email url=usuario.url_estado accion=usuario.accion clase="ok" %}
+      {% endif %}
+    </td></tr>
+  {% empty %}<tr><td colspan="5" class="vacio">No hay cuentas para esta búsqueda.</td></tr>{% endfor %}</tbody>
+</table></div>
+<nav class="gestion-paginacion" aria-label="Páginas de cuentas">
+  {% if page_obj.has_previous %}<a class="btn sec" href="?q={{ q|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+  <span aria-current="page">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn sec" href="?q={{ q|urlencode }}&amp;page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+</section>
+{% endblock %}

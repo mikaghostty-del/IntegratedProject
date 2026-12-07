@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Corregir evidencia · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">Funcionario</span><h2>Corregir evidencia</h2></div></div>
+  <div class="card">
+    <p>Actividad <span class="mono">{{ evidencia.actividad.codigo }}</span>. Motivo del rechazo: {{ evidencia.observacion }}</p>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for campo in form %}
+      <label>{{ campo.label }}{{ campo }}
+        {% for e in campo.errors %}<span class="note">{{ e }}</span>{% endfor %}
+      </label>
+      {% endfor %}
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit">Reenviar</button>
+        <a class="btn sec" href="{% url 'actividades:mis_actividades' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

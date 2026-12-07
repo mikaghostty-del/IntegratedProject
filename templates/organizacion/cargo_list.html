@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Cargos · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Organización</span><h2>Cargos</h2></div>
+    <div class="acts"><a class="btn lt" href="{% url 'organizacion:cargo_create'%}">+ Nuevo cargo</a></div>
+  </div>
+  <form method="get" class="card acts">
+    <label>Buscar por nombre o descripción<input type="text" name="q" value="{{ q }}"></label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        <option value="activo"{% if f_estado == 'activo' %} selected{% endif %}>Activos</option>
+        <option value="inactivo"{% if f_estado == 'inactivo' %} selected{% endif %}>Inactivos</option>
+      </select>
+    </label>
+    <button class="btn sec" type="submit">Filtrar</button>
+    {% if q or f_estado %}<a class="btn sec" href="{% url 'organizacion:cargo_list' %}">Limpiar</a>{% endif %}
+  </form>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Cargo</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+      {% for cargo in cargos %}
+        <tr>
+          <td>{{ cargo.nombre }}</td>
+          <td>{{ cargo.descripcion }}</td>
+          {% if cargo.activo == True %}
+            <td><span class="st ok">Activo</span></td>
+          {% else %}
+            <td><span class="st no">Inactivo</span></td>
+          {% endif %}
+          <td>
+            <a class="btn sm" href="{% url 'organizacion:cargo_update' cargo.pk %}">Editar</a>
+            {% if cargo.activo %}
+              <button type="button" class="btn sm" popovertarget="conf-{{ cargo.pk }}">Desactivar</button>
+              {% url 'organizacion:cargo_delete' cargo.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=cargo.pk nombre=cargo.nombre url=url_estado accion="desactivar" clase="bad" %}
+            {% else %}
+              <button type="button" class="btn sm ok" popovertarget="conf-{{ cargo.pk }}">Activar</button>
+              {% url 'organizacion:cargo_activar' cargo.pk as url_estado %}
+              {% include "includes/_confirmar_desactivar.html" with id=cargo.pk nombre=cargo.nombre url=url_estado accion="activar" clase="ok" %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="vacio">{% if q or f_estado %}Ningún registro coincide con el filtro.{% else %}Sin registros todavía.{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

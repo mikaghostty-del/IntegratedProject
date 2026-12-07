@@ -1,0 +1,20 @@
+{% extends "agenda/base_agenda.html" %}
+{% load agenda_extras %}
+{% block title %}Tablero · SGR{% endblock %}
+{% block agenda_content %}
+{% include "agenda/partials/cabecera.html" with titulo=request.user.delegacion.nombre subtitulo="Delegado · cumplimiento del equipo activo" %}
+<div class="acts"><a class="btn" href="{% url 'actividades:asignar' %}">Asignar actividad</a><a class="btn sec" href="{% url 'actividades:cola_validacion' %}">Validación</a><a class="btn sec" href="{% url 'actividades:historial_validaciones' %}">Historial</a><a class="btn sec" href="{% url 'indicadores:metas' %}">Metas</a></div>
+{% include "agenda/partials/conteos.html" %}
+<div class="grid g-4-1">
+  <div class="card center">{% include "agenda/partials/medidor.html" with pct=total %}<div><p class="eyebrow">Delegación</p><h3>{{ request.user.delegacion.nombre }}</h3><p class="mini">{{ equipo|length }} funcionarios activos · promedio del equipo</p></div></div>
+  <div class="grid g3">
+    {% for emp in equipo %}<div class="card persona">
+      <div class="id"><span class="avatar sm">{{ emp.funcionario|iniciales }}</span><div><b>{{ emp.funcionario.get_full_name }}</b><span>{{ emp.funcionario.cargo.nombre }}</span></div></div>
+      <div class="linea">{% include "agenda/partials/semaforo.html" with pct=emp.total %}<span class="mini">Cumplimiento del cargo</span></div>
+      <div class="linea">{% include "agenda/partials/semaforo.html" with pct=emp.reconocimiento.puntaje %}<span class="mini">Resultado individual</span></div>
+      <p class="mini">Base de su resultado {{ emp.reconocimiento.base|entero }}% · ajuste personal {{ emp.reconocimiento.delta|entero }} puntos · {{ emp.reconocimiento.felicitaciones }} felicitaciones y {{ emp.reconocimiento.reclamos }} reclamos del período</p>
+      <a class="btn sec sm" href="{% url 'agenda:funcionario_detalle' emp.funcionario.pk %}{% if periodo %}?periodo={{ periodo.pk }}{% endif %}">Ver detalle</a>
+    </div>{% empty %}<div class="card vacio">No hay funcionarios activos en tu delegación.</div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

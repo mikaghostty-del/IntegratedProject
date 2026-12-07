@@ -1,0 +1,129 @@
+/* Ingreso del funcionario con el diseño Stitch (T4, S4). Solo cambia la
+   distribución y presenta los mismos datos del servidor: colores de fondo
+   con los tokens del tema SGR, iconos SVG en línea y sin recursos CDN. */
+.ingreso { max-width: 1080px; margin-inline: auto; }
+
+/* Cabecera: migaja a la izquierda, píldora del cupo a la derecha. */
+.ingreso-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.ingreso-cabecera h1 { font-family: var(--f-display, Georgia, serif); font-size: clamp(28px, 4vw, 34px); margin-bottom: 8px; }
+.ingreso-miga { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.ingreso-miga a { color: var(--accent); text-decoration: none; }
+.ingreso-miga a:hover { text-decoration: underline; }
+.ingreso-cupo { margin: 0; min-width: 128px; text-align: center; border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 8px 18px; }
+.ingreso-cupo-titulo { display: block; font-size: 12px; color: var(--muted); }
+.ingreso-cupo-valor { display: block; font-weight: 600; }
+.ingreso-cupo-nota { display: block; font-size: 12px; color: var(--muted); }
+
+/* Cuerpo: 2 columnas de trabajo con el resumen pegado arriba. */
+.ingreso form { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ingreso-cuerpo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.ingreso-tarjetas { display: grid; gap: 24px; min-width: 0; }
+
+/* Tarjetas numeradas. */
+.ingreso-tarjeta { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; margin: 0; padding: 20px; min-width: 0; }
+.ingreso-tarjeta legend { display: flex; align-items: center; gap: 8px; padding: 0 8px; font-weight: 600; }
+.ingreso-insignia { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-family: var(--f-body, system-ui, sans-serif); font-size: 14px; }
+
+/* Campos. */
+.ingreso .ingreso-par, .ingreso .ingreso-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ingreso .ingreso-campo { min-width: 0; }
+.ingreso .ingreso-ancho { grid-column: 1 / -1; }
+.ingreso .ingreso-futuros { margin-top: 16px; display: grid; gap: 16px; }
+.ingreso .ingreso-subtitulo { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); }
+.ingreso label { display: block; margin-bottom: 4px; font-weight: 600; }
+.ingreso .ingreso-requisito { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.ingreso input:not([type="checkbox"]):not([type="file"]), .ingreso select, .ingreso textarea { width: 100%; min-height: 44px; box-sizing: border-box; }
+.ingreso input[type="checkbox"] { width: 44px; height: 44px; }
+.ingreso .ingreso-icono { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+.ingreso label > .ingreso-icono { display: inline-block; margin-right: 6px; }
+.ingreso :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ingreso .note { margin: 4px 0 0; }
+.ingreso .errorlist { color: var(--bad); padding-left: 20px; }
+.ingreso [aria-invalid="true"] { border-color: var(--bad); }
+/* Campo con error: borde destacado con fondo tenue, no texto rojo extra. */
+.ingreso .ingreso-error { color: var(--bad); font-size: 13px; margin-top: 4px; }
+.ingreso .ingreso-campo.fallido input,
+.ingreso .ingreso-campo.fallido select,
+.ingreso .ingreso-campo.fallido textarea { border: 2px solid var(--bad); background: var(--bad-bg); }
+.ingreso .ingreso-campo.fallido .ingreso-requisito { color: var(--bad); }
+
+/* Selector de organización con su icono (el autocompletado no cambia). */
+.ingreso-vinculo { position: relative; }
+.ingreso-vinculo-icono { position: absolute; left: 10px; top: 44px; width: 22px; height: 22px; color: var(--muted); pointer-events: none; }
+.ingreso-vinculo-icono .ingreso-icono { width: 22px; height: 22px; }
+.ingreso-vinculo input[type="text"] { padding-left: 38px; min-height: 44px; box-sizing: border-box; }
+.ingreso-conectada { margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; background: var(--ok-bg); color: var(--ok); font-size: 13px; }
+
+/* Evidencia: zona de adjunto real con el input nativo accesible. */
+.ingreso-campo-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ingreso-campo-cabecera .ingreso-aceptados { font-size: 12px; font-weight: 400; color: var(--muted); text-align: right; }
+.ingreso-adjunto-caja { position: relative; }
+.ingreso-archivo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; }
+.ingreso-adjunto { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 2px dashed var(--control-border); border-radius: 10px; padding: 20px; text-align: center; color: var(--muted); cursor: pointer; }
+.ingreso-adjunto:hover { background: var(--soft); }
+.ingreso-adjunto .ingreso-icono { width: 28px; height: 28px; }
+.ingreso-adjunto-titulo { font-weight: 600; color: var(--ink); }
+.ingreso-adjunto-nombre { font-size: 13px; overflow-wrap: anywhere; }
+.ingreso-adjunto-caja:focus-within .ingreso-adjunto { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ingreso-llamada { border-left: 3px solid var(--accent); background: var(--soft); padding: 12px 16px; border-radius: 6px; max-width: 60ch; margin-top: 12px; }
+.ingreso-regla-contacto { border-left: 3px solid var(--accent); background: var(--soft); padding: 12px 16px; border-radius: 6px; margin-top: 16px; }
+
+/* Avisos y pie. */
+.ingreso .ingreso-errores { border-left: 3px solid var(--bad); background: var(--bad-bg); padding: 12px 16px; margin-bottom: 24px; }
+.ingreso .ingreso-errores h2 { font-family: var(--f-body, system-ui, sans-serif); font-size: 17px; }
+.ingreso-pie { margin-top: 8px; }
+.ingreso .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.ingreso .acts .ingreso-icono { margin-right: 8px; }
+.ingreso .btn { white-space: normal; text-align: center; }
+
+/* Resumen del registro a la derecha: datos reales del servidor. */
+.ingreso-resumen { position: sticky; top: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 20px; min-width: 0; }
+.ingreso-resumen h2 { font-size: 19px; margin-bottom: 8px; }
+.ingreso-resumen-filas { margin: 0; }
+.ingreso-fila { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ingreso-fila:last-child { border-bottom: 0; }
+.ingreso-fila dt { color: var(--muted); font-size: 13px; }
+.ingreso-fila dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+
+.ingreso [hidden] { display: none !important; }
+
+@media (max-width: 880px) {
+  .ingreso-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .ingreso-resumen { position: static; order: -1; }
+}
+@media (max-width: 600px) {
+  .ingreso form { padding: 16px; }
+  .ingreso-cabecera { flex-direction: column; }
+  .ingreso .ingreso-par, .ingreso .ingreso-campos { grid-template-columns: minmax(0, 1fr); }
+  .ingreso .acts { flex-direction: column; align-items: stretch; }
+}
+
+/* Mis actividades con filas compactas estilo El Tubo (T13, S25). La lista
+   vive en esta hoja porque el CSS del Tubo está acotado a .agenda-tubo;
+   reutiliza los mismos tokens del tema y el parcial de estado del Tubo.
+   La fila visible muestra datos clave y estado; el detalle (arqueo T2b) y
+   las acciones nacen colapsados en el summary nativo, que abre al clic. */
+.mis-listado { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.mis-cabecera { display: grid; grid-template-columns: 130px 110px minmax(0, 1.1fr) minmax(0, 2fr) 150px; gap: 12px; padding: 10px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); background: var(--soft); border-bottom: 1px solid var(--line); }
+.mis-fila { border-bottom: 1px solid var(--line); }
+.mis-fila:last-of-type { border-bottom: 0; }
+.mis-fila > summary { display: grid; grid-template-columns: 130px 110px minmax(0, 1.1fr) minmax(0, 2fr) 150px; gap: 12px; align-items: center; padding: 12px 16px; cursor: pointer; list-style: none; }
+.mis-fila > summary::-webkit-details-marker { display: none; }
+.mis-fila > summary:hover, .mis-fila[open] > summary { background: var(--soft); }
+.mis-fila > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.mis-codigo { font-weight: 600; }
+.mis-desc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mis-estado .tubo-estado { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 4px 8px; background: var(--bg); color: var(--muted); white-space: nowrap; }
+.mis-estado .estado-pendiente { color: var(--warn); background: var(--warn-bg); }
+.mis-estado .estado-aprobada { color: var(--ok); background: var(--ok-bg); }
+.mis-estado .estado-rechazada { color: var(--bad); background: var(--bad-bg); }
+.mis-detalle { padding: 4px 16px 16px; border-top: 1px dashed var(--line); }
+.mis-detalle .arqueo-ancho { grid-column: 1 / -1; }
+.mis-acciones { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mis-nota { margin: 12px 0 0; }
+.mis-vacio { margin: 0; padding: 24px 16px; color: var(--muted); text-align: center; }
+@media (max-width: 800px) {
+  .mis-cabecera { display: none; }
+  .mis-fila > summary { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  .mis-desc { grid-column: 1 / -1; white-space: normal; }
+}

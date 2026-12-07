@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Tablero · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">Medición</span><h2>Tablero</h2></div></div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">—</div><div class="l">Resultado global</div></div>
+    <div class="card kpi"><div class="n">—</div><div class="l">Atrasados</div></div>
+    <div class="card kpi"><div class="n">—</div><div class="l">Alertas</div></div>
+    <div class="card kpi"><div class="n">—</div><div class="l">Por validar</div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:8px">Resultado por delegación</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Delegación</th><th>Funcionarios</th><th>Resultado global</th><th>Semáforo</th></tr></thead>
+      <tbody><tr><td colspan="4" class="vacio">Sin datos todavía.</td></tr></tbody>
+    </table></div>
+  </div>
+{% endblock %}

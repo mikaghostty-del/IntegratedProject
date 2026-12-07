@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if modo == 'puntaje' %}Revisar puntaje{% else %}Revisar evidencia{% endif %} · SGR{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'agenda/ui-components.css' %}?v=revision-saas-2"><link rel="stylesheet" href="{% static 'agenda/delegado_revision.css' %}"><script src="{% static 'agenda/revision.js' %}" defer></script>{% endblock %}
+{% block content %}
+{% if modo == 'puntaje' %}
+<a class="ui-button ui-button--text" href="{% url 'actividades:cola_validacion' %}">← Revisión</a>
+<div class="ui-panel revision-panel revision-detalle">
+  <header class="revision-encabezado"><h1>Revisar puntaje</h1><span class="mono">{{ actividad.codigo }}</span></header>
+  <p>{{ actividad.descripcion }}</p>
+  <p>Contacto: {{ actividad.contacto|default:"Sin nombre" }} · Teléfono: {{ actividad.telefono|default:"Sin teléfono" }}</p>
+  {% include "actividades/_revision_puntaje_form.html" %}
+</div>
+{% elif modo == 'evidencia' %}
+<nav class="revision-acciones" aria-label="Navegación de revisión">
+  <a class="ui-button ui-button--text" href="{% url 'actividades:cola_validacion' %}">← Revisión</a>
+  <a class="ui-button ui-button--text" href="{% url 'actividades:historial_validaciones' %}">Historial de validaciones</a>
+</nav>
+<header class="revision-encabezado"><h1>Revisar evidencia</h1></header>
+<div class="grid g2 ui-panel">
+  <div class="card">
+    <h3 style="margin-bottom:8px">Actividad <span class="mono">{{ evidencia.actividad.codigo }}</span></h3>
+    <table><tbody>
+      <tr><td class="muted">Funcionario</td><td>{{ evidencia.actividad.funcionario.get_full_name }}</td></tr>
+      <tr><td class="muted">Ítem</td><td>{{ evidencia.actividad.item.nombre }}</td></tr>
+      <tr><td class="muted">Fecha</td><td>{{ evidencia.actividad.fecha|date:"d-m-Y" }}</td></tr>
+      <tr><td class="muted">Descripción</td><td>{{ evidencia.actividad.descripcion }}</td></tr>
+      <tr><td class="muted">Estado</td><td>{{ evidencia.get_estado_display }}</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <img class="revision-foto" src="{% url 'actividades:archivo_evidencia' evidencia.pk %}" alt="Foto de evidencia de la actividad {{ evidencia.actividad.codigo }}">
+  </div>
+</div>
+{% if evidencia.estado == "pendiente" %}
+<div class="card revision-panel">
+  <h3>Decisión de evidencia</h3>
+  {% include "actividades/_revision_evidencia_form.html" %}
+</div>
+{% else %}
+<div class="card"><p>Esta evidencia ya fue resuelta.{% if error %} {{ error }}{% endif %}</p>
+  {% if evidencia.estado == 'aprobada' %}<a class="ui-button ui-button--text" href="{% url 'actividades:solicitar_correccion' evidencia.actividad_id %}">Solicitar corrección</a>{% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

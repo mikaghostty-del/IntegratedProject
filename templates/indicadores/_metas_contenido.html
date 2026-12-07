@@ -1,0 +1,27 @@
+{% if delegacion and cargo %}
+{% if error %}<div class="banner bad" role="alert">No se guardó: {{ error }}</div>{% endif %}
+<div class="card">
+  <div class="mc-cab"><div><h3>Plantilla del cargo · {{ cargo.nombre }}</h3><p class="note">No sobrescribe metas individuales.</p></div>
+    <button id="metas-nuevo-item" type="button" class="btn sec" data-open-panel="{% url 'indicadores:item_nuevo' %}?cargo={{ cargo.pk }}{% if es_admin %}&amp;delegacion={{ delegacion.pk }}{% endif %}">Añadir ítem</button>
+  </div>
+  <form method="post" data-metas-form>
+    {% csrf_token %}<input type="hidden" name="cargo" value="{{ cargo.pk }}">{% if periodo %}<input type="hidden" name="periodo" value="{{ periodo.pk }}">{% endif %}{% if es_admin %}<input type="hidden" name="delegacion" value="{{ delegacion.pk }}">{% endif %}
+    {% if funcionario %}<input type="hidden" name="funcionario" value="{{ funcionario.pk }}">{% endif %}
+    <div class="tw"><table class="mc-tabla metas-tabla-base"><thead><tr><th scope="col">Ítem</th><th scope="col">Objetivo base</th><th scope="col">Ponderación base</th><th scope="col">Acciones</th></tr></thead><tbody>
+    {% for fila in filas %}<tr>
+      <td class="item">{{ fila.item.nombre }}{% if not fila.item.activo %} <span class="st no">inactivo</span>{% endif %}</td>
+      {% if editable and fila.campo_peso %}<td class="r" data-label="Objetivo base">{{ fila.campo_objetivo }}</td><td class="r" data-label="Ponderación base">{{ fila.campo_peso }}</td>{% else %}<td class="r" data-label="Objetivo base">{% if fila.meta %}{{ fila.meta.objetivo }}{% else %}—{% endif %}</td><td class="r" data-label="Ponderación base">{% if fila.meta %}{{ fila.meta.peso }}%{% else %}—{% endif %}</td>{% endif %}
+      <td><div class="metas-iconos">
+        <button type="button" class="btn sec" aria-label="Editar: {{ fila.item.nombre }}" title="Editar: {{ fila.item.nombre }}" data-open-panel="{% url 'indicadores:item_editar' fila.item.pk %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16zm10-10 4 4"/></svg>
+        </button>
+        <button type="button" class="btn sec" aria-label="{% if fila.item.activo %}Desactivar{% else %}Activar{% endif %}: {{ fila.item.nombre }}" title="{% if fila.item.activo %}Desactivar{% else %}Activar{% endif %}: {{ fila.item.nombre }}" data-state-url="{% if fila.item.activo %}{% url 'indicadores:item_desactivar' fila.item.pk %}{% else %}{% url 'indicadores:item_activar' fila.item.pk %}{% endif %}" data-state-action="{% if fila.item.activo %}desactivar{% else %}activar{% endif %}" data-item-name="{{ fila.item.nombre }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% if fila.item.activo %}<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>{% else %}<path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/>{% endif %}</svg>
+        </button>
+      </div></td>
+    </tr>{% empty %}<tr><td colspan="4" class="vacio">Este cargo no tiene ítems en tu delegación.</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% if filas and periodo %}<div class="acts metas-pie-base"><span>Ponderación total: <strong>{{ total_peso }}%</strong></span>{% if editable %}<button class="btn" type="submit">Guardar plantilla</button>{% endif %}</div>{% endif %}
+  </form>
+</div>
+{% endif %}

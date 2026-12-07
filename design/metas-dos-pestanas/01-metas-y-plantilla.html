@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ítems y Metas · SGR</title>
+<style>
+:root{--bg:#F6F2EA;--surface:#FFFDF9;--ink:#1F2A33;--muted:#4A5560;--line:#E2DACB;--accent:#7A1B1E;--action:#7A1B1E;--accent-fg:#FFFFFF;--focus:#7A1B1E;--control-border:#897A69;--soft:#F6E9E7;--ok:#166534;--warn:#92400E;--bad:#991B1B}
+[data-theme=oscuro]{color-scheme:dark;--bg:#1A1413;--surface:#251D1C;--ink:#F3ECE4;--muted:#B5A9A0;--line:#493B38;--accent:#F2A3A8;--action:#9B2226;--focus:#F2A3A8;--control-border:#A18E85;--soft:#3A2223;--ok:#5FCB8A;--warn:#E5B35A;--bad:#F0827A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.15;margin:0}h1{font-size:32px}h2{font-size:23px}h3{font-size:17px}p{margin:4px 0}.note{color:var(--muted);font-size:13px}.top{background:var(--surface);border-bottom:1px solid var(--line)}.top-inner{max-width:1140px;margin:auto;min-height:56px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.top strong{color:var(--accent)}main{max-width:1140px;margin:auto;padding:20px 16px 56px}.intro{margin-bottom:16px}.intro .note{margin-bottom:8px}.context,.person-picker{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.context{margin-bottom:16px}.context label,.person-picker label{min-width:0}.context label,.person-picker label,.value-label{display:grid;gap:4px}.context select,.person-picker select{min-width:180px}.context .note{padding-bottom:12px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line)}.tabs a{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-height:44px;padding:8px 12px;border-bottom:2px solid transparent;font-weight:600}.tabs a[aria-current=page]{border-color:var(--accent);color:var(--accent);background:var(--soft);border-radius:6px 6px 0 0}.tabs a:hover{background:var(--soft)}.panel{margin-top:16px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.person-picker{margin-bottom:16px}.section-head,.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-head{margin-bottom:12px}.grid-head,.row{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.grid-head{font-size:13px;color:var(--muted);padding:8px 0}.row strong,.tabs a{overflow-wrap:anywhere}.row input{width:100%;max-width:100px}.metric{font-variant-numeric:tabular-nums}.mobile-label{display:none}.ref{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.ref .row:first-of-type{margin-top:8px}.ref .row .note{margin-top:2px}.footer{border-top:1px solid var(--line);padding-top:12px}.ok{color:var(--ok);font-weight:600}button,select,input{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:6px;background:var(--surface);color:var(--ink)}button{cursor:pointer}.primary{background:var(--action);color:var(--accent-fg);border-color:var(--action)}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:28px}.context{display:grid;grid-template-columns:1fr 1fr}.context .note{grid-column:1/-1;padding:0;margin:0}.context select,.person-picker select{width:100%;min-width:0}.person-picker label{width:100%}.tabs a{flex:1}.grid-head{display:none}.row{grid-template-columns:1fr 1fr;align-items:start;gap:8px}.row-title,.row-progress{grid-column:1/-1}.mobile-label{display:block;color:var(--muted);font-size:13px}.row input{max-width:none}.primary{max-width:100%}.top-inner .note{display:none}}
+.person-picker input[type=search]{width:100%;min-width:0}.person-picker .search-field{flex:0 1 280px}.person-picker .search-status{flex-basis:100%;margin:0}
+@media(max-width:640px){.person-picker .search-field{flex-basis:100%}}
+#individual > .section-head,#reconocimientos > .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);align-items:start}
+@media(max-width:640px){#individual > .section-head,#reconocimientos > .section-head{grid-template-columns:minmax(0,1fr)}}
+.compliance-summary{border-inline-start:2px solid var(--accent);padding-inline-start:12px}.compliance-summary output{display:block;font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+#cumplimiento-total[data-level=green]{color:var(--ok)}#cumplimiento-total[data-level=yellow]{color:var(--warn)}#cumplimiento-total[data-level=red]{color:var(--bad)}
+.progress-track{display:block;height:8px;margin-top:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress-fill{display:block;height:100%;background:var(--bad);border-radius:inherit}
+[data-level=yellow] .progress-fill{background:var(--warn)}
+[data-level=green] .progress-fill{background:var(--ok)}
+.item-dialog{width:min(480px,calc(100% - 32px));border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:16px}.item-dialog::backdrop{background:rgba(0,0,0,.45)}.item-dialog label{display:grid;gap:4px;margin:12px 0}.item-dialog input{width:100%}.item-dialog .footer{justify-content:flex-end}
+.individual-actions{display:flex;flex-wrap:wrap;gap:8px}
+.template-actions{display:flex;flex-wrap:wrap;gap:8px}.template-actions button{display:grid;place-items:center;min-inline-size:44px;padding:8px}.template-actions svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.template-actions [data-item-action=remove]{color:var(--bad)}
+.person-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}.person-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}.person-shortcuts a:hover{background:var(--soft)}.person-shortcuts button:disabled{color:var(--muted);cursor:default}.person-shortcuts .note{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div><strong>SGR</strong> <span class="note">· Delegación Centro</span></div><button id="theme" type="button">Cambiar a oscuro</button></div></header>
+<main>
+<header class="intro"><p class="note">Delegación Centro · Delegado</p><h1>Ítems y Metas</h1></header>
+<div class="context">
+  <label>Período<select><option>Q4 2026</option></select></label>
+  <label>Cargo<select><option>Rural</option></select></label>
+  <p class="note">1 oct. – 31 dic. 2026 · Abierto</p>
+</div>
+<nav class="tabs" aria-label="Vistas de Metas">
+  <a href="#funcionario" aria-current="page">Metas por funcionario</a>
+  <a href="#plantilla">Plantilla del cargo</a>
+</nav>
+<section id="funcionario" class="panel" aria-labelledby="person-title">
+  <div class="person-picker" role="search" aria-label="Buscar funcionarios">
+    <label class="search-field">Buscar por nombre o apellido<input type="search" id="person-search" aria-controls="person"></label>
+    <label>Funcionario<select id="person"><option value="camila">Camila Muñoz Rojas</option><option value="diego">Diego Rojas Morales</option></select></label>
+    <p class="note search-status" id="person-search-status" role="status"></p>
+  </div>
+  <nav class="person-shortcuts" aria-label="Accesos del funcionario">
+    <a href="#person-title">Detalle del funcionario</a>
+    <a href="#recognition-title">Felicitaciones y reclamos</a>
+    <button type="button" disabled aria-describedby="absence-note">Registro de ausencias</button>
+    <span class="note" id="absence-note">Aún no disponible</span>
+  </nav>
+  <form id="individual">
+    <div class="section-head">
+      <div><h2 id="person-title" tabindex="-1">Camila Muñoz Rojas</h2><p class="note">Edita sus metas sin modificar la plantilla del cargo.</p><button id="item-shortcut" type="button">Añadir ítem en la plantilla</button></div>
+      <div class="compliance-summary">
+        <label for="cumplimiento-total">Cumplimiento total</label>
+        <output id="cumplimiento-total" aria-describedby="cumplimiento-nota">—</output>
+        <p class="note" id="cumplimiento-nota">Con felicitaciones y reclamos</p>
+      </div>
+    </div>
+    <div class="grid-head" aria-hidden="true"><span>Ítem</span><span>Objetivo</span><span>Ponderación</span><span>Avance</span></div>
+    <div class="row"><div class="row-title"><strong>Atención de usuarios</strong><p class="note">Base: 30 atenciones · 60 %</p></div><label class="value-label" for="obj-at"><span class="mobile-label">Objetivo</span></label><label class="value-label" for="peso-at"><span class="mobile-label">Ponderación (%)</span></label><p class="row-progress metric"><span class="mobile-label">Avance</span><output id="avance-at">18 / 24</output><span class="progress-track" aria-hidden="true"><span class="progress-fill"></span></span></p></div>
+    <div class="row"><div class="row-title"><strong>Visitas a organizaciones</strong><p class="note">Base: 14 visitas · 40 %</p></div><label class="value-label" for="obj-vis"><span class="mobile-label">Objetivo</span></label><label class="value-label" for="peso-vis"><span class="mobile-label">Ponderación (%)</span></label><p class="row-progress metric"><span class="mobile-label">Avance</span><output id="avance-vis">8 / 14</output><span class="progress-track" aria-hidden="true"><span class="progress-fill"></span></span></p></div>
+    <div id="individual-extra"></div>
+    <div class="footer"><p>Ponderación total: <strong class="metric" id="total">100 %</strong></p><div class="individual-actions"><button id="restore-template" type="button">Restablecer plantilla</button><button class="primary" type="submit">Guardar metas individuales</button></div></div>
+    <p class="note" id="estado-individual" role="status"></p>
+  </form>
+  <form class="ref" id="reconocimientos">
+    <div class="section-head">
+      <div><h3 id="recognition-title" tabindex="-1">Felicitaciones y reclamos</h3><p class="note">Sin ponderación. Conteos del período seleccionado.</p></div>
+      <div class="compliance-summary">
+        <label for="ajuste-reconocimientos">Ajuste</label>
+        <output id="ajuste-reconocimientos">—</output>
+      </div>
+    </div>
+    <div class="row"><strong class="row-title">Felicitaciones</strong><label class="value-label">Mínimo<input id="minimo" type="number" min="1" value="2"></label><span></span><p id="conteo-felicitaciones" class="row-progress metric">2 registros con respaldo</p></div>
+    <div class="row"><strong class="row-title">Reclamos</strong><label class="value-label">Máximo<input id="maximo" type="number" min="0" value="0"></label><span></span><p id="conteo-reclamos" class="row-progress metric">0 registros</p></div>
+    <div class="footer"><p class="note" id="estado-ref" role="status"></p><button type="submit">Guardar objetivos de reconocimientos</button></div>
+  </form>
+</section>
+<section id="plantilla" class="panel" hidden aria-labelledby="template-title">
+  <div class="section-head"><div><h2 id="template-title">Plantilla del cargo · Rural</h2><p class="note">Base para las asignaciones. No sobrescribe metas individuales existentes.</p></div><button id="add-item" type="button">Añadir ítem</button></div>
+  <form id="form-plantilla">
+    <div class="grid-head" aria-hidden="true"><span>Ítem</span><span>Objetivo base</span><span>Ponderación base</span><span>Acciones</span></div>
+    <div class="row" data-base-item="at"><strong class="row-title">Atención de usuarios</strong><label class="value-label"><span class="mobile-label">Objetivo base</span><input aria-label="Objetivo base de Atención de usuarios" type="number" min="1" required value="30"></label><label class="value-label"><span class="mobile-label">Ponderación base (%)</span><input name="peso" aria-label="Ponderación base de Atención de usuarios" type="number" min="1" max="100" required value="60"></label></div>
+    <div class="row" data-base-item="vis"><strong class="row-title">Visitas a organizaciones</strong><label class="value-label"><span class="mobile-label">Objetivo base</span><input aria-label="Objetivo base de Visitas a organizaciones" type="number" min="1" required value="14"></label><label class="value-label"><span class="mobile-label">Ponderación base (%)</span><input name="peso" aria-label="Ponderación base de Visitas a organizaciones" type="number" min="1" max="100" required value="40"></label></div>
+    <div class="footer"><p>Ponderación total: <strong class="metric" id="total-plantilla">100 %</strong></p><button class="primary" type="submit">Guardar plantilla</button></div>
+    <p class="note" id="estado-plantilla" role="status"></p>
+  </form>
+</section>
+<template id="template-row-actions">
+  <div class="template-actions">
+    <button type="button" data-item-action="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16zm10-10 4 4"/></svg></button>
+    <button type="button" data-item-action="remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+  </div>
+</template>
+<dialog class="item-dialog" id="item-dialog" aria-labelledby="item-dialog-title">
+  <form id="item-form">
+    <h2 id="item-dialog-title">Añadir ítem a la plantilla</h2>
+    <p class="note">Cargo Rural · Q4 2026. No modifica las metas individuales.</p>
+    <label>Nombre del ítem<input id="item-name" required maxlength="100" autofocus></label>
+    <label>Objetivo base<input id="item-target" type="number" min="1" required></label>
+    <label>Ponderación base (%)<input id="item-weight" type="number" min="1" max="100" required></label>
+    <div class="footer"><button id="cancel-item" type="button">Cancelar</button><button class="primary" type="submit">Añadir a la plantilla</button></div>
+  </form>
+</dialog>
+<p class="note">Prototipo · Los cambios se simulan en esta página y no se envían a SGR.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const secciones=['funcionario','plantilla'];
+function mostrar(){const activa=location.hash==='#plantilla'?'plantilla':'funcionario';for(const id of secciones){$(id).hidden=id!==activa;const link=document.querySelector(`a[href="#${id}"]`);if(id===activa)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}}
+window.addEventListener('hashchange',mostrar);mostrar();
+$('theme').addEventListener('click',()=>{const oscuro=document.documentElement.dataset.theme!=='oscuro';document.documentElement.dataset.theme=oscuro?'oscuro':'claro';$('theme').textContent=oscuro?'Cambiar a claro':'Cambiar a oscuro';});
+const campos=[['obj-at','Objetivo de Atención de usuarios',1],['peso-at','Ponderación de Atención de usuarios',1,100],['obj-vis','Objetivo de Visitas a organizaciones',1],['peso-vis','Ponderación de Visitas a organizaciones',1,100]];
+for(const [id,nombre,min,max] of campos){const input=document.createElement('input');input.id=id;input.type='number';input.required=true;input.min=min;if(max)input.max=max;input.setAttribute('aria-label',nombre);document.querySelector(`label[for="${id}"]`).append(input);}
+const datos={camila:[24,60,14,40,2,0,18,8,2,0],diego:[30,55,16,45,3,1,22,6,1,1]};
+const ids=[...campos.map(([id])=>id),'minimo','maximo'];
+let persona=$('person').value;
+const extras={camila:[],diego:[]};
+const itemsOmitidos={camila:[],diego:[]};
+const filasBase={at:$('obj-at').closest('.row'),vis:$('obj-vis').closest('.row')};
+function mostrarItemsBase(){
+  for(const [clave,fila] of Object.entries(filasBase)){
+    fila.hidden=itemsOmitidos[persona].includes(clave);
+    fila.querySelectorAll('input').forEach(campo=>campo.disabled=fila.hidden);
+  }
+}
+function leerPlantilla(){
+  return [...$('form-plantilla').querySelectorAll('.row')].map(fila=>{
+    const [objetivo,peso]=fila.querySelectorAll('input');
+    return {clave:fila.dataset.baseItem,nombre:fila.querySelector('strong').textContent,objetivo:Number(objetivo.value),peso:Number(peso.value)};
+  });
+}
+let plantillaGuardada=leerPlantilla();
+function leerExtras(){
+  return [...$('individual-extra').children].map(fila=>{
+    const [objetivo,peso]=fila.querySelectorAll('input');
+    return {nombre:fila.querySelector('strong').textContent,objetivo:Number(objetivo.value),peso:Number(peso.value)};
+  });
+}
+function mostrarExtras(items){
+  $('individual-extra').replaceChildren(...items.map(({nombre,objetivo,peso})=>{
+    const fila=document.createElement('div');
+    fila.className='row';
+    fila.innerHTML='<strong class="row-title"></strong><label class="value-label"><span class="mobile-label">Objetivo</span><input type="number" min="1" required></label><label class="value-label"><span class="mobile-label">Ponderación (%)</span><input type="number" min="1" max="100" required></label><p class="row-progress metric"></p>';
+    fila.querySelector('strong').textContent=nombre;
+    const [campoObjetivo,campoPeso]=fila.querySelectorAll('input');
+    campoObjetivo.value=objetivo;
+    campoPeso.value=peso;
+    campoObjetivo.setAttribute('aria-label',`Objetivo de ${nombre}`);
+    campoPeso.setAttribute('aria-label',`Ponderación de ${nombre}`);
+    fila.querySelector('.row-progress').textContent=`0 / ${objetivo} · 0 % · Bajo`;
+    return fila;
+  }));
+}
+function actualizar(){
+  const extra=leerExtras().reduce((total,item)=>total+item.peso,0);
+  const total=Number($('peso-at').value)+Number($('peso-vis').value)+extra;
+  $('total').textContent=`${total} %`;return total;
+}
+function mostrarAvance(valores){
+  for(const [id,hechas,objetivo] of [['avance-at',valores[6],valores[0]],['avance-vis',valores[7],valores[2]]]){
+    const porcentaje=Math.floor(hechas*100/objetivo);
+    const [nivel,estado]=porcentaje>=80?['green','Alto']:porcentaje>=60?['yellow','Medio']:['red','Bajo'];
+    const salida=$(id);
+    salida.textContent=`${hechas} / ${objetivo} · ${porcentaje} % · ${estado}`;
+    salida.parentElement.dataset.level=nivel;
+    salida.nextElementSibling.firstElementChild.style.width=`${Math.min(porcentaje,100)}%`;
+  }
+}
+const formatoCumplimiento=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1});
+function mostrarCumplimiento([objetivoAt,pesoAt,objetivoVis,pesoVis,,,avanceAt,avanceVis,felicitaciones,reclamos]){
+  const aporte=(avance,objetivo,peso)=>Math.min(avance/objetivo,1.2)*peso;
+  const total=aporte(avanceAt,objetivoAt,pesoAt)+aporte(avanceVis,objetivoVis,pesoVis);
+  const ajuste=10*felicitaciones-30*reclamos;
+  const ajustado=Math.max(0,Math.min(120,total+ajuste));
+  const porcentaje=`${formatoCumplimiento.format(ajustado)} %`;
+  const cabecera=$('cumplimiento-total');
+  cabecera.textContent=porcentaje;
+  cabecera.dataset.level=ajustado>=80?'green':ajustado>=60?'yellow':'red';
+  const signo=ajuste>0?'+':ajuste<0?'−':'';
+  $('ajuste-reconocimientos').textContent=`${signo}${formatoCumplimiento.format(Math.abs(ajuste))} %`;
+}
+function cargar(){const valores=datos[persona];ids.forEach((id,i)=>$(id).value=valores[i]);mostrarItemsBase();mostrarExtras(extras[persona]);$('person-title').textContent=$('person').selectedOptions[0].textContent;mostrarAvance(valores);mostrarCumplimiento(valores);$('conteo-felicitaciones').textContent=`${valores[8]} con respaldo`;$('conteo-reclamos').textContent=`${valores[9]} en el período`;$('estado-individual').textContent='';$('estado-ref').textContent='';actualizar();}
+const selectorPersona=$('person');
+const opcionesPersona=[...selectorPersona.options];
+const normalizar=texto=>texto.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es');
+function filtrarPersonas(){
+  const palabras=normalizar($('person-search').value).trim().split(/\s+/).filter(Boolean);
+  const coincidencias=opcionesPersona.filter(opcion=>palabras.every(palabra=>normalizar(opcion.text).includes(palabra)));
+  selectorPersona.replaceChildren(...coincidencias);
+  if(!coincidencias.some(opcion=>opcion.value===persona)){
+    const mensaje=new Option(coincidencias.length?'Selecciona un funcionario':'Sin coincidencias','');
+    mensaje.disabled=true;
+    selectorPersona.prepend(mensaje);
+  }
+  selectorPersona.value=coincidencias.some(opcion=>opcion.value===persona)?persona:'';
+  selectorPersona.disabled=!coincidencias.length;
+  $('person-search-status').textContent=!palabras.length?'':!coincidencias.length
+    ?'No se encontraron funcionarios. Prueba con otro nombre o apellido.'
+    :coincidencias.length===1?'1 funcionario encontrado':`${coincidencias.length} funcionarios encontrados`;
+}
+$('person-search').addEventListener('input',filtrarPersonas);
+selectorPersona.addEventListener('change',()=>{
+  const hayCambios=ids.some((id,i)=>$(id).value!==String(datos[persona][i])) || JSON.stringify(leerExtras())!==JSON.stringify(extras[persona]);
+  if(hayCambios&&!confirm('Hay cambios sin guardar. ¿Cambiar de funcionario y descartarlos?')){
+    filtrarPersonas();return;
+  }
+  persona=selectorPersona.value;cargar();
+});
+$('individual').addEventListener('input',actualizar);
+$('individual').addEventListener('submit',e=>{e.preventDefault();if(actualizar()!==100){$('estado-individual').textContent='No se guardó. Las ponderaciones deben sumar 100 %.';return;}ids.slice(0,4).forEach((id,i)=>datos[persona][i]=$(id).value);extras[persona]=leerExtras();mostrarExtras(extras[persona]);mostrarAvance(datos[persona]);mostrarCumplimiento(datos[persona]);$('estado-individual').textContent='Guardado en el prototipo.';});
+$('restore-template').addEventListener('click',()=>{
+  const base=[];
+  itemsOmitidos[persona]=[];
+  for(const clave of ['at','vis']){
+    const item=plantillaGuardada.find(i=>i.clave===clave);
+    if(!item)itemsOmitidos[persona].push(clave);
+    base.push(item?.objetivo ?? 1,item?.peso ?? 0);
+  }
+  const nuevosItems=plantillaGuardada.filter(i=>!i.clave).map(({nombre,objetivo,peso})=>({nombre,objetivo,peso}));
+  base.forEach((valor,i)=>{$(ids[i]).value=datos[persona][i]=valor;});
+  extras[persona]=nuevosItems;
+  mostrarItemsBase();
+  mostrarExtras(nuevosItems);
+  mostrarAvance(datos[persona]);mostrarCumplimiento(datos[persona]);actualizar();
+  $('estado-individual').textContent='Plantilla del cargo aplicada en el prototipo.';
+});
+$('reconocimientos').addEventListener('submit',e=>{e.preventDefault();datos[persona][4]=$('minimo').value;datos[persona][5]=$('maximo').value;$('estado-ref').textContent='Objetivos guardados en el prototipo.';});
+function totalPlantilla(){const total=[...$('form-plantilla').querySelectorAll('[name=peso]')].reduce((s,i)=>s+Number(i.value),0);$('total-plantilla').textContent=`${total} %`;return total;}
+$('form-plantilla').addEventListener('input',totalPlantilla);
+$('form-plantilla').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(totalPlantilla()!==100){$('estado-plantilla').textContent='No se guardó. Las ponderaciones deben sumar 100 %.';return;}
+  plantillaGuardada=leerPlantilla();
+  $('estado-plantilla').textContent='Plantilla guardada en el prototipo.';
+});
+const formularioPlantilla=$('form-plantilla');
+const filaModelo=formularioPlantilla.querySelector('.row').cloneNode(true);
+delete filaModelo.dataset.baseItem;
+function agregarAcciones(fila){
+  const acciones=$('template-row-actions').content.cloneNode(true);
+  const nombre=fila.querySelector('strong').textContent;
+  for(const [accion,etiqueta] of [['edit','Editar'],['remove','Eliminar']]){
+    const boton=acciones.querySelector(`[data-item-action=${accion}]`);
+    boton.setAttribute('aria-label',`${etiqueta}: ${nombre}`);
+    boton.title=`${etiqueta}: ${nombre}`;
+  }
+  fila.append(acciones);
+}
+formularioPlantilla.querySelectorAll('.row').forEach(agregarAcciones);
+formularioPlantilla.addEventListener('click',e=>{
+  const boton=e.target.closest('[data-item-action]');
+  if(!boton)return;
+  const fila=boton.closest('.row');
+  if(boton.dataset.itemAction==='edit'){fila.querySelector('input').focus();return;}
+  const nombre=fila.querySelector('strong').textContent;
+  if(!confirm(`¿Eliminar «${nombre}» del borrador de la plantilla?`))return;
+  const siguiente=fila.nextElementSibling?.querySelector('[data-item-action=edit]')
+    || fila.previousElementSibling?.querySelector('[data-item-action=edit]') || $('add-item');
+  fila.remove();
+  totalPlantilla();
+  siguiente.focus();
+  $('estado-plantilla').textContent='Ítem eliminado del borrador. Guarda la plantilla para confirmar.';
+});
+const dialogoItem=$('item-dialog');
+$('item-shortcut').addEventListener('click',()=>{
+  history.pushState(null,'','#plantilla');
+  mostrar();
+  $('add-item').focus();
+});
+$('add-item').addEventListener('click',()=>{
+  $('item-form').reset();
+  $('item-name').setCustomValidity('');
+  dialogoItem.showModal();
+});
+$('cancel-item').addEventListener('click',()=>dialogoItem.close());
+$('item-name').addEventListener('input',e=>e.target.setCustomValidity(''));
+$('item-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nombre=$('item-name').value.trim();
+  if(!nombre){$('item-name').setCustomValidity('Escribe el nombre del ítem.');$('item-name').reportValidity();return;}
+  const plantilla=$('form-plantilla');
+  const fila=filaModelo.cloneNode(true);
+  fila.querySelector('strong').textContent=nombre;
+  const [objetivo,peso]=fila.querySelectorAll('input');
+  objetivo.value=$('item-target').value;
+  peso.value=$('item-weight').value;
+  objetivo.setAttribute('aria-label',`Objetivo base de ${nombre}`);
+  peso.setAttribute('aria-label',`Ponderación base de ${nombre}`);
+  agregarAcciones(fila);
+  plantilla.querySelector('.footer').before(fila);
+  const total=totalPlantilla();
+  dialogoItem.close();
+  peso.focus();
+  $('estado-plantilla').textContent=total===100?'Ítem añadido al borrador. Guarda la plantilla para confirmar.':'Ítem añadido al borrador. Ajusta las ponderaciones a 100 % antes de guardar.';
+});
+cargar();
+</script>
+</body>
+</html>

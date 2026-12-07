@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Cambio de contraseña requerido · SGR{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'agenda/cuenta.css' %}">
+{% endblock %}
+
+{% block nav %}
+<nav class="nav">
+  <div class="brand">{% include "includes/_marca.html" %}</div>
+  <span class="sp"></span>
+  {% include "includes/_tema.html" %}
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div>
+    <span class="tag">Primer ingreso</span>
+    <h2>Cambio de contraseña obligatorio</h2>
+    <p>Has ingresado con una contraseña provisional. Por seguridad, debes establecer una contraseña personal antes de continuar.</p>
+  </div>
+  <div class="acts">
+    <form method="post" action="{% url 'cuentas:salir' %}" style="display:inline">
+      {% csrf_token %}
+      <button class="btn sec" type="submit">Cerrar sesión</button>
+    </form>
+  </div>
+</div>
+
+<div style="max-width:560px;margin:20px auto 0">
+  <section class="card mcu-clave" aria-labelledby="clave-titulo">
+    <h3 id="clave-titulo">Establecer nueva contraseña</h3>
+    <p class="note">Ingresa la contraseña temporal actual y luego define tu nueva contraseña personal segura.</p>
+    <form method="post" action="{% url 'cuentas:cambiar_contrasena_temporal' %}" novalidate style="margin-top:16px">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="banner bad" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="form" style="grid-template-columns:1fr">
+        {% for campo in form %}
+        <div>
+          {{ campo.label_tag }}
+          {{ campo }}
+          {% if campo.help_text %}<div class="ayuda" id="{{ campo.auto_id }}_helptext">{{ campo.help_text|safe }}</div>{% endif %}
+          {% if campo.errors %}<div class="emsg" role="alert">{{ campo.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="acts" style="margin-top:20px">
+        <button class="btn" type="submit">Establecer contraseña</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

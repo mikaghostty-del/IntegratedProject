@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Categoría de organización · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero"><div><span class="tag">Organización</span><h2>Categoría de organización</h2></div></div>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form">
+        <label>Nombre{{ form.nombre }}{{ form.nombre.errors }}</label>
+        <label>Descripción{{ form.descripcion }}{{ form.descripcion.errors }}</label>
+      </div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit">Guardar</button>
+        {% if object %}
+          {% if object.activa %}
+            <button class="btn bad" type="button" popovertarget="conf-{{ object.pk }}">Desactivar</button>
+          {% else %}
+            <button class="btn ok" type="button" popovertarget="conf-{{ object.pk }}">Activar</button>
+          {% endif %}
+        {% endif %}
+        <a class="btn sec" href="{% url 'organizacion:categoria_list' %}">Cancelar</a>
+      </div>
+    </form>
+    {% if object %}
+      {% if object.activa %}
+        {% url 'organizacion:categoria_delete' pk=object.pk as url_estado %}
+        {% include "includes/_confirmar_desactivar.html" with id=object.pk nombre=object.nombre url=url_estado accion="desactivar" clase="bad" %}
+      {% else %}
+        {% url 'organizacion:categoria_activar' pk=object.pk as url_estado %}
+        {% include "includes/_confirmar_desactivar.html" with id=object.pk nombre=object.nombre url=url_estado accion="activar" clase="ok" %}
+      {% endif %}
+    {% endif %}
+  </div>
+{% endblock %}

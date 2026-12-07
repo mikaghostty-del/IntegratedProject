@@ -1,0 +1,79 @@
+{% extends "agenda/base_agenda.html" %}
+{% load static paginacion %}
+{% block title %}El Tubo · SGR{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'agenda/tubo.css' %}?v=tubo-alertas-claro-2"><script src="{% static 'agenda/tubo-mesa.js' %}?v=7" defer></script>{% endblock %}
+{% block agenda_content %}
+<section class="agenda-tubo">
+<header class="tubo-cabecera">
+  <div><span class="tubo-ceja">{% if request.user.delegacion %} {{ request.user.delegacion.nombre }}{% endif %}</span><h1>El Tubo</h1><p class="pg-sub">{% if globales %}Consulta agregada, sin identidades, contactos ni imágenes.{% else %}{% endif %}</p></div>
+  {% if not globales %}
+  <div class="acts">
+    {% if request.user.rol == 'Funcionario' %}<a class="btn" href="{% url 'actividades:actividad_realizada' %}">Registrar actividad realizada</a>{% endif %}
+    {% if request.user.rol == 'Funcionario' or es_delegado %}<a class="btn sec" href="{% url 'actividades:compromiso_nuevo' %}">Nuevo compromiso</a>{% endif %}
+  </div>
+  {% endif %}
+</header>
+{% if seccion == 'tubo' %}
+<section class="tubo-tarjetas" aria-label="Resumen de solicitudes">
+  <div class="tubo-tarjeta" aria-describedby="tubo-alcance-filtrado"><span>En seguimiento</span><strong>{{ seguimiento.total }}</strong><small class="tubo-marca tubo-marca-filtrado">Con filtros</small></div>
+  <div class="tubo-tarjeta{% if seguimiento.configuracion.vencida.activa %} {% if seguimiento.configuracion.vencida.prioridad == 'critica' %}tubo-tarjeta-vencida{% else %}tubo-tarjeta-alerta{% endif %}{% endif %}" aria-describedby="tubo-alcance-previo"><span>Vencidas</span><strong>{{ seguimiento.avisos.vencida }}</strong><small class="tubo-marca">Antes de filtros{% if seguimiento.configuracion.vencida.activa %} · Necesita actualización{% else %} · Aviso desactivado{% endif %}</small></div>
+  <div class="tubo-tarjeta{% if seguimiento.configuracion.por_vencer.activa %} {% if seguimiento.configuracion.por_vencer.prioridad == 'critica' %}tubo-tarjeta-vencida{% else %}tubo-tarjeta-alerta{% endif %}{% endif %}" aria-describedby="tubo-alcance-previo"><span>Por vencer</span><strong>{{ seguimiento.avisos.por_vencer }}</strong><small class="tubo-marca">Antes de filtros · Hoy y próximos {{ seguimiento.configuracion.dias_anticipacion }} días{% if not seguimiento.configuracion.por_vencer.activa %} · Aviso desactivado{% endif %}</small></div>
+  <div class="tubo-tarjeta tubo-tarjeta-realizada" aria-describedby="tubo-alcance-previo"><span>Realizadas</span><strong>{{ seguimiento.realizadas }}</strong><small class="tubo-marca">Antes de filtros · Evidencia aprobada</small></div>
+  <p id="tubo-alcance-filtrado" class="tubo-solo-lectores">Resultados con los filtros de seguimiento; total del alcance autorizado, no solo de esta página.</p>
+  <p id="tubo-alcance-previo" class="tubo-solo-lectores">Antes de filtrar estado y plazo y demás filtros de seguimiento, incluidos búsqueda, responsable y campos municipales; cargo y alcance autorizados, no solo esta página.</p>
+</section>
+{% endif %}
+<nav class="tubo-tabs" aria-label="Sección de trabajo"><a href="?seccion=tubo"{% if seccion == 'tubo' %} aria-current="page"{% endif %}>Tubo</a><a href="?seccion=compromisos"{% if seccion == 'compromisos' %} aria-current="page"{% endif %}>Mis compromisos</a>{% if es_delegado %}<a href="{% url 'actividades:cola_validacion' %}?estado=evidencia">Por verificar · {{ pendientes_verificacion }}</a>{% endif %}</nav>
+<form method="get" class="tubo-filtros" aria-label="Filtros del Tubo">
+  <input type="hidden" name="seccion" value="{{ seccion }}">
+  {% if seccion == 'tubo' %}<div class="tubo-toolbar">
+  <fieldset class="tubo-grupo"><legend>Seguimiento de solicitudes</legend><div class="tubo-filtros">
+  {% if not globales %}<div><label for="solicitud-busqueda">Buscar solicitud</label><input type="search" id="solicitud-busqueda" name="solicitud_busqueda" value="{{ seguimiento.busqueda }}" placeholder="Actividad, organización, código o solicitante"></div>{% endif %}
+  <div><label for="solicitud-estado">Estado operativo</label><select id="solicitud-estado" name="solicitud_estado"><option value="">Todos los estados</option>{% for valor, etiqueta in seguimiento.estados %}<option value="{{ valor }}"{% if seguimiento.estado == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></div>
+  <div><label for="solicitud-urgencia">Plazo / urgencia</label><select id="solicitud-urgencia" name="solicitud_urgencia"><option value="">Todos los plazos</option>{% for valor, etiqueta in seguimiento.urgencias %}<option value="{{ valor }}"{% if seguimiento.urgencia == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></div>
+  {% if not globales %}<div><label for="solicitud-funcionario">Responsable</label><select id="solicitud-funcionario" name="solicitud_funcionario"><option value="">Todo mi alcance</option>{% for persona in seguimiento.funcionarios %}<option value="{{ persona.pk }}"{% if seguimiento.funcionario == persona.pk|stringformat:'s' %} selected{% endif %}>{{ persona.get_full_name }}</option>{% endfor %}</select></div>{% endif %}
+  </div></fieldset></div>
+  <details class="tubo-avanzados"><summary>Territorio, origen, área y cargo compartido</summary><div class="tubo-filtros">
+  {% if not globales %}<div><label for="solicitud-territorio">Territorio</label><input id="solicitud-territorio" name="solicitud_territorio" value="{{ seguimiento.territorio }}"></div><div><label for="solicitud-origen">Origen</label><select id="solicitud-origen" name="solicitud_origen"><option value="">Todos</option>{% for valor, etiqueta in seguimiento.origenes %}<option value="{{ valor }}"{% if seguimiento.origen == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}</select></div><div><label for="solicitud-area">Área / persona</label><input id="solicitud-area" name="solicitud_area" value="{{ seguimiento.area }}"></div>{% endif %}
+  {% endif %}<div><label for="tubo-cargo">Cargo</label><select id="tubo-cargo" name="cargo"><option value="">Todos los cargos</option>{% for cargo in cargos %}<option value="{{ cargo.pk }}"{% if f_cargo == cargo.pk|stringformat:'s' %} selected{% endif %}>{{ cargo.nombre }}</option>{% endfor %}</select></div>{% if seccion == 'tubo' %}</div></details>{% endif %}
+  {% if seccion == 'realizadas' or seccion == 'mis' %}<details class="tubo-avanzados"{% if historico_filtrado %} open{% endif %}><summary>Filtros históricos{% if historico_filtrado %} · activos{% endif %}</summary><fieldset class="tubo-grupo"><legend>Actividades</legend><div class="tubo-filtros">
+    <div><label for="tubo-periodo">Período histórico</label><select id="tubo-periodo" name="periodo"><option value="">Período abierto</option>{% for opcion in periodos %}<option value="{{ opcion.pk }}"{% if periodo.pk == opcion.pk %} selected{% endif %}>{{ opcion.nombre }}</option>{% endfor %}</select></div>
+    <div><label for="tubo-codigo">Código de la actividad</label><input id="tubo-codigo" name="codigo" value="{{ codigo }}" maxlength="20" placeholder="Código o fragmento"></div>
+    <div><label for="tubo-item">Ítem</label><select id="tubo-item" name="item"><option value="">Todos los ítems</option>{% for opcion in items %}<option value="{{ opcion.item_id }}"{% if f_item == opcion.item_id|stringformat:'s' %} selected{% endif %}>{{ opcion.item__nombre }}</option>{% endfor %}</select></div>
+    <div><label for="tubo-estado">Evidencia</label><select id="tubo-estado" name="estado"><option value="">Todos los estados</option>{% for estado in estados %}<option value="{{ estado }}"{% if f_estado == estado %} selected{% endif %}>{% include 'agenda/partials/estado_evidencia.html' with solo_texto=True %}</option>{% endfor %}</select></div>
+    {% if not globales %}<div><label for="tubo-funcionario">Funcionario</label><select id="tubo-funcionario" name="funcionario"><option value="">Todos en mi alcance</option>{% for opcion in funcionarios %}<option value="{{ opcion.funcionario_id }}"{% if f_funcionario == opcion.funcionario_id|stringformat:'s' %} selected{% endif %}>{{ opcion.funcionario__first_name }} {{ opcion.funcionario__last_name }}</option>{% endfor %}</select></div>{% endif %}
+  </div></fieldset></details>{% endif %}
+  <div class="tubo-acciones"><button class="btn" type="submit">Aplicar</button>{% if filtrado %}<a href="?seccion={{ seccion }}">Limpiar filtros</a>{% endif %}<span class="tubo-meta">Los filtros se aplican a la sección activa.</span></div>
+</form>
+<div class="tubo-tabla" role="region" aria-label="Solicitudes y actividades en la agenda" tabindex="0">
+{% if seccion == 'tubo' %}{% include 'agenda/partials/seguimiento.html' %}{% elif seccion == 'compromisos' %}{% include 'agenda/partials/compromisos.html' %}{% else %}
+<section id="history" class="tubo-historico">
+<h2>{% if seccion == 'mis' %}Mis actividades{% else %}Actividades publicadas{% endif %}</h2>
+<p class="note">{% if periodo %}{{ periodo.nombre }}{% else %}Sin período abierto{% endif %} · Fecha registrada, no fecha límite.</p>
+{% if globales %}
+<p class="tubo-conteos">{{ conteos.total }} actividades · Aprobadas: {{ conteos.aprobadas }} · Pendientes: {{ conteos.pendientes }} · Rechazadas: {{ conteos.rechazadas }} · Sin evidencia: {{ conteos.sin_evidencia }}</p>
+<table><caption>Actividades por ítem y evidencia</caption>
+<thead><tr><th scope="col">Ítem</th><th scope="col">Evidencia</th><th scope="col" class="tubo-numero">Actividades</th></tr></thead>
+<tbody>{% for grupo in grupos %}<tr><td>{{ grupo.item__nombre }}</td><td>{% include 'agenda/partials/estado_evidencia.html' with estado=grupo.evidencia__estado %}</td><td class="tubo-numero">{{ grupo.numero }}</td></tr>
+{% empty %}<tr><td colspan="3">{% if codigo or f_item or f_estado %}No hay actividades que coincidan con estos filtros.{% else %}No hay actividades en la agenda para este período y alcance.{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% else %}
+<p class="note">Total: {{ pagina.paginator.count }}</p>
+<div class="tubo-mesa"><div class="tubo-listado"><div class="tubo-scroll">
+<table class="tubo-detalle"><caption>Actividades del período seleccionado</caption>
+<thead><tr><th scope="col">Actividad</th><th scope="col">Responsable / cargo</th><th scope="col">Contacto</th><th scope="col">Fecha registrada</th><th scope="col">Evidencia</th></tr></thead>
+<tbody>{% for act in actividades %}<tr>
+<td>{% if act.ingresa_agenda and request.user.rol == 'Funcionario' and request.user.is_active and act.funcionario_id == request.user.pk %}<form method="post" action="{% url 'actividades:retirar_tubo' act.pk %}">{% csrf_token %}<button class="btn sec" type="submit">Retirar del Tubo</button></form>{% endif %}<button type="button" class="tubo-select" data-ficha="actividad-ficha-{{ act.pk }}" aria-controls="tubo-ficha" aria-pressed="false" hidden>{{ act.descripcion }}</button><strong class="tubo-titulo-sin-js">{{ act.descripcion }}</strong><span class="tubo-meta">{{ act.item.nombre }}</span><span class="tubo-codigo">{{ act.codigo }}</span>{% if es_delegado or act.funcionario_id == request.user.pk %}<details><summary>Ver detalles</summary><p>{{ act.accion|default:'—' }}</p></details>{% endif %}</td>
+<td><span class="tubo-dato-principal">{{ act.funcionario.get_full_name }}</span><span class="tubo-meta">{{ act.item.cargo.nombre }}</span></td>
+<td>{{ act.contacto|default:'—' }}<span class="tubo-meta">{{ act.telefono|default:'—' }}</span></td>
+<td><time datetime="{{ act.fecha|date:'Y-m-d' }}">{{ act.fecha|date:'d-m-Y' }}</time></td>
+<td>{% include 'agenda/partials/estado_evidencia.html' with estado=act.evidencia.estado %}{% if es_delegado or act.funcionario_id == request.user.pk %}{% if act.evidencia %}<a class="tubo-enlace" href="{% url 'actividades:archivo_evidencia' act.evidencia.pk %}">Ver foto protegida</a>{% if es_delegado and request.user.is_active and act.evidencia.estado == 'pendiente' %}<a class="tubo-enlace" href="{% url 'actividades:validar' act.evidencia.pk %}">Revisar evidencia</a>{% endif %}{% endif %}{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5" class="vacio">{% if codigo or f_item or f_estado or f_funcionario %}No hay actividades que coincidan con estos filtros.{% else %}No hay actividades en la agenda para este período y alcance.{% endif %}</td></tr>{% endfor %}</tbody></table>
+</div>
+{% paginador pagina param="pagina" etiqueta="actividades en la agenda" %}
+</div>{% include 'agenda/partials/tubo_resumen_actividad.html' %}</div>
+{% for act in actividades %}<template id="actividad-ficha-{{ act.pk }}">{% include 'agenda/partials/tubo_actividad_ficha.html' %}</template>{% endfor %}
+{% endif %}
+</section>{% endif %}
+</div>
+</section>
+{% endblock %}

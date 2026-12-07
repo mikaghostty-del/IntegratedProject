@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 557" width="1000" height="557" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">03 · Cierre, evidencia y puntaje</title><desc id="descripcion">Delegado cierra inscripciones y decide puntaje. Funcionario puede adjuntar evidencia adicional en Actividades. Solo las altas registradas por un Funcionario generan actividad.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#172637}.heading{font-size:28px;font-weight:700}.label{font-size:17px;font-weight:700}.small{font-size:15px}.system{fill:#fff;stroke:#52677d;stroke-width:1.6}.module{fill:#f2f7fc;stroke:#b8cada}.case{fill:#fff;stroke:#275779;stroke-width:1.7}.actor,.edge{fill:none;stroke:#44576a;stroke-width:1.7;stroke-linecap:round}.note{fill:#f1f5fa;stroke:#c6d4e2}</style>
+<rect width="1000" height="557" fill="#f8fafc"/>
+<text x="32" y="42" class="heading" text-anchor="start">03 · Cierre, evidencia y puntaje</text>
+<rect x="192" y="70" width="616" height="386" rx="8" class="system"/>
+<text x="208" y="97" class="label" text-anchor="start">Límite del SGR</text>
+<rect x="219" y="112" width="562" height="112" rx="8" class="module"/>
+<text x="233" y="136" class="label" text-anchor="start">Beneficios</text>
+<rect x="219" y="238" width="562" height="198" rx="8" class="module"/>
+<text x="233" y="262" class="label" text-anchor="start">Actividades (módulo existente)</text>
+<g data-actor="Delegado" class="actor"><circle cx="95" cy="234" r="8"/><path d="M95 242 v24 m-14 -15 h28 M95 266 l-12 16 m12 -16 l12 16"/></g>
+<text x="95" y="304" class="small" text-anchor="middle">Delegado</text>
+<g data-actor="Funcionario" class="actor"><circle cx="900" cy="290" r="8"/><path d="M900 298 v24 m-14 -15 h28 M900 322 l-12 16 m12 -16 l12 16"/></g>
+<text x="900" y="360" class="small" text-anchor="middle">Funcionario</text>
+<path class="edge" data-actor="Delegado" data-case="CU-04" d="M110 251 L318 175"/>
+<path class="edge" data-actor="Delegado" data-case="CU-06" d="M110 251 L318 382"/>
+<path class="edge" data-actor="Funcionario" data-case="CU-05" d="M885 307 L682 305"/>
+<ellipse class="case" data-case="CU-04" cx="500" cy="175" rx="182" ry="28"/>
+<text x="500" y="180" class="label" text-anchor="middle">CU-04 · Cerrar inscripciones</text>
+<ellipse class="case" data-case="CU-05" cx="500" cy="305" rx="182" ry="28"/>
+<text x="500" y="310" class="label" text-anchor="middle">CU-05 · Adjuntar evidencia</text>
+<ellipse class="case" data-case="CU-06" cx="500" cy="382" rx="182" ry="28"/>
+<text x="500" y="387" class="label" text-anchor="middle">CU-06 · Revisar actividad y decidir puntaje</text>
+<rect x="32" y="471" width="936" height="68" rx="8" class="note"/>
+<text x="48" y="492" class="small" text-anchor="start">El cierre se limita a la delegación y genera una actividad con constancia por cada Funcionario autor.</text>
+<text x="48" y="511" class="small" text-anchor="start">El adjunto adicional es opcional. Cerrar o aprobar evidencia no otorga el punto por sí solo.</text>
+<text x="48" y="530" class="small" text-anchor="start">El alta directa de Administrador, Coordinador o Delegado cuenta para el cupo y no genera actividad.</text>
+</svg>

@@ -1,0 +1,205 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesa unificada · SGR</title><style>
+:root{--bg:#F6F2EA;--surface:#FFFDF9;--ink:#1F2A33;--muted:#4A5560;--line:#E2DACB;--accent:#7A1B1E;--action:#7A1B1E;--fg:#FFFFFF;--focus:#7A1B1E;--border:#897A69;--soft:#F6E9E7;--warn:#92400E;--warn-bg:#FEF3C7;--ok:#166534;--ok-bg:#DCFCE7} [data-theme=dark]{--bg:#1A1413;--surface:#251D1C;--ink:#F3ECE4;--muted:#B5A9A0;--line:#493B38;--accent:#F2A3A8;--action:#9B2226;--focus:#F2A3A8;--border:#A18E85;--soft:#3A2223;--warn:#E5B35A;--warn-bg:#33290F;--ok:#5FCB8A;--ok-bg:#16301F}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1{font-size:32px;margin:4px 0}h2{font-size:23px}h3{font-size:17px}p{margin:8px 0;color:var(--muted)}button,select,textarea{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink)}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}aside{background:var(--surface);border-right:1px solid var(--line);padding:24px 16px}.brand{font:700 23px Georgia,serif;color:var(--accent)}nav{display:grid;gap:4px;margin-top:24px}nav button{text-align:left;border:0;background:transparent}nav button[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:700}main{min-width:0;padding:24px 32px;max-width:1440px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{display:inline-block;border-radius:99px;background:var(--warn-bg);color:var(--warn);padding:4px 10px;font-size:13px;font-weight:700}.good{background:var(--ok-bg);color:var(--ok)}.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}.layout{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:16px;margin-top:20px}.queue{padding:0;overflow:hidden}.queue h2{padding:0 16px}.item{width:100%;display:block;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px}.item[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 var(--accent)}.item strong,.item span{display:block}.item span,.small{font-size:13px;color:var(--muted)}.primary{background:var(--action);color:var(--fg);border-color:var(--action)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.notice{background:var(--warn-bg);color:var(--warn);padding:12px;border-radius:6px;margin:12px 0}.notice p{color:inherit}.rule{border-top:1px solid var(--line);margin:20px 0}fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:700}label.choice{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;padding:10px;margin:8px 4px 0 0;min-height:44px}label:has(input:checked){border:2px solid var(--accent);background:var(--soft)}textarea{width:100%;min-height:90px}label{display:block;font-weight:600}.muted{color:var(--muted)}[hidden]{display:none!important}.mobile-back{display:none}@media(max-width:760px){.app{display:block}aside{padding:12px 16px;border-right:0}.brand{font-size:18px}nav{display:flex;overflow-x:auto;margin:8px 0 0;gap:4px}nav button{white-space:nowrap}main{padding:20px 16px}.layout{display:block}.layout .card{margin-top:12px}.layout.detail-open .queue{display:none}.layout:not(.detail-open) .detail{display:none}.mobile-back{display:inline-block}h1{font-size:28px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Navigation variants belong to this artboard only. */
+.app.sidebar-collapsed{grid-template-columns:80px minmax(0,1fr)}
+.app[data-navigation="navbar"]{grid-template-columns:minmax(0,1fr)}
+.app[data-navigation="navbar"]>aside{display:none}
+.app>aside{min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100dvh;align-self:start;overflow-y:auto}
+.sidebar-navigation{margin-top:8px}
+.sidebar-navigation button,.profile-shortcut{display:flex;align-items:center;gap:12px;min-width:44px}
+.nav-icon{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile-shortcut{margin-top:auto;min-height:44px;text-align:left}
+.sidebar-collapsed>aside{padding:24px 12px}
+.sidebar-collapsed>aside .nav-label,.sidebar-collapsed>aside .brand .small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sidebar-collapsed .sidebar-navigation button,.sidebar-collapsed .profile-shortcut{justify-content:center;padding:12px}
+.header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.navigation-preference{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400}
+#navigation-mode{max-width:100%}
+.top-navigation{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.top-navigation button{flex:1 1 auto;text-align:center;white-space:normal}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.profile-grid dt{font-size:13px;color:var(--muted)}
+.profile-grid dd{margin:4px 0 0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .app.sidebar-collapsed,.app[data-navigation="navbar"]{display:block}
+ .app>aside,.sidebar-collapsed>aside{padding:12px 16px;gap:8px;position:static;height:auto;overflow:visible}
+ .sidebar-navigation{flex-wrap:wrap;overflow:visible;margin:0}
+ .sidebar-navigation button{flex:1 1 auto;white-space:normal}
+ .profile-shortcut{margin-top:0;align-self:flex-start}
+ .sidebar-collapsed>aside{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .sidebar-collapsed .sidebar-navigation{flex:1;justify-content:space-between}
+ .sidebar-collapsed .sidebar-navigation button{flex:0 0 44px;padding:10px}
+ .sidebar-collapsed .profile-shortcut{margin:0;padding:10px}
+ .header-controls{width:100%}
+ .navigation-preference{flex:1 1 100%;flex-wrap:wrap}
+ .navigation-preference select{flex:1;min-width:0}
+ .profile-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Operational overview: same data as the review panel, no separate report module. */
+.dashboard-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.dashboard-summary .card{padding:16px}
+.dashboard-summary dt{color:var(--muted);font-size:13px}
+.dashboard-summary dd{font-size:32px;font-weight:700;margin:4px 0;line-height:1.2;font-variant-numeric:tabular-nums}
+.dashboard-summary p{font-size:13px;margin-bottom:0}
+.dashboard-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.dashboard-columns h2{margin-top:0}
+.work-list{list-style:none;padding:0;margin:16px 0 0}
+.work-list>li{padding:16px 0;border-top:1px solid var(--line)}
+.work-list h3{margin:8px 0 4px}
+.work-list button{margin-top:8px}
+.work-list time{font-variant-numeric:tabular-nums}
+.dashboard-note{margin-top:20px;font-size:13px}
+@media(max-width:1000px){.dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.dashboard-summary{gap:8px}.dashboard-summary .card{padding:12px}.dashboard-summary dd{font-size:28px}.dashboard-columns .row{align-items:flex-start}}
+</style></head><body><div class="app" data-navigation="sidebar"><aside aria-label="Menú lateral"><div class="brand">SGR <span class="small">· Delegación</span></div><nav class="sidebar-navigation" id="sidebar-navigation" aria-label="Destinos principales, lateral">
+<button data-panel="inicio" aria-label="Inicio" title="Inicio"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z M9 20v-7h6v7"/></svg><span class="nav-label">Inicio</span></button>
+<button data-panel="actividades" aria-label="Actividades" title="Actividades"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="nav-label">Actividades</span></button>
+<button data-panel="revision" aria-label="Revisión" title="Revisión" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-label">Revisión</span></button>
+<button data-panel="equipo" aria-label="Equipo y metas" title="Equipo y metas"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/></svg><span class="nav-label">Equipo y metas</span></button>
+</nav><button class="profile-shortcut" data-panel="perfil" aria-label="Mi perfil" title="Mi perfil"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span class="nav-label">Mi perfil</span></button></aside><main><header class="top"><div><strong>Municipalidad de Santa Elena</strong><p>Delegación territorial · Período 2025 · Rol: Delegada</p></div><div class="header-controls"><button id="navigation-toggle" aria-controls="sidebar-navigation" aria-expanded="true">Contraer menú lateral</button><label class="navigation-preference" for="navigation-mode">Navegación<select id="navigation-mode"><option value="sidebar">Menú lateral</option><option value="navbar">Barra superior</option><option value="both">Ambos</option></select></label><button data-panel="perfil">Mi perfil</button><button id="theme" aria-pressed="false">Modo oscuro</button></div></header><nav class="top-navigation" id="top-navigation" aria-label="Destinos principales, superior" hidden><button data-panel="inicio">Inicio</button><button data-panel="actividades">Actividades</button><button data-panel="revision" aria-current="page">Revisión</button><button data-panel="equipo">Equipo y metas</button></nav><p class="small">PROTOTIPO · Datos ficticios · Nada se guarda ni envía</p><div role="status" aria-live="polite" id="live"></div>
+<section id="perfil" hidden><h1>Mi perfil</h1><p>Tu cuenta y el alcance de tu rol, sin salir de la mesa de trabajo.</p><div class="card"><h2>Datos de la cuenta</h2><dl class="profile-grid"><div><dt>Nombre</dt><dd>Elena Fuentes · Cuenta de demostración</dd></div><div><dt>Correo electrónico</dt><dd>elena.fuentes@example.test</dd></div><div><dt>Rol</dt><dd>Delegada</dd></div><div><dt>Delegación</dt><dd>Delegación territorial · Santa Elena</dd></div></dl><p class="small">Vista de muestra, solo consulta. No modifica datos de cuenta ni permisos.</p><button id="profile-back">← Volver a la vista anterior</button></div></section>
+<section id="inicio"><div class="row"><div><p class="small">MI DELEGACIÓN / INICIO</p><h1>Resumen de la delegación</h1><p>El estado de tu equipo y lo que necesita tu atención.</p></div><button data-panel="actividades">Ver actividades</button></div><p class="small">Muestra operativa · 18 de junio de 2025 · Datos ficticios del período</p>
+<dl class="dashboard-summary" id="delegation-summary" aria-label="Resumen operativo de la delegación">
+<div class="card"><dt>Funcionarios del equipo</dt><dd id="summary-team">2</dd><p>Personas, no rendimiento individual</p></div>
+<div class="card"><dt>Actividades registradas</dt><dd id="summary-activities">3</dd><p>En esta muestra del período</p></div>
+<div class="card"><dt>Revisiones a tu cargo</dt><dd id="summary-reviews">2</dd><p>Evidencia o decisión de puntaje</p></div>
+<div class="card"><dt>Correcciones en seguimiento</dt><dd id="summary-corrections">1</dd><p>Hasta completar su nueva revisión</p></div>
+</dl>
+<div class="dashboard-columns"><section class="card" aria-labelledby="oldest-heading"><div class="row"><h2 id="oldest-heading">Revisá lo más antiguo primero</h2><span class="tag">Más antigua → más reciente</span></div><p>Ordenadas por la fecha en que quedaron pendientes de tu decisión, no por la fecha de la actividad.</p><ol class="work-list" id="oldest-reviews"></ol><p id="reviews-empty" hidden>No tenés revisiones pendientes en esta muestra.</p></section>
+<section class="card" aria-labelledby="alerts-heading"><h2 id="alerts-heading">Pendientes y alertas</h2><p>Qué falta, quién debe actuar y cuál es el siguiente paso.</p><ul class="work-list" id="pending-alerts"></ul><p id="alerts-empty" hidden>No hay correcciones ni decisiones pendientes en esta muestra.</p></section></div>
+<p class="dashboard-note">Este panel prioriza el trabajo diario. Los reportes periódicos de rendimiento y los dashboards de análisis se diseñarán en una etapa posterior.</p></section>
+<section id="actividades" hidden><div class="row"><div><h1>Actividades</h1><p>Agenda, asignaciones y actividades realizadas.</p></div><button id="assign" class="primary">Asignar actividad</button></div><div class="card"><label for="filter">Filtrar actividades</label><select id="filter"><option>Todas</option><option>Asignadas</option><option>Realizadas</option></select><div id="activity-list"><h2>Jornada de recuperación de plaza</h2><p>Realizada · Ana Torres · 12 de junio</p><button id="activity-detail">Ver actividad e historial</button></div><div id="activity-history" hidden><h3>Historial de la actividad</h3><p>12 junio · Evidencia enviada por Ana Torres</p><p>13 junio · Corrección solicitada por delegación</p><button id="activity-back">Volver a actividades</button></div></div></section>
+<section id="equipo" hidden><h1>Equipo y metas</h1><p>Funcionarios, ítems y avance del período.</p><div class="card"><h2>Equipo territorial</h2><p><strong>Ana Torres</strong> · Funcionaria · Atención comunitaria</p><p>Meta de equipo: 8 de 12 jornadas realizadas</p><p><strong>Ítem:</strong> Espacios públicos · seguimiento del período</p></div></section>
+<section id="revision" hidden><div class="row"><div><p class="small">MESA DE TRABAJO / REVISIÓN</p><h1>Revisión</h1><p>Evidencia y decisión de puntaje, en contexto.</p></div><button data-go-corrections>1 corrección pendiente →</button></div><div class="layout" id="layout"><div class="card queue"><div class="row" style="padding:0 16px"><h2>Cola de revisión</h2><button id="all">Todas</button></div><p class="small" id="filter-label" style="padding:0 16px">Más antiguas primero</p><div id="review-items"></div><p id="queue-empty" class="small" style="padding:16px" hidden>No hay correcciones activas.</p></div><article class="card detail" id="detail"><button class="mobile-back" id="back">← Volver a la cola</button><p class="small">ACTIVIDAD · <span id="person">ANA TORRES</span></p><h2 id="title">Recuperación de plaza</h2><p id="meta">Espacios públicos · 12 de junio de 2025</p><span class="tag" id="state">Solicitada al funcionario</span><div id="context"><h3 id="context-label">Dato observado · participantes</h3><p>Registrado: <strong id="original-value">25 personas</strong></p><div class="notice"><strong>Motivo de corrección</strong><p id="motive">La lista adjunta registra 18 personas; aclarar la diferencia.</p></div><p id="returned" hidden><strong>Dato devuelto:</strong> 18 personas · Se adjuntó listado corregido.</p></div><div class="actions"><button id="simulate">Simular corrección enviada</button><button id="request">Solicitar corrección</button><button id="approve" class="primary" disabled>Aprobar evidencia</button></div><form id="correction" hidden><div class="rule"></div><h3>Solicitar corrección</h3><p id="request-context">Campo: participantes · Dato actual: 25 personas</p><label for="reason">Motivo de la solicitud</label><textarea id="reason" required>La lista adjunta registra 18 personas; aclarar la diferencia.</textarea><p class="small">Foto opcional: en esta simulación no se adjuntan archivos.</p><div class="actions"><button type="button" id="cancel">Cancelar / Volver</button><button class="primary">Simular solicitud</button></div></form><div class="rule"></div><h3>Decisión de puntaje</h3><p id="score-status">Pendiente · Primero revisá y aprobá la evidencia.</p><fieldset id="score" disabled><legend>¿Esta actividad puntúa?</legend><label class="choice"><input type="radio" name="score" value="Puntúa"> Puntúa</label><label class="choice"><input type="radio" name="score" value="No puntúa"> No puntúa</label></fieldset><button class="primary" id="save" disabled>Guardar decisión</button><p class="small">Aprobar evidencia no asigna puntaje. La decisión requiere una elección explícita.</p><details><summary>Historial de esta actividad</summary><ul id="history"></ul></details></article></div></section></main></div><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// All overview cards and task links share these in-memory demonstration records.
+const demoDate='2025-06-18';
+const records=[
+ {id:1,title:'Recuperación de plaza',person:'Ana Torres',item:'Espacios públicos',date:'12 de junio de 2025',pendingSince:'2025-06-13',phase:'solicitada',correction:true,field:'participantes',original:'25 personas',corrected:'18 personas',reason:'La lista adjunta registra 18 personas; aclarar la diferencia.',choice:null,history:['12 jun · Evidencia enviada por Ana Torres','13 jun · Corrección solicitada por delegación']},
+ {id:2,title:'Taller de reciclaje',person:'Diego Rojas',item:'Medio ambiente',date:'9 de junio de 2025',pendingSince:'2025-06-10',phase:'pendiente',correction:false,field:'descripción',original:'Taller de reciclaje con organizaciones vecinales',corrected:'Taller realizado; antecedentes aclarados',reason:'',choice:null,history:['10 jun · Evidencia enviada por Diego Rojas']},
+ {id:3,title:'Atención vecinal',person:'Ana Torres',item:'Atención comunitaria',date:'6 de junio de 2025',pendingSince:'2025-06-08',phase:'aprobada',correction:false,field:'descripción',original:'Atención presencial de una consulta vecinal',corrected:'Atención realizada; antecedentes aclarados',reason:'',choice:null,history:['7 jun · Evidencia enviada por Ana Torres','8 jun · Evidencia aprobada; decisión de puntaje pendiente']}
+];
+let selected=1,correctionsOnly=false,currentPanel='inicio',profileReturnPanel='inicio';
+const current=()=>records.find(r=>r.id===selected);
+const needsReview=r=>['pendiente','enviada','aprobada'].includes(r.phase);
+const hasCorrection=r=>r.correction&&r.phase!=='resuelta';
+const states={solicitada:'Solicitada al funcionario',enviada:'Enviada / Pendiente de revisión',pendiente:'Evidencia pendiente de revisión',aprobada:'Evidencia aprobada / Puntaje pendiente',resuelta:'Resuelta'};
+function announce(text){$('#live').textContent='Simulación: '+text}
+function nav(id){
+ if(id==='perfil'&&currentPanel!=='perfil')profileReturnPanel=currentPanel;
+ currentPanel=id;
+ $$('main>section').forEach(x=>x.hidden=x.id!==id);
+ $$('[data-panel]').forEach(x=>{if(x.dataset.panel===id)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+}
+$$('[data-panel]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.panel)));
+$('#theme').onclick=function(){const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'';this.setAttribute('aria-pressed',dark);this.textContent=dark?'Modo claro':'Modo oscuro'};
+function element(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node}
+function oldestFirst(a,b){return a.pendingSince.localeCompare(b.pendingSince)||a.id-b.id}
+function dateLabel(value){return new Date(value+'T12:00:00Z').toLocaleDateString('es-CL',{day:'numeric',month:'short',timeZone:'UTC'})}
+function openActivity(id){queue(false);choose(id);$('#title').tabIndex=-1;$('#title').focus()}
+function taskButton(id,label){const button=element('button',label);button.dataset.activity=String(id);button.onclick=()=>openActivity(id);return button}
+function renderDashboard(){
+ const pending=records.filter(needsReview).sort(oldestFirst);
+ const corrections=records.filter(hasCorrection);
+ $('#summary-team').textContent=String(new Set(records.map(r=>r.person)).size);
+ $('#summary-activities').textContent=String(records.length);
+ $('#summary-reviews').textContent=String(pending.length);
+ $('#summary-corrections').textContent=String(corrections.length);
+ $('#oldest-reviews').replaceChildren();
+ pending.forEach(r=>{
+  const li=element('li');li.dataset.pendingSince=r.pendingSince;
+  li.append(element('span',r.phase==='aprobada'?'Decidir puntaje':'Revisar evidencia','tag'));
+  li.append(element('h3',r.title),element('p',r.person+' · '+r.item));
+  const received=element('p',undefined,'small'),time=element('time',dateLabel(r.pendingSince));time.dateTime=r.pendingSince;
+  const days=Math.floor((Date.parse(demoDate+'T12:00:00Z')-Date.parse(r.pendingSince+'T12:00:00Z'))/86400000);
+  received.append('Pendiente desde ',time,' · '+days+' días en la muestra');li.append(received,taskButton(r.id,r.phase==='aprobada'?'Decidir puntaje':'Revisar evidencia'));
+  $('#oldest-reviews').append(li);
+ });
+ $('#reviews-empty').hidden=pending.length!==0;
+ const alerts=records.filter(r=>hasCorrection(r)||r.phase==='aprobada').sort(oldestFirst);
+ $('#pending-alerts').replaceChildren();
+ alerts.forEach(r=>{
+  const li=element('li');
+  const waiting=r.phase==='solicitada';
+  li.append(element('span',waiting?'Espera al funcionario':r.phase==='aprobada'?'Requiere tu decisión':'Corrección recibida','tag'));
+  li.append(element('h3',r.title));
+  li.append(element('p',waiting?r.person+' tiene una corrección solicitada. El puntaje sigue suspendido.':r.phase==='aprobada'?'La evidencia está aprobada, pero todavía falta decidir si puntúa.':'La corrección fue reenviada y requiere una nueva aprobación.'));
+  if(hasCorrection(r))li.append(element('p','Motivo: '+r.reason,'small'));
+  li.append(taskButton(r.id,waiting?'Ver seguimiento':r.phase==='aprobada'?'Resolver puntaje':'Revisar corrección'));
+  $('#pending-alerts').append(li);
+ });
+ $('#alerts-empty').hidden=alerts.length!==0;
+ $$('[data-go-corrections]').forEach(b=>b.textContent=corrections.length+' correcciones en seguimiento →');
+}
+function renderQueue(){
+ const visible=records.filter(r=>!correctionsOnly||hasCorrection(r)).sort(oldestFirst);
+ $('#review-items').replaceChildren();
+ visible.forEach(r=>{
+  const b=element('button',undefined,'item');b.id='q'+r.id;b.setAttribute('aria-pressed',String(r.id===selected));
+  b.append(element('strong',r.title),element('span',r.person+' · '+r.date),element('span',states[r.phase]));b.onclick=()=>choose(r.id);$('#review-items').append(b);
+ });
+ $('#filter-label').textContent=visible.length+' actividades · '+(correctionsOnly?'Correcciones en seguimiento':'Más antiguas primero');$('#queue-empty').hidden=visible.length!==0;
+}
+function renderDetail(){
+ const r=current();
+ $('#person').textContent=r.person;$('#title').textContent=r.title;$('#meta').textContent=r.item+' · '+r.date;
+ $('#state').textContent=states[r.phase];$('#state').classList.toggle('good',r.phase==='resuelta');
+ $('#context').hidden=!r.correction;
+ $('#context-label').textContent='Dato observado · '+r.field;$('#original-value').textContent=r.original;
+ $('#motive').textContent=r.reason;$('#returned').textContent='Dato devuelto: '+r.corrected;$('#returned').hidden=r.phase==='solicitada';
+ $('#simulate').hidden=r.phase!=='solicitada';$('#request').hidden=!['pendiente','enviada','aprobada'].includes(r.phase);
+ $('#approve').disabled=!['pendiente','enviada'].includes(r.phase);
+ $('#request-context').textContent=r.title+' · Campo: '+r.field+' · Dato actual: '+r.original;
+ $('#reason').value=r.reason;
+ $('#score').disabled=r.phase!=='aprobada';$$('input[name=score]').forEach(x=>x.checked=x.value===r.choice);
+ $('#save').disabled=r.phase!=='aprobada'||!r.choice;
+ $('#score-status').textContent=r.phase==='resuelta'?'Decisión simulada: '+r.choice:r.phase==='aprobada'?'Pendiente · Elegí una opción para continuar.':'Pendiente · Primero revisá y aprobá la evidencia.';
+ $('#correction').hidden=true;$('#history').replaceChildren(...r.history.map(text=>element('li',text)));
+}
+function refresh(){renderDashboard();renderQueue();renderDetail()}
+function queue(filter){correctionsOnly=filter;nav('revision');renderQueue();$('#layout').classList.remove('detail-open')}
+function choose(id){selected=id;renderQueue();renderDetail();$('#layout').classList.add('detail-open')}
+$$('[data-go-corrections]').forEach(b=>b.onclick=()=>queue(true));$('#all').onclick=()=>queue(false);$('#back').onclick=()=>$('#layout').classList.remove('detail-open');
+$('#simulate').onclick=()=>{
+ const r=current();if(r.phase!=='solicitada')return;
+ r.phase='enviada';r.pendingSince=demoDate;r.history.push('18 jun · Corrección reenviada por '+r.person);refresh();announce('corrección devuelta; no se enviaron datos.')
+};
+$('#request').onclick=()=>{$('#correction').hidden=false;$('#reason').focus()};
+$('#cancel').onclick=()=>{$('#correction').hidden=true;$('#request').focus()};
+$('#correction').onsubmit=e=>{
+ e.preventDefault();const r=current(),reason=$('#reason').value.trim();if(!reason)return;
+ r.phase='solicitada';r.correction=true;r.reason=reason;r.choice=null;r.pendingSince=demoDate;
+ r.history.push('18 jun · Corrección solicitada: '+reason);refresh();announce('solicitud simulada; no se envió nada.')
+};
+$('#approve').onclick=()=>{
+ const r=current();if(!['pendiente','enviada'].includes(r.phase))return;
+ r.phase='aprobada';r.choice=null;r.pendingSince=demoDate;r.history.push('18 jun · Evidencia aprobada; puntaje pendiente');refresh();announce('evidencia aprobada solo en la demostración.')
+};
+$$('input[name=score]').forEach(x=>x.onchange=()=>{const r=current();if(r.phase==='aprobada'){r.choice=x.value;$('#save').disabled=false}});
+$('#save').onclick=()=>{
+ const r=current();if(r.phase!=='aprobada'||!r.choice)return;
+ r.phase='resuelta';r.history.push('18 jun · Decisión de puntaje: '+r.choice);refresh();announce('decisión registrada solo en esta demostración.')
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#correction').hidden){$('#correction').hidden=true;$('#request').focus()}else if($('#layout').classList.contains('detail-open')){$('#layout').classList.remove('detail-open');const trigger=$('#q'+selected);if(trigger)trigger.focus()}}});
+$('#assign').onclick=()=>announce('asignar actividad está fuera del alcance del prototipo.');
+$('#activity-detail').onclick=()=>{$('#activity-history').hidden=false};$('#activity-back').onclick=()=>{$('#activity-history').hidden=true};
+$('#filter').onchange=function(){$('#activity-list').hidden=this.value==='Asignadas';announce(this.value==='Asignadas'?'sin actividades asignadas en la muestra.':'filtro aplicado.')};
+refresh();nav('inicio');
+
+const app=$('.app'),navigationToggle=$('#navigation-toggle'),navigationMode=$('#navigation-mode');
+function updateNavigation(){
+ const collapsed=app.classList.contains('sidebar-collapsed');
+ const mode=navigationMode.value;
+ app.dataset.navigation=mode;
+ $('#top-navigation').hidden=mode==='sidebar';
+ navigationToggle.hidden=mode==='navbar';
+ navigationToggle.setAttribute('aria-expanded',String(!collapsed));
+ navigationToggle.textContent=collapsed?'Expandir menú lateral':'Contraer menú lateral';
+}
+navigationToggle.onclick=()=>{app.classList.toggle('sidebar-collapsed');updateNavigation()};
+navigationMode.onchange=updateNavigation;
+$('#profile-back').onclick=()=>{nav(profileReturnPanel);const target=$$('[data-panel]').find(x=>x.dataset.panel===profileReturnPanel&&x.getClientRects().length);if(target)target.focus()};
+updateNavigation();
+</script></body></html>

@@ -1,0 +1,869 @@
+/* Estilos de Beneficios. Todo lo nuevo vive bajo .beneficios-pantalla: las
+   pantallas de alta, detalle y reporte conservan su maqueta y sus tablas. La
+   paleta sale de tema.css (--bg, --surface, --ink, --line, --accent, --soft) y
+   los degradados y detalles translúcidos se construyen con esos mismos tokens,
+   sin tocar el fondo del documento ni el sidebar. */
+
+/* Tablas de Beneficios en pantalla angosta.
+   La tabla base del proyecto usa width:100%; con muchas columnas eso aplasta el
+   texto. Bajo 720 px se ocultan las columnas secundarias del listado, el RUT no
+   se parte y la tabla conserva un ancho mínimo; el contenedor .tw de base.css
+   aporta el desplazamiento horizontal. */
+@media (max-width: 720px) {
+  .tw > table { min-width: 520px; }
+  .tw > table .oculta-movil { display: none; }
+  .tw > table td[data-label="RUT"] { white-space: nowrap; }
+}
+
+/* Composición de la pantalla de inscripciones (S1-S3).
+   Cabecera degradada con el contexto, cuatro tarjetas de cifras separadas,
+   pestañas compactas, filtros en una fila y listado junto a la vista previa. */
+
+.page:has(.beneficios-pantalla) {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.beneficios-pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Texto disponible para lectores de pantalla: títulos y notas de contexto que
+   la referencia resuelve por color y posición. */
+.beneficios-pantalla .beneficios-solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cabecera: pastilla de contexto, título y acciones sobre el degradado del
+   sistema. La altura queda entre 110 y 130 px en escritorio. */
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 112px;
+  padding: 18px 22px;
+  border: 1px solid var(--nav-2);
+  border-color: color-mix(in srgb, var(--accent-fg) 22%, transparent);
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, var(--nav-2), var(--nav));
+  box-shadow: 0 12px 24px -20px var(--nav-2);
+  color: var(--accent-fg);
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-contexto {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  /* La pastilla mide lo que mide su texto: en la columna flex de la cabecera
+     no se estira a todo el ancho, y en pantalla angosta envuelve sin pasar del
+     ancho disponible. */
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--nav-2);
+  border-color: color-mix(in srgb, var(--accent-fg) 26%, transparent);
+  border-radius: 999px;
+  background: var(--nav-2);
+  background: color-mix(in srgb, var(--accent-fg) 12%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-contexto > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-contexto-modulo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-contexto-sep {
+  opacity: .55;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero h2 {
+  margin: 0;
+  color: var(--accent-fg);
+  font-family: var(--f-display);
+  font-size: clamp(24px, 1rem + 1.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero-acciones .btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-boton-hero {
+  border: 1px solid var(--nav-2);
+  border-color: color-mix(in srgb, var(--accent-fg) 42%, transparent);
+  background: transparent;
+  color: var(--accent-fg);
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-boton-hero:hover {
+  background: var(--accent-fg);
+  color: var(--nav-2);
+}
+
+/* Cuatro tarjetas de cifras reales, separadas de la cabecera. */
+.beneficios-pantalla .beneficios-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.beneficios-pantalla .beneficios-kpi-lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios-pantalla .beneficios-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 12px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.beneficios-pantalla .beneficios-kpi-etiqueta {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.beneficios-pantalla .beneficios-kpi-valor {
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.beneficios-pantalla .beneficios-contador-numero {
+  font-variant-numeric: tabular-nums;
+}
+
+.beneficios-pantalla .beneficios-kpi-unidad {
+  color: var(--muted);
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.beneficios-pantalla .beneficios-kpi-nota {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.beneficios-pantalla .beneficios-kpi-alcance {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Pestañas compactas del proceso; el alcance de los datos queda a la derecha. */
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tab[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-barra-alcance {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-barra-alcance strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Filtros: búsqueda amplia y cuatro selectores en una sola fila, con la
+   acción y el conteo de resultados debajo. */
+.beneficios-pantalla .beneficios-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.beneficios-pantalla .beneficios-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: start;
+}
+
+.beneficios-pantalla .beneficios-campo {
+  min-width: 0;
+}
+
+.beneficios-pantalla .beneficios-campo label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.beneficios-pantalla .beneficios-campo input,
+.beneficios-pantalla .beneficios-campo select {
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+.beneficios-pantalla .beneficios-ayuda {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.beneficios-pantalla .beneficios-acciones-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.beneficios-pantalla .beneficios-acciones-filtros .btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.beneficios-pantalla .beneficios-resultados {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.beneficios-pantalla .beneficios-resultados strong {
+  color: var(--ink);
+}
+
+/* Listado y panel de detalle. Cerrado, el listado ocupa todo el ancho; al abrir
+   una fila el panel toma aproximadamente el 45% y queda al lado del listado. */
+.beneficios-pantalla .beneficios-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.beneficios-pantalla .beneficios-panel[data-panel-abierto="true"] {
+  grid-template-columns: minmax(0, 55fr) minmax(320px, 45fr);
+}
+
+.beneficios-pantalla .beneficios-listado {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.beneficios-pantalla .beneficios-listado {
+  padding: 14px 16px 10px;
+}
+
+.beneficios-pantalla .beneficios-listado-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+
+.beneficios-pantalla .beneficios-listado-cabecera h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla {
+  font-size: 12.5px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla th {
+  padding: 6px 8px;
+  font-size: 10px;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla td {
+  padding: 7px 8px;
+}
+
+/* La tabla se desplaza dentro de su tarjeta y nunca arrastra el documento: el
+   ancho de la pantalla no crece ni con el panel abierto ni en 390 px. */
+.beneficios-pantalla .beneficios-tabla-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 6px;
+}
+
+.beneficios-pantalla .beneficios-tabla-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1081px) {
+  /* Si la barra lateral deja poco espacio, la ficha baja antes de comprimir
+     la tabla. Se decide por el ancho disponible, no por el de la ventana. */
+  .beneficios-pantalla .beneficios-panel[data-panel-abierto="true"] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .beneficios-pantalla [data-panel-abierto="true"] .beneficios-listado {
+    flex: 55 1 34rem;
+  }
+
+  .beneficios-pantalla [data-panel-abierto="true"] .beneficios-detalle-panel {
+    flex: 45 1 20rem;
+  }
+
+  /* Las columnas de texto ceden ancho; código y RUT quedan en una línea. */
+  .beneficios-pantalla [data-panel-abierto="true"] .beneficios-tabla :is(th, td) {
+    padding-inline: 5px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.beneficios-pantalla .beneficios-icono-detalle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+}
+
+.beneficios-pantalla .beneficios-icono-detalle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.beneficios-pantalla .beneficios-icono-lupa {
+  width: 19px;
+  height: 19px;
+}
+
+/* La fila completa abre la ficha y, pulsada otra vez, la cierra; el cursor lo
+   anuncia y el realce no compite con la marca de la fila abierta. */
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tbody tr[data-beneficios-fila] {
+  cursor: pointer;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tbody tr[data-beneficios-fila]:not(.beneficios-fila-activa):hover td {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+/* Los controles de la fila conservan su propia zona de clic. */
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tbody tr[data-beneficios-fila] :is(a, button, label) {
+  cursor: pointer;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tbody tr[data-beneficios-fila] :is(input, select, textarea) {
+  cursor: auto;
+}
+
+.beneficios-pantalla .beneficios-codigo,
+.beneficios-pantalla .beneficios-rut {
+  white-space: nowrap;
+}
+
+.beneficios-pantalla .beneficios-menor {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.beneficios-pantalla .beneficios-celda-secundaria {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tr.beneficios-fila-activa td {
+  background: var(--soft);
+}
+
+:is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tabla tr.beneficios-fila-activa td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Panel de detalle: cerrado no ocupa lugar en el documento (sin JavaScript no
+   hay panel que abrir y el enlace de cada fila lleva a la ficha completa). Al
+   abrirse recibe el mismo contenido autorizado que la página de detalle. */
+.beneficios-pantalla .beneficios-detalle-panel {
+  min-width: 0;
+  gap: 12px;
+  padding: 0;
+  scroll-margin-top: 88px;
+}
+
+.beneficios-pantalla .beneficios-detalle-panel[hidden] {
+  display: none;
+}
+
+.beneficios-pantalla .beneficios-panel[data-panel-abierto="true"] .beneficios-detalle-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.beneficios-pantalla .beneficios-detalle-panel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.beneficios-pantalla .beneficios-detalle-panel[aria-busy="true"] {
+  cursor: progress;
+}
+
+.beneficios-pantalla .beneficios-detalle-panel[aria-busy="true"] .beneficios-detalle-cuerpo {
+  opacity: .7;
+}
+
+/* Aviso del panel (cargando, error o lista sin actualizar) fuera del contenido
+   reemplazable, para que no lo borre la respuesta siguiente. */
+.beneficios-pantalla .beneficios-detalle-aviso {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.beneficios-pantalla .beneficios-detalle-aviso[data-tono="error"] {
+  border-left-color: var(--bad);
+}
+
+/* Contenido del detalle: el mismo template en la página y en el panel. */
+.beneficios-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.beneficios-detalle .beneficios-detalle-cabecera {
+  gap: 8px 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.beneficios-detalle .beneficios-detalle-cabecera h2 {
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1rem + .8vw, 24px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.beneficios-detalle .beneficios-detalle-cabecera p {
+  max-width: none;
+  font-size: 12.5px;
+}
+
+/* «Volver al listado» vive en la cabecera degradada del sistema: el color y el
+   borde del botón secundario se resuelven con los tokens del tema para que el
+   contraste se mantenga en claro y oscuro, sin tocar el fondo del documento ni
+   la navegación. */
+.beneficios-detalle .beneficios-detalle-cabecera .btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-fg) 55%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-fg) 14%, transparent);
+  color: var(--accent-fg);
+  font-size: 12.5px;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.beneficios-detalle .beneficios-detalle-cabecera .btn:hover {
+  border-color: var(--accent-fg);
+  background: color-mix(in srgb, var(--accent-fg) 26%, transparent);
+  color: var(--accent-fg);
+}
+
+.beneficios-detalle .beneficios-detalle-cabecera .btn:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 2px;
+}
+
+.beneficios-detalle .beneficios-detalle-tarjeta {
+  padding: 12px 14px;
+}
+
+.beneficios-detalle .beneficios-detalle-tarjeta h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.beneficios-detalle .beneficios-detalle-tarjeta-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.beneficios-detalle .beneficios-detalle-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.beneficios-detalle .beneficios-detalle-datos > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.beneficios-detalle .beneficios-detalle-dato-largo {
+  grid-column: 1 / -1;
+}
+
+.beneficios-detalle .beneficios-detalle-datos dt {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.beneficios-detalle .beneficios-detalle-datos dd {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Cuatro hitos reales del proceso: hechos, en curso y pendientes, sin estados
+   inventados y sin marcas de verificación que el sistema no registre. */
+.beneficios-detalle .beneficios-pasos {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios-detalle .beneficios-paso {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.beneficios-detalle .beneficios-paso-marca {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.beneficios-detalle .beneficios-paso-hecho .beneficios-paso-marca {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.beneficios-detalle .beneficios-paso-actual {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.beneficios-detalle .beneficios-paso-texto {
+  min-width: 0;
+}
+
+.beneficios-detalle .beneficios-paso-nombre {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.beneficios-detalle .beneficios-paso-estado {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.beneficios-detalle .beneficios-paso-detalle {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Anulación: el proceso se detuvo y no hay avance que mostrar. */
+.beneficios-detalle .beneficios-detalle-aviso {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bad);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 12.5px;
+}
+
+.beneficios-detalle .beneficios-detalle-tarjeta .tw {
+  margin-top: 8px;
+}
+
+.beneficios-detalle .beneficios-detalle-tarjeta table {
+  font-size: 12px;
+}
+
+/* Pantalla media y angosta: las cifras y los paneles se apilan y la tabla
+   conserva su desplazamiento confinado. */
+@media (max-width: 1080px) {
+  .beneficios-pantalla .beneficios-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beneficios-pantalla .beneficios-campo-busqueda {
+    grid-column: 1 / -1;
+  }
+
+  .beneficios-pantalla .beneficios-kpi-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* En pantalla media el panel se apila bajo el listado y usa todo el ancho. */
+  .beneficios-pantalla .beneficios-panel,
+  .beneficios-pantalla .beneficios-panel[data-panel-abierto="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .beneficios-pantalla .beneficios-kpi-lista,
+  .beneficios-pantalla .beneficios-campos,
+  .beneficios-detalle .beneficios-detalle-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beneficios-pantalla .beneficios-campo-busqueda {
+    grid-column: auto;
+  }
+
+  :is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero {
+    padding: 14px 16px;
+  }
+
+  .beneficios-detalle .beneficios-detalle-cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .beneficios-pantalla .beneficios-acciones-filtros .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.beneficios-pantalla, .beneficios-reporte) .beneficios-tab,
+  :is(.beneficios-pantalla, .beneficios-reporte) .beneficios-hero-acciones .btn,
+  .beneficios-detalle .beneficios-detalle-cabecera .btn {
+    transition: none;
+  }
+}
+
+/* Buscador de festividad sobre las cifras: mismo aspecto que los filtros
+   del listado; la lista muestra todas al entrar y filtra al escribir. */
+.beneficios-pantalla .beneficios-festividades {
+  margin: 0;
+}
+
+.beneficios-pantalla .beneficios-festividades-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 12px;
+}
+
+.beneficios-pantalla .beneficios-festividades-campo {
+  flex: 0 1 420px;
+}
+
+.beneficios-pantalla .beneficios-festividades-fila > .btn {
+  margin-top: 21px;
+}
+
+.beneficios-pantalla .beneficios-combo {
+  position: relative;
+}
+
+.beneficios-pantalla .beneficios-combo input {
+  width: 100%;
+}
+
+.beneficios-pantalla .beneficios-combo-lista {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.beneficios-pantalla .beneficios-combo-lista [role="option"],
+.beneficios-pantalla .beneficios-combo-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.beneficios-pantalla .beneficios-combo-lista [role="option"] {
+  cursor: pointer;
+}
+
+.beneficios-pantalla .beneficios-combo-lista [role="option"][hidden],
+.beneficios-pantalla .beneficios-combo-vacio[hidden] {
+  display: none;
+}
+
+.beneficios-pantalla .beneficios-combo-lista [role="option"]:hover,
+.beneficios-pantalla .beneficios-combo-lista [role="option"].is-resaltada {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.beneficios-pantalla .beneficios-combo-lista [role="option"][aria-selected="true"] {
+  font-weight: 700;
+}
+
+.beneficios-pantalla .beneficios-combo-vacio {
+  color: var(--muted);
+}
+
+.beneficios-pantalla .beneficios-combo-nota {
+  color: var(--ok);
+  font-size: 11px;
+  font-weight: 600;
+}

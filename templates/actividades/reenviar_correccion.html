@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Corregir actividad · SGR{% endblock %}
+{% block extra_head %}
+<script src="{% static 'actividades/vinculos-comunales.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Corregir actividad {{ actividad.codigo }}</h2>
+  <p>Fecha, ítem, responsable y código no cambian. La foto es opcional; aun conservándola se requiere nueva aprobación.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors }}</p>{% endif %}
+    <p>{{ form.revision }}</p>
+    <p><label for="{{ form.descripcion.id_for_label }}">{{ form.descripcion.label }}</label> {{ form.descripcion }} {% for e in form.descripcion.errors %}<span class="note">{{ e }}</span>{% endfor %}</p>
+    <p><label for="{{ form.accion.id_for_label }}">{{ form.accion.label }}</label> {{ form.accion }} {% for e in form.accion.errors %}<span class="note">{{ e }}</span>{% endfor %}</p>
+    <p><label for="{{ form.contacto.id_for_label }}">{{ form.contacto.label }}</label> {{ form.contacto }} {% for e in form.contacto.errors %}<span class="note">{{ e }}</span>{% endfor %}</p>
+    <p><label for="{{ form.telefono.id_for_label }}">{{ form.telefono.label }}</label> {{ form.telefono }} {% for e in form.telefono.errors %}<span class="note">{{ e }}</span>{% endfor %}</p>
+    <p><label for="{{ form.foto.id_for_label }}">{{ form.foto.label }}</label> {{ form.foto }} {% for e in form.foto.errors %}<span class="note">{{ e }}</span>{% endfor %}</p>
+    <fieldset>
+      <legend>Vínculo comunal (opcional)</legend>
+      {% include "actividades/partials/vinculos_comunales.html" with nombre_organizacion=nombre_organizacion nombre_contacto=nombre_contacto %}
+    </fieldset>
+    <button class="btn" type="submit">Enviar para revisión</button>
+  </form>
+</div>
+{% endblock %}

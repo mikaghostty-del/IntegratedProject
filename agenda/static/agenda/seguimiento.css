@@ -1,0 +1,7 @@
+.seguimiento { margin-block: 1.5rem 2.5rem; }
+.seguimiento-filtros, .seguimiento-resumen { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.seguimiento-filtros > div, .seguimiento-resumen > div { flex: 1 1 15rem; min-width: 0; }
+.seguimiento-filtros label { display: block; margin-bottom: .4rem; }
+.seguimiento-filtros select { width: 100%; }
+.seguimiento table td { overflow-wrap: anywhere; }
+.seguimiento a:focus-visible, .seguimiento select:focus-visible, .seguimiento button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

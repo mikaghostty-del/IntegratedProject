@@ -1,0 +1,18 @@
+<form class="revision-form" method="post" action="{% url 'actividades:revisar_puntaje' actividad.pk %}">
+  {% csrf_token %}{{ form.revision }}
+  {% if mesa or request.POST.mesa == '1' %}<input type="hidden" name="mesa" value="1">{% endif %}
+  <div class="revision-identidad"><strong>Puntaje para</strong><div>{{ actividad.funcionario.get_full_name }}</div><p>La persona atendida no recibe el puntaje; corresponde al funcionario responsable.</p></div>
+  {% if form.non_field_errors %}<div class="revision-error">{{ form.non_field_errors }}</div>{% endif %}
+  {{ form.revision.errors }}
+  <fieldset class="revision-decision"><legend>Decisión de puntaje (obligatoria)</legend>
+    <p>La evidencia aprobada no asigna puntaje. Elegí una decisión.</p>
+    {{ form.puntuar.errors }}
+    <div class="revision-opciones ui-radio-grid">{% for radio in form.puntuar %}<label class="revision-opcion ui-radio" for="{{ radio.id_for_label }}">{{ radio.tag }} <span>{{ radio.choice_label }}</span></label>{% endfor %}</div>
+    <p>Para puntuar, confirmá ejecución final y atención no delegada.</p>
+    <div>{{ form.tipo.label_tag }} {{ form.tipo }} {{ form.tipo.errors }}</div>
+    <div>{{ form.beneficiario.label_tag }} {{ form.beneficiario }} {{ form.beneficiario.errors }}</div>
+    {% if actividad.es_constancia_de_cierre %}<p class="note">Esta constancia de cierre no requiere nombre ni teléfono de contacto.</p>{% else %}<p class="note">El nombre y el teléfono de contacto son obligatorios para puntuar.</p>{% endif %}
+  </fieldset>
+  <button class="ui-button ui-button--primary" type="submit">Guardar decisión</button>
+</form>
+{% if evidencia_complementaria_habilitada %}{% include "actividades/_evidencia_complementaria.html" %}{% endif %}

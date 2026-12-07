@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Cargos y metas · SGR{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Coordinación</span><h2>Cargos y metas</h2></div>
+    <div class="acts"><a class="btn lt" href="#">+ Nueva meta</a></div>
+  </div>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Ítem</th><th>Cargo</th><th>Período</th><th>Meta</th><th>Ponderador</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {# TODO: recorrer los objetos con un for de Django #}
+        <tr><td colspan="6" class="vacio">Sin registros todavía.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+{% endblock %}

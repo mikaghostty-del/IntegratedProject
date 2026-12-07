@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'organizacion/comunitarias.css' %}">{% endblock %}
+{% block title %}Organización comunitaria · SGR{% endblock %}
+{% block content %}
+<div class="hero"><div><span class="tag">Organización</span><h2>Organización comunitaria</h2></div></div>
+<div class="card"><form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% if url_volver_catalogo %}<input type="hidden" name="next" value="{{ url_volver_catalogo }}">{% endif %}
+<div class="comunitarias-form-grid">{% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}</div>
+<div class="acts" style="margin-top:14px"><button class="btn" type="submit">Guardar</button><a class="btn sec" href="{{ url_volver_catalogo|default:'/organizacion/comunitarias/' }}">Cancelar</a></div>
+</form></div>
+{% endblock %}

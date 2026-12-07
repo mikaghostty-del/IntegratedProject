@@ -1,0 +1,9 @@
+{# Uso: {% include "includes/_hero.html" with tag="Etiqueta" titulo="Título" subtitulo="Texto" %} #}
+<div class="hero">
+  <div>
+    <span class="tag">{{ tag }}</span>
+    <h2>{{ titulo }}</h2>
+    {% if subtitulo %}<p>{{ subtitulo }}</p>{% endif %}
+  </div>
+  
+</div>

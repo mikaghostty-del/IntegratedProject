@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load paginacion beneficios_privacidad %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}?v=beneficios-tabla-8">
+{% endblock %}
+{% block title %}Inscripciones de beneficios · SGR{% endblock %}
+{% block content %}
+<div class="beneficios-pantalla">
+  <section class="beneficios-hero" aria-labelledby="beneficios-titulo">
+    <p class="beneficios-contexto">
+      <span class="beneficios-contexto-modulo">Beneficios</span>
+      <span class="beneficios-contexto-sep" aria-hidden="true">/</span>
+      <span>{{ actor.delegacion.nombre|default:'Todas las delegaciones' }}</span>
+      {% if festividad_resumen %}
+        <span class="beneficios-contexto-sep" aria-hidden="true">/</span>
+        <span>{{ festividad_resumen }}</span>
+      {% endif %}
+    </p>
+    <div class="beneficios-hero-fila">
+      <h2 id="beneficios-titulo">Inscripciones y Entrega por Festividad</h2>
+      {% if puede_crear or puede_ver_reporte or puede_ver_cierres or puede_habilitar or puede_cerrar_cobertura %}
+      <div class="beneficios-hero-acciones">
+        {% if puede_crear %}<a class="btn lt" href="{% url 'beneficios:festividad_crear' %}">+ Nueva festividad</a>{% endif %}
+        {% if puede_crear %}<a class="btn lt" href="{% url 'beneficios:inscripcion_crear' %}">+ Nueva inscripción</a>{% endif %}
+        {% if puede_habilitar %}<a class="btn lt" href="{% url 'beneficios:habilitaciones' %}">Habilitar inscripción</a>{% endif %}
+        {% if puede_cerrar_cobertura %}<a class="btn lt" href="{% url 'beneficios:cierre_cobertura' %}">Cierre de inscripciones</a>
+        {% elif puede_ver_cierres %}<a class="btn lt" href="{% url 'beneficios:cierre_listado' %}">Cierre de inscripciones</a>{% endif %}
+        {% if puede_ver_reporte %}<a class="btn beneficios-boton-hero" href="{% url 'beneficios:reporte' %}">Ver reporte</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <form method="get" class="beneficios-filtros beneficios-festividades" role="search" aria-label="Cambiar de festividad" data-selector-festividad>
+    {% for clave, valor in filtros.items %}{% if valor and clave != 'festividad' %}<input type="hidden" name="{{ clave }}" value="{{ valor }}">{% endif %}{% endfor %}
+    <div class="beneficios-festividades-fila">
+      <div class="beneficios-campo beneficios-festividades-campo">
+        <label for="id_festividad_buscar">Festividad a visualizar</label>
+        <div class="beneficios-combo">
+          <input type="text" id="id_festividad_buscar" name="festividad_buscar" role="combobox" autocomplete="off"
+                 aria-autocomplete="list" aria-expanded="false" aria-controls="festividades-lista"
+                 value="{% for opcion in selector_festividades %}{% if opcion.activa %}{{ opcion.nombre }}{% endif %}{% endfor %}"
+                 placeholder="Escribe o elige una festividad">
+          <ul class="beneficios-combo-lista" id="festividades-lista" role="listbox" hidden>
+            {% for opcion in selector_festividades %}<li role="option" data-url="{{ opcion.url }}" data-nombre="{{ opcion.nombre }}"{% if opcion.activa %} aria-selected="true"{% endif %}>{{ opcion.nombre }}{% if opcion.en_ventana %} <span class="beneficios-combo-nota">Inscripción abierta</span>{% endif %}</li>{% endfor %}
+            <li class="beneficios-combo-vacio" hidden>Sin coincidencias</li>
+          </ul>
+        </div>
+        <p class="beneficios-ayuda">Haz clic para ver todas las festividades o escribe para buscar.</p>
+      </div>
+      <button class="btn" type="submit">Ver festividad</button>
+    </div>
+  </form>
+
+  <section class="beneficios-kpis" aria-label="Cifras de las inscripciones" data-beneficios-kpis>
+    <ul class="beneficios-kpi-lista">
+      <li class="beneficios-kpi">
+        <span class="beneficios-kpi-etiqueta">{% if not festividad_resumen or festividad_en_ventana %}Festividad activa{% else %}Festividad visualizada{% endif %}</span>
+        {% if festividad_resumen %}
+          <span class="beneficios-kpi-valor">{{ festividad_resumen }}</span>
+          <span class="beneficios-kpi-nota">{{ festividad_resumen.apertura_inscripcion|date:"j M" }} – {{ festividad_resumen.cierre_inscripcion|date:"j M Y" }}{% if not festividad_en_ventana %} · Inscripción cerrada{% endif %}</span>
+        {% else %}
+          <span class="beneficios-kpi-valor">Sin festividad activa</span>
+          <span class="beneficios-kpi-nota">No hay festividades registradas.</span>
+        {% endif %}
+      </li>
+      <li class="beneficios-kpi" data-contador="total">
+        <span class="beneficios-kpi-etiqueta">Inscripciones totales</span>
+        <span class="beneficios-kpi-valor"><span class="beneficios-contador-numero">{{ resumen.total }}</span> <span class="beneficios-kpi-unidad">menores</span></span>
+        <span class="beneficios-kpi-nota">+{{ resumen.hoy }} hoy</span>
+      </li>
+      <li class="beneficios-kpi" data-contador="entregadas">
+        <span class="beneficios-kpi-etiqueta">Entregadas y validadas</span>
+        <span class="beneficios-kpi-valor"><span class="beneficios-contador-numero">{{ resumen.entregadas }}</span> <span class="beneficios-kpi-unidad">entregadas</span></span>
+        <span class="beneficios-kpi-nota" data-contador="validadas"><span class="beneficios-contador-numero">{{ resumen.validadas }}</span> validadas{% if resumen.total %} · {{ resumen.avance|floatformat:1 }}% del total{% endif %}</span>
+      </li>
+      <li class="beneficios-kpi" data-contador="anuladas">
+        <span class="beneficios-kpi-etiqueta">Anuladas</span>
+        <span class="beneficios-kpi-valor"><span class="beneficios-contador-numero">{{ resumen.anuladas }}</span></span>
+        <span class="beneficios-kpi-nota">Fuera de la entrega</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="beneficios-barra">
+    <nav class="beneficios-tabs" aria-label="Secciones de beneficios">
+      <a class="beneficios-tab" href="{% url 'beneficios:inscripcion_listado' %}" aria-current="page">Listado de inscripciones y gestión</a>
+      {% if puede_crear %}<a class="beneficios-tab" href="{% url 'beneficios:inscripcion_crear' %}">Formulario: inscribir menor</a>{% endif %}
+    </nav>
+    <p class="beneficios-barra-alcance">Mostrando datos: <strong>{{ alcance_resumen }}</strong></p>
+  </div>
+
+  <form method="get" class="beneficios-filtros" aria-label="Búsqueda y filtros de las inscripciones">
+    <div class="beneficios-campos">
+      <div class="beneficios-campo beneficios-campo-busqueda">
+        <label for="id_q">Buscar por RUT del menor o por nombre</label>
+        <input type="text" name="q" id="id_q" value="{{ filtros.q }}" placeholder="RUT del menor o parte del nombre">
+        <p class="beneficios-ayuda">El RUT se compara normalizado.</p>
+      </div>
+      <div class="beneficios-campo">
+        <label for="id_festividad">Festividad</label>
+        <select name="festividad" id="id_festividad">
+          {% for festividad in festividades %}<option value="{{ festividad.pk }}"{% if filtros.festividad == festividad.pk|stringformat:'s' %} selected{% endif %}>{{ festividad }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="beneficios-campo">
+        <label for="id_delegacion">Delegación</label>
+        <select name="delegacion" id="id_delegacion">
+          <option value="">Todas</option>
+          {% for delegacion in delegaciones %}<option value="{{ delegacion.pk }}"{% if filtros.delegacion == delegacion.pk|stringformat:'s' %} selected{% endif %}>{{ delegacion.nombre }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="beneficios-campo">
+        <label for="id_estado">Estado</label>
+        <select name="estado" id="id_estado">
+          <option value="">Todos</option>
+          {% for valor, etiqueta in estados %}<option value="{{ valor }}"{% if filtros.estado == valor %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="beneficios-campo">
+        <label for="id_rango_edad">Rango de edad</label>
+        <select name="rango_edad" id="id_rango_edad">
+          <option value="">Todos</option>
+          {% for rango in rangos %}<option value="{{ rango.pk }}"{% if filtros.rango_edad == rango.pk|stringformat:'s' %} selected{% endif %}>{{ rango.nombre }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="beneficios-acciones-filtros">
+      <div class="acts">
+        <button class="btn" type="submit">Filtrar</button>
+        {% if hay_filtros %}<a class="btn sec" href="{% url 'beneficios:inscripcion_listado' %}">Limpiar filtros</a>{% endif %}
+      </div>
+      <p class="beneficios-resultados" role="status" data-beneficios-resultados>Mostrando <strong>{{ total_resultados }}</strong> resultado{{ total_resultados|pluralize:"s" }}{% if hay_filtros %} de los filtros aplicados{% endif %}</p>
+    </div>
+  </form>
+
+  <div class="beneficios-panel" data-beneficios-layout>
+    <section class="beneficios-listado" aria-labelledby="beneficios-listado-titulo" data-beneficios-listado>
+      <div class="beneficios-listado-cabecera">
+        <h3 id="beneficios-listado-titulo">Nómina de menores inscritos</h3>
+      </div>
+      <div class="tw beneficios-tabla-scroll" tabindex="0" role="region" aria-label="Tabla de inscripciones de beneficios">
+        <table class="beneficios-tabla">
+          <caption class="beneficios-solo-lectores">Cada fila abre su ficha en el panel lateral; el enlace «Ver detalle» sigue funcionando sin JavaScript.</caption>
+          <thead><tr>
+            <th scope="col">Código</th>
+            <th scope="col">Menor</th>
+            <th scope="col">RUT</th>
+            <th scope="col" class="oculta-movil">Festividad</th>
+            <th scope="col" class="oculta-movil">Rango</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr></thead>
+          <tbody>
+          {% for inscripcion in pagina %}
+            <tr data-beneficios-fila="{{ inscripcion.pk }}">
+              <td data-label="Código"><span class="mono beneficios-codigo">{{ inscripcion.codigo }}</span></td>
+              <td data-label="Menor">
+                <span class="beneficios-menor">{{ inscripcion.persona.nombre }}</span>
+                <span class="beneficios-celda-secundaria">{{ inscripcion.agrupacion.nombre }}</span>
+              </td>
+              <td data-label="RUT"><span class="mono beneficios-rut">{{ inscripcion.persona.rut|rut_enmascarado|default:'—' }}</span></td>
+              <td class="oculta-movil" data-label="Festividad">
+                <span>{{ inscripcion.festividad }}</span>
+                <span class="beneficios-celda-secundaria">{{ inscripcion.delegacion.nombre }}</span>
+              </td>
+              <td class="oculta-movil" data-label="Rango de edad">{{ inscripcion.rango_edad.nombre }}</td>
+              <td data-label="Estado">
+                {% if inscripcion.estado == 'entregada' %}<span class="st ok">{{ inscripcion.estado_visible }}</span>
+                {% elif inscripcion.estado == 'anulada' %}<span class="st no">{{ inscripcion.estado_visible }}</span>
+                {% elif inscripcion.estado == 'validada' %}<span class="st wa">{{ inscripcion.estado_visible }}</span>
+                {% else %}<span class="st">{{ inscripcion.estado_visible }}</span>{% endif %}
+              </td>
+              <td data-label="Acciones">
+                <a class="btn sm beneficios-icono-detalle" href="{% url 'beneficios:inscripcion_detalle' inscripcion.pk %}" data-beneficios-enlace aria-label="Ver detalle" title="Ver detalle">
+                  <svg class="beneficios-icono-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+                </a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="vacio">{% if hay_filtros %}Ningún registro coincide con los filtros aplicados. Los filtros siguen en el formulario para ajustarlos.{% else %}Todavía no hay inscripciones registradas.{% endif %}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% paginador pagina param="page" etiqueta="inscripciones" %}
+    </section>
+
+    <aside class="beneficios-detalle-panel" id="beneficios-detalle-panel"
+           data-beneficios-panel tabindex="-1" aria-label="Detalle de la inscripción"
+           aria-labelledby="beneficios-detalle-titulo" hidden>
+      <p class="beneficios-detalle-aviso" data-beneficios-aviso role="status" hidden></p>
+      <div class="beneficios-detalle-cuerpo" data-beneficios-cuerpo></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'beneficios/panel.js' %}?v=beneficios-panel-3" defer></script>
+<script>
+(function () {
+  var form = document.querySelector('[data-selector-festividad]');
+  if (!form) return;
+  var campo = form.querySelector('[role="combobox"]');
+  var lista = form.querySelector('[role="listbox"]');
+  var opciones = Array.prototype.slice.call(lista.querySelectorAll('[role="option"]'));
+  var vacio = lista.querySelector('.beneficios-combo-vacio');
+  var original = campo.value;
+  var resaltada = -1;
+
+  function visibles() { return opciones.filter(function (o) { return !o.hidden; }); }
+  function filtrar(texto) {
+    texto = (texto || '').trim().toLowerCase();
+    opciones.forEach(function (o) { o.hidden = texto !== '' && o.dataset.nombre.toLowerCase().indexOf(texto) === -1; });
+    vacio.hidden = visibles().length > 0;
+    resaltar(-1);
+  }
+  function abrir(todas) {
+    filtrar(todas ? '' : campo.value);
+    lista.hidden = false;
+    campo.setAttribute('aria-expanded', 'true');
+  }
+  function cerrar() {
+    lista.hidden = true;
+    campo.setAttribute('aria-expanded', 'false');
+  }
+  function resaltar(n) {
+    var vs = visibles();
+    resaltada = n;
+    opciones.forEach(function (o) { o.classList.remove('is-resaltada'); });
+    if (n >= 0 && vs[n]) { vs[n].classList.add('is-resaltada'); vs[n].scrollIntoView({block: 'nearest'}); }
+  }
+  function ir(opcion) { window.location.search = opcion.dataset.url.slice(1); }
+
+  // Al entrar se muestran siempre todas, aunque haya una festividad elegida.
+  campo.addEventListener('focus', function () { campo.select(); abrir(true); });
+  campo.addEventListener('click', function () { if (lista.hidden) abrir(true); });
+  campo.addEventListener('input', function () { abrir(false); });
+  campo.addEventListener('keydown', function (e) {
+    var vs = visibles();
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (lista.hidden) abrir(true); resaltar(Math.min(resaltada + 1, vs.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); resaltar(Math.max(resaltada - 1, 0)); }
+    else if (e.key === 'Enter' && !lista.hidden && resaltada >= 0 && vs[resaltada]) { e.preventDefault(); ir(vs[resaltada]); }
+    else if (e.key === 'Escape') { campo.value = original; cerrar(); }
+  });
+  lista.addEventListener('mousedown', function (e) {
+    var opcion = e.target.closest('[role="option"]');
+    if (opcion) { e.preventDefault(); ir(opcion); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!form.contains(e.target)) { cerrar(); if (!campo.value.trim()) campo.value = original; }
+  });
+  form.addEventListener('submit', function (e) {
+    var texto = campo.value.trim().toLowerCase();
+    var exacta = opciones.filter(function (o) { return o.dataset.nombre.toLowerCase() === texto; })[0];
+    if (exacta) { e.preventDefault(); ir(exacta); }
+  });
+})();
+</script>
+{% endblock %}

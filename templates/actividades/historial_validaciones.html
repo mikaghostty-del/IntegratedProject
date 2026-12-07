@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load paginacion static %}
+{% block title %}Historial de validaciones · SGR{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'agenda/tubo.css' %}?v=tubo-alertas-claro-2">{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div><span class="tag">Delegado</span><h2>Historial de validaciones</h2></div>
+        <div class="acts"><a class="btn lt" href="{% url 'actividades:cola_validacion' %}">← Cola de validación</a></div>
+  </div>
+  <div class="agenda-tubo">
+    <form method="get" class="card tubo-filtros" aria-label="Filtros del historial" action="{% url 'actividades:historial_validaciones' %}">
+      <div><label for="codigo">Código de la actividad</label>
+        <input id="codigo" name="codigo" value="{{ codigo }}" maxlength="20" placeholder="Código o fragmento"></div>
+      {% for campo in filtros %}
+        <div>{{ campo.label_tag }}{{ campo }}{{ campo.errors }}</div>
+      {% endfor %}
+      <div class="tubo-acciones"><button class="btn" type="submit">Buscar</button>
+        {% if codigo or filtros_activos %}<a class="btn sec" href="{% url 'actividades:historial_validaciones' %}">{% if filtros_activos %}Limpiar filtros{% else %}Limpiar búsqueda{% endif %}</a>{% endif %}
+      </div>
+    </form>
+  </div>
+  <p class="note">El período corresponde a la fecha de la actividad. Resultado muestra la decisión registrada, no el estado actual de la evidencia.</p>
+  <div class="card">
+    <div class="tw"><table>
+      <thead><tr><th>Código</th><th>Funcionario</th><th>Ítem</th><th>Resultado</th><th>Fecha</th><th>Observación</th><th>Evidencia</th></tr></thead>
+      <tbody>
+        {% for r in registros %}
+        <tr>
+          <td class="mono">{{ r.evidencia.actividad.codigo }}</td>
+          <td>{{ r.evidencia.actividad.funcionario.get_full_name }}</td>
+          <td>{{ r.evidencia.actividad.item.nombre }}</td>
+          <td>{{ r.resultado|capfirst }}</td>
+          <td>{{ r.registrada_en|date:"d-m-Y H:i" }}</td>
+          <td>{{ r.observacion }}</td>
+          <td><a href="{% url 'actividades:validar' r.evidencia.pk %}">Ver</a> · <a href="{% url 'actividades:historial_actividad' r.evidencia.actividad_id %}">Historial</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="vacio">{% if filtros_activos %}No hay registros que coincidan con estos filtros.{% elif codigo %}No hay registros con ese código.{% else %}Sin registros todavía.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    {% paginador pagina param="pagina" etiqueta="decisiones" %}
+  </div>
+{% endblock %}

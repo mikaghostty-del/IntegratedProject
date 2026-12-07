@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'beneficios/beneficios.css' %}?v=beneficios-panel-2">
+{% endblock %}
+{% block title %}{{ inscripcion.codigo }} · Beneficios · SGR{% endblock %}
+{% block content %}
+{# El contenido es el mismo que el listado abre en su panel lateral (S1). #}
+{% include 'beneficios/_detalle_contenido.html' %}
+{% endblock %}

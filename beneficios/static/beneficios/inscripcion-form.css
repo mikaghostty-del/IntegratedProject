@@ -1,0 +1,249 @@
+/* Formulario de alta de Beneficios (S4).
+   Tarjeta con encabezado, tres bloques numerados y fila de acciones, sobre los
+   tokens de tema.css. Es una hoja propia de la pantalla: no redefine el fondo
+   del documento, el sidebar ni los estilos compartidos de beneficios.css.
+   Escritorio: grillas de 3, 4 y 2 columnas; en pantalla media bajan a dos y en
+   angosta a una, sin desplazamiento horizontal. */
+
+.beneficios-formulario {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+}
+
+/* Encabezado: título, descripción y el enlace que deja el formulario. */
+.beneficios-formulario-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.beneficios-formulario-encabezado {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 62ch;
+}
+
+.beneficios-formulario-encabezado h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.beneficios-formulario-ocultar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.beneficios-formulario-ocultar:hover {
+  background: var(--soft);
+  text-decoration: underline;
+}
+
+.beneficios-formulario-ocultar:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Correo de la cuenta: dato de lectura, sin control editable. */
+.beneficios-formulario-correo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 13px;
+  min-width: 0;
+}
+
+.beneficios-formulario-correo-etiqueta {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.beneficios-formulario-correo-valor {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Bloques numerados: borde propio para separar los tres grupos de campos. */
+.beneficios-bloque {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.beneficios-bloque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.beneficios-bloque-numero {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Una columna por defecto: pantalla angosta y lectura en orden del documento. */
+.beneficios-bloque-grilla {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.beneficios-campo {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.beneficios-campo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Controles: altura cómoda, foco visible y estado inválido consistente.
+   El color del texto queda estable al abrir el select en tema oscuro. */
+.beneficios-campo input,
+.beneficios-campo select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.beneficios-campo input::placeholder {
+  color: var(--muted);
+}
+
+.beneficios-campo select:invalid,
+.beneficios-campo select option[value=""] {
+  color: var(--muted);
+}
+
+.beneficios-campo select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.beneficios-campo :is(input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.beneficios-campo input:user-invalid,
+.beneficios-campo select:user-invalid {
+  border-color: var(--bad);
+}
+
+.beneficios-campo-obligatorio {
+  margin-left: 4px;
+  color: var(--accent);
+}
+
+.beneficios-campo .note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.beneficios-campo .emsg {
+  margin: 0;
+  color: var(--bad);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.beneficios-campo input[aria-invalid="true"],
+.beneficios-campo select[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+.beneficios-formulario .beneficios-solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Acciones: una sola primaria y la salida secundaria, separadas del contenido. */
+.beneficios-formulario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Pantalla media: dos columnas para no comprimir etiquetas ni ayudas. */
+@media (min-width: 620px) {
+  .beneficios-bloque-grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Escritorio: la grilla de cada bloque vuelve a las columnas de la referencia. */
+@media (min-width: 900px) {
+  .beneficios-bloque-grilla--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .beneficios-bloque-grilla--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .beneficios-bloque-grilla--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

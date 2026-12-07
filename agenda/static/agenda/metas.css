@@ -1,0 +1,169 @@
+.mc-sub{color:var(--muted);margin-top:4px}
+.mc-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.mc-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:7px 16px;border:1px solid var(--control-border);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.mc-tabs a:hover{border-color:var(--accent)}
+.mc-tabs a.on{background:var(--action);border-color:var(--action);color:var(--accent-fg)}
+.mc-barra{display:flex;flex-direction:column;gap:10px}
+.mc-fila{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mc-et{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:78px}
+.mc-chips a{padding:4px 13px;font-size:13px}
+.mc-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mc-cab h3{font-size:19px}
+.mc-der{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-tabla th.r,.mc-tabla td.r{text-align:right}
+.mc-tabla td{vertical-align:middle}
+.mc-tabla input.num{width:84px;text-align:right;padding:5px 8px}
+.mc-tabla .item{font-weight:500}
+.barra{display:inline-block;width:96px;height:8px;background:var(--line);border-radius:999px;position:relative;vertical-align:middle;margin-right:8px}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--ok)}
+.barra.ambar i{background:var(--warn)}.barra.rojo i{background:var(--bad)}
+.mc-tabla tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.mc-errores{margin:0;padding-left:18px}
+
+/* --- Presentación: banner, acciones y objetivos táctiles (odd/tasks/ui-banner-sgr.md, T1) --- */
+.hero .tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.mc-chips a{min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+.mc-cab .btn.sec{min-height:44px}
+.mc-cab .mc-der{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tw{overflow-x:auto}
+.score-row,.mc-tabla th,.mc-tabla td{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .mc-cab{margin-bottom:10px}
+  .mc-cab .mc-der{justify-content:flex-start;width:100%}
+  .mc-chips{overflow-wrap:anywhere}
+}
+
+/* Fichas de personas: mismo enlace, misma semántica, presentación de tarjeta (T3). */
+.mc-fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;padding:0;border:0;background:none}
+.mc-fichas a{display:flex;flex-direction:column;gap:3px;min-height:76px;padding:11px 13px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.25}
+.mc-fichas a:hover{border-color:var(--accent)}
+.mc-fichas a[aria-current]{border-color:var(--accent);background:var(--soft)}
+.mc-fichas .ficha-nombre{font-weight:650;font-size:14px}
+.mc-fichas .ficha-cargo{font-size:11.5px;color:var(--muted)}
+@media (max-width:640px){ .mc-fichas{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
+
+/* Sección por cargo alineada al diseño de referencia (T5). */
+.mc-cab{align-items:flex-start;gap:10px 12px}
+.mc-cab h3{font-size:17px}
+.mc-cab .etiqueta{display:inline-flex;align-items:center;min-height:26px;margin:2px 0 0}
+.mc-tabla thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mc-tabla tfoot .total{font-weight:650;color:var(--ink)}
+
+/* Asignaciones individuales dentro de Ítems y Metas (T6). */
+.ind-seccion{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.ind-cab h3{font-size:20px}
+.ind-fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ind-fichas a{display:flex;align-items:center;gap:10px;min-height:88px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.ind-fichas a:hover{border-color:var(--accent)}
+.ind-fichas a[aria-current]{border-color:var(--accent);background:var(--soft)}
+.ind-avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--nav);color:#fff;display:grid;
+  place-items:center;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.ind-avatar-grande{width:56px;height:56px;font-size:16px}
+.ind-ficha-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ind-nombre{font-weight:650;font-size:14px}
+.ind-cargo{font-size:11.5px;color:var(--muted)}
+.ind-datos{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ind-panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.ind-panel-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ind-panel-cab h4{margin:0;font-family:var(--f-display);font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ind-acciones{display:flex;gap:8px;flex-wrap:wrap}
+.ind-herencia{margin-top:3px}
+.ind-tabla tbody td .etiqueta{display:inline-flex;align-items:center;min-height:26px}
+.ind-pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.ind-pie .note{max-width:70ch}
+.ind-pie-acciones{display:flex;gap:8px;flex-wrap:wrap}
+.ind-actualizado{margin:0}
+@media (max-width:640px){ .ind-fichas{grid-template-columns:1fr} .ind-pie-acciones{width:100%} }
+
+/* Barra de filtrado y métricas individuales (T6b). */
+.ind-filtros{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);
+  border-radius:8px;padding:12px 14px}
+.campo-filtro{display:flex;flex-direction:column;gap:4px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.campo-filtro select{min-height:44px;min-width:190px}
+.ind-logro{font-size:11.5px;color:var(--muted)}
+.ind-logro b{color:var(--ink);font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ind-barra{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.ind-barra-i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.ind-barra-i.warn{background:var(--warn)} .ind-barra-i.bad{background:var(--bad)}
+.ind-acumulado{font-size:12px;color:var(--muted)} .ind-acumulado b{color:var(--ink);font-family:var(--f-mono)}
+.ind-tabla tbody td .barra{display:block;margin-top:5px}
+@media (max-width:640px){ .campo-filtro,.campo-filtro select{width:100%;min-width:0} }
+
+/* Ajustes pedidos: márgenes, tabla sin scroll horizontal y edición inline (T6c). */
+.items-metas{display:flex;flex-direction:column;gap:16px}
+.items-metas main,.items-metas .ind-seccion{gap:16px}
+.ind-seccion{gap:16px;padding-top:6px}
+.ind-panel{padding:20px 22px;gap:18px}
+.ind-fichas{gap:12px}
+.tw{overflow-x:auto}
+.items-metas .tw{overflow-x:visible}
+.mc-tabla{min-width:0;width:100%;table-layout:auto}
+.mc-tabla th,.mc-tabla td{padding:9px 7px;font-size:12.5px;overflow-wrap:anywhere}
+.mc-tabla thead th{font-size:9.5px;letter-spacing:.04em;line-height:1.25}
+.mc-tabla input.num,.ind-tabla input[type=number]{width:78px;min-width:0;padding:5px 7px;font-size:12.5px;text-align:right}
+.ind-tabla td .barra{min-width:64px}
+.item-acciones{display:flex;flex-direction:column;gap:5px}
+.item-acciones .btn{padding:6px 10px;font-size:12px}
+.ind-form{display:contents}
+#ind-tabla:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+@media (max-width:1000px){ .items-metas .tw{overflow-x:auto} }
+.ind-copiar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.ind-copiar .note{max-width:70ch}
+
+/* Ítems y Metas: filtros compartidos y una tarea visible por pestaña. */
+.metas-dos-vistas [hidden]{display:none!important}
+.metas-intro{margin-bottom:16px}
+.metas-intro h2{margin:0;font-family:var(--f-display);font-size:32px}
+.metas-contexto{margin-bottom:16px}
+.metas-filtros{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+.metas-filtros label{display:grid;gap:4px;min-width:0}
+.metas-filtros select,.metas-filtros input[type=search],.metas-dos-vistas .ind-filtros select{
+  max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);
+  border-radius:6px;background:var(--surface);color:var(--ink);font:inherit
+}
+.metas-vistas{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.metas-vistas a{display:flex;align-items:center;min-height:44px;padding:8px 12px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.metas-vistas a:hover,.metas-vistas a[aria-current]{background:var(--soft);color:var(--accent)}
+.metas-vistas a[aria-current]{border-color:var(--accent);border-radius:6px 6px 0 0}
+.metas-busqueda{margin:12px 0}
+.metas-dos-vistas .ind-panel-cab,.metas-dos-vistas .metas-ref-cab{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:12px;align-items:start
+}
+.metas-resumen{border-inline-start:2px solid var(--accent);padding-inline-start:12px}
+.metas-resumen output{display:block;font-size:23px;font-weight:650;font-variant-numeric:tabular-nums}
+.metas-resumen--verde output{color:var(--ok)}
+.metas-resumen--ambar output{color:var(--warn)}
+.metas-resumen--rojo output{color:var(--bad)}
+.metas-ref-cab{margin:16px 0 12px}
+.metas-ref-cab h4{margin:0}
+.metas-dos-vistas .ind-cab{margin-top:0}
+@media(max-width:640px){
+  .metas-intro h2{font-size:28px}
+  .metas-vistas a{flex:1;overflow-wrap:anywhere}
+  .metas-filtros label,.metas-dos-vistas .ind-filtros label{width:100%}
+  .metas-dos-vistas .ind-panel-cab,.metas-dos-vistas .metas-ref-cab{grid-template-columns:minmax(0,1fr)}
+  .metas-dos-vistas .mc-tabla,.metas-dos-vistas .mc-tabla tbody,.metas-dos-vistas .mc-tabla tfoot{display:block;width:100%;min-width:0}
+  .metas-dos-vistas .mc-tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .metas-dos-vistas .mc-tabla tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:8px 0;border-top:1px solid var(--line)}
+  .metas-dos-vistas .mc-tabla :is(td,th){min-width:0;border:0;text-align:start}
+  .metas-dos-vistas .mc-tabla :is(td,th):first-child,.metas-dos-vistas .mc-tabla [colspan]{grid-column:1/-1}
+  .metas-dos-vistas .mc-tabla td::before{display:block;font-size:13px;color:var(--muted)}
+  .metas-dos-vistas .mc-tabla td[data-label]::before{content:attr(data-label)}
+  .metas-dos-vistas .metas-avance{grid-column:1/-1}
+  .metas-dos-vistas .mc-tabla input[type=number]{width:100%;max-width:100px}
+}
+
+/* Tablas compactas del diseño de Metas. */
+.metas-dos-vistas .ind-seccion{margin-top:0}
+.metas-dos-vistas .ind-panel{margin-top:12px}
+.metas-dos-vistas .mc-tabla thead th{font-size:13px;text-transform:none;letter-spacing:normal;text-align:start}
+.metas-dos-vistas .mc-tabla td{padding:12px 8px;text-align:start}
+.metas-dos-vistas .mc-tabla tbody td:first-child{width:40%}
+.metas-dos-vistas .metas-avance .barra{display:block;max-width:16rem}
+.metas-busqueda{margin:0 0 8px}
+.metas-herramientas{margin-top:12px}
+.metas-herramientas summary,.item-menu summary{cursor:pointer;padding:8px 0;color:var(--accent)}
+.metas-pie-base{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:640px){.metas-dos-vistas .mc-tabla tbody td:first-child{width:auto}}

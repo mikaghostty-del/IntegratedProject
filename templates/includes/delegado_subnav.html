@@ -1,0 +1,17 @@
+{% with route=request.resolver_match.view_name namespace=request.resolver_match.namespace %}
+<nav class="delegado-tabs" aria-label="Subnavegación de módulo">
+  {% if route == 'cuentas:inicio' or route == 'agenda:dashboard' %}
+    <a href="{% url 'cuentas:inicio' %}" class="delegado-tab"{% if route == 'cuentas:inicio' or route == 'agenda:dashboard' %} aria-current="page"{% endif %}>Resumen</a>
+  {% elif route == 'agenda:tubo' or route == 'actividades:asignar' or route == 'actividades:solicitud_nueva' or route == 'actividades:historial_validaciones' or route == 'actividades:cambios' %}
+    <a href="{% url 'agenda:tubo' %}" class="delegado-tab"{% if route == 'agenda:tubo' %} aria-current="page"{% endif %}>El Tubo</a>
+    <a href="{% url 'actividades:asignar' %}" class="delegado-tab"{% if route == 'actividades:asignar' or route == 'actividades:solicitud_nueva' %} aria-current="page"{% endif %}>Asignar actividad</a>
+    <a href="{% url 'actividades:historial_validaciones' %}" class="delegado-tab"{% if route == 'actividades:historial_validaciones' %} aria-current="page"{% endif %}>Historial</a>
+    <a href="{% url 'actividades:cambios' %}" class="delegado-tab"{% if route == 'actividades:cambios' %} aria-current="page"{% endif %}>Historial de cambios</a>
+  {% elif namespace == 'actividades' %}
+    <a href="{% url 'actividades:cola_validacion' %}" class="delegado-tab"{% if route == 'actividades:cola_validacion' %} aria-current="page"{% endif %}>Cola de validación</a>
+  {% elif route == 'cuentas:funcionarios_list' or namespace == 'indicadores' %}
+    <a href="{% url 'cuentas:funcionarios_list' %}" class="delegado-tab"{% if route == 'cuentas:funcionarios_list' %} aria-current="page"{% endif %}>Funcionarios</a>
+    <a href="{% url 'indicadores:metas' %}" class="delegado-tab"{% if route == 'indicadores:metas' %} aria-current="page"{% endif %}>Ítems y Metas</a>
+  {% endif %}
+</nav>
+{% endwith %}

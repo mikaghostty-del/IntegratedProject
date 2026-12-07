@@ -1,0 +1,15 @@
+{% if error %}<p class="revision-error" id="revision-evidencia-error">{{ error }}</p>{% endif %}
+<form method="post" action="{% url 'actividades:validar' evidencia.pk %}">
+  {% csrf_token %}
+  <input type="hidden" name="revision" value="{{ evidencia.actividad.revision_puntaje }}">
+  {% if mesa or request.POST.mesa == '1' %}<input type="hidden" name="mesa" value="1">{% endif %}
+  <div class="revision-campo ui-field">
+    <label for="revision-observacion">Observación (opcional)</label>
+    <p id="revision-observacion-ayuda">Obligatoria para rechazar.</p>
+    <textarea class="ui-input" name="observacion" rows="3" id="revision-observacion" aria-describedby="revision-observacion-ayuda{% if error %} revision-evidencia-error{% endif %}">{{ request.POST.observacion }}</textarea>
+  </div>
+  <div class="acts">
+    <button class="ui-button ui-button--positive" name="accion" value="aprobar">Aprobar evidencia</button>
+    <button class="ui-button" name="accion" value="rechazar">Rechazar</button>
+  </div>
+</form>

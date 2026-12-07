@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGR · Iniciar sesión con panel de marca</title>
+<style>
+  :root{
+    --bg:#F6F2EA; --surface:#FFFDF9; --ink:#1F2A33; --muted:#4A5560;
+    --line:#E2DACB; --accent:#7A1B1E; --action:#7A1B1E; --nav:#7A1B1E;
+    --nav-2:#591314; --soft:#F6E9E7; --focus:#7A1B1E; --marca:#B81428;
+    --bad:#991B1B; --bad-bg:#FEE2E2; --ok:#166534;
+    --f-display:Georgia,'Times New Roman',serif;
+    --f-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --r-md:8px; --r-lg:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;display:flex}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  /* ---------- panel de marca ---------- */
+  .marca-panel{
+    width:44%;min-width:420px;flex:none;
+    background:linear-gradient(160deg,var(--nav) 0%,var(--nav-2) 68%,#3E0D0E 100%);
+    color:#FBF2F1;padding:48px 52px 40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden
+  }
+  .marca-panel::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .panel-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+  .escudo{width:46px;height:46px;flex:none}
+  .panel-top .txt{display:flex;flex-direction:column;line-height:1.2}
+  .panel-top strong{font-family:var(--f-display);font-size:22px;font-weight:600;letter-spacing:.6px;color:#fff}
+  .panel-top span{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:#F0CFCE}
+  .claim{position:relative;z-index:1;max-width:22ch}
+  .claim h1{font-family:var(--f-display);font-size:38px;line-height:1.2;font-weight:500;margin:0 0 18px;color:#fff}
+  .claim p{margin:0;font-size:14.5px;line-height:1.65;color:#F3D9D8}
+  .lista{list-style:none;margin:30px 0 0;padding:0;position:relative;z-index:1}
+  .lista li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:#FBF2F1;padding:9px 0}
+  .lista svg{flex:none;margin-top:2px;opacity:.9}
+  .panel-foot{position:relative;z-index:1;font-size:11.5px;color:#E7C6C5;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* ---------- zona de acceso ---------- */
+  .acceso{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 32px;position:relative}
+  .tema{position:absolute;top:26px;right:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--muted);text-decoration:none}
+  .card{width:100%;max-width:396px}
+  .marca-min{display:none;align-items:center;gap:10px;margin-bottom:26px}
+  .card h2{font-family:var(--f-display);font-size:27px;font-weight:500;margin:0 0 6px}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 28px}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:.2px}
+  .campo{margin-bottom:18px}
+  input[type=text],input[type=password]{
+    width:100%;min-height:46px;padding:11px 13px;border:1px solid #897A69;border-radius:6px;
+    background:var(--surface);color:var(--ink);font-family:var(--f-body);font-size:15px
+  }
+  input::placeholder{color:#9AA5AE}
+  input:focus{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:2px}
+  .ayuda{font-size:12px;color:var(--muted);margin-top:6px}
+  .banner{display:flex;gap:9px;align-items:flex-start;background:var(--bad-bg);border:1px solid #F3B6B3;color:var(--bad);border-radius:6px;padding:11px 13px;font-size:13px;margin-bottom:20px}
+  .btn{width:100%;min-height:46px;border:0;border-radius:6px;background:var(--action);color:#fff;font-size:15px;font-weight:600;font-family:var(--f-body);transition:background .15s ease;margin-top:8px}
+  .btn:hover{background:var(--nav-2)}
+  .fila-extra{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;font-size:13.5px;flex-wrap:wrap}
+  .check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+  .nota{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .nota b{color:var(--ink);font-weight:600}
+
+  @media (max-width:1040px){ .marca-panel{display:none} .marca-min{display:flex} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="marca-panel">
+  <div class="panel-top">
+    <svg class="escudo" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+      <g transform="translate(0,2)">
+        <path d="M 10 4 H 42 V 32 C 42 46, 10 46, 10 32 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 15 36 V 23 H 19 V 20 H 23 V 23 H 29 V 18 H 33 V 23 H 37 V 36" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 23 36 V 29 C 23 27, 29 27, 29 29 V 36" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+      </g>
+    </svg>
+    <span class="txt"><strong>SGR</strong><span>Gestión de Resultados</span></span>
+  </div>
+
+  <div class="claim">
+    <h1>El registro de hoy es el indicador de mañana.</h1>
+    <p>Una sola sesión para registrar actividades, verificar evidencias y medir el cumplimiento de las seis delegaciones.</p>
+    <ul class="lista">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3D9D8" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Acceso por cargo: cada rol ve solo su superficie
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3D9D8" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Evidencia adjunta y trazabilidad en cada cambio de estado
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3D9D8" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Cupo diario y tope de cumplimiento controlados al guardar
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel-foot">
+    <span>Ilustre Municipalidad de La Serena</span>
+    <span>Dirección de Delegaciones</span>
+  </div>
+</aside>
+
+<main class="acceso">
+  <a class="tema" href="#" aria-label="Cambiar entre tema claro y oscuro">◐</a>
+
+  <div class="card">
+    <div class="marca-min">
+      <svg viewBox="0 0 52 52" width="34" height="34" aria-hidden="true" focusable="false">
+        <g transform="translate(0,2)">
+          <path d="M 10 4 H 42 V 32 C 42 46, 10 46, 10 32 Z" fill="none" stroke="#B81428" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M 15 36 V 23 H 19 V 20 H 23 V 23 H 29 V 18 H 33 V 23 H 37 V 36" fill="none" stroke="#B81428" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 23 36 V 29 C 23 27, 29 27, 29 29 V 36" fill="none" stroke="#B81428" stroke-width="2"/>
+        </g>
+      </svg>
+      <strong style="font-family:var(--f-display);font-size:19px">SGR</strong>
+    </div>
+
+    <h2>Iniciar sesión</h2>
+    <p class="sub">Usá tu cuenta institucional para acceder al sistema.</p>
+
+    <div class="banner" role="alert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <span>El correo o la contraseña no coinciden. Verificá los datos e intentá otra vez.</span>
+    </div>
+
+    <form>
+      <div class="campo">
+        <label for="correo">Correo institucional</label>
+        <input id="correo" type="text" placeholder="nombre.apellido@laserena.cl" autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" placeholder="••••••••" autocomplete="current-password">
+        <p class="ayuda">Mínimo 8 caracteres, con mayúscula y número.</p>
+      </div>
+
+      <div class="fila-extra">
+        <label class="check" style="margin:0;font-weight:400"><input type="checkbox" style="min-height:auto;width:16px;height:16px"> Mantener sesión</label>
+        <a href="#">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button class="btn" type="submit">Ingresar</button>
+    </form>
+
+    <p class="nota"><b>¿Sin acceso todavía?</b> Las cuentas las crea el Administrador de tu delegación. Si tu cargo cambió, pedí la actualización antes de reintentar.</p>
+  </div>
+</main>
+
+</body>
+</html>

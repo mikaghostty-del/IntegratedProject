@@ -1,0 +1,70 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-cl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="{% static 'agenda/brand/favicon.svg' %}">
+<link rel="stylesheet" href="{% static 'agenda/brand.css' %}">
+<script>(function(){var t="claro";try{t=localStorage.getItem("sgr-tema")||"claro"}catch(e){}document.documentElement.setAttribute("data-theme",t==="oscuro"?"oscuro":"claro")})();</script>
+<title>{% block title %}SGR · Delegaciones Municipales{% endblock %}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{% static 'agenda/base.css' %}?v=nav-movil-4">
+<link rel="stylesheet" href="{% static 'agenda/tema.css' %}?v=nav-movil-3">
+<link rel="stylesheet" href="{% static 'cuentas/campana.css' %}">
+<script src="{% static 'agenda/tema.js' %}?v=nav-movil-3" defer></script>
+<script src="{% static 'agenda/feedback.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'agenda/controles-formulario.css' %}">
+<script src="{% static 'agenda/controles-formulario.js' %}" defer></script>
+{% if request.user.is_authenticated and request.user.rol == 'Delegado' and not request.user.contrasena_temporal %}
+<link rel="stylesheet" href="{% static 'agenda/delegado.css' %}?v=delegado-movil-2">
+<script src="{% static 'agenda/delegado.js' %}?v=delegado-movil-2" defer></script>
+{% endif %}
+{% block extra_head %}{% endblock %}
+</head>
+<body{% if request.user.is_authenticated and request.user.rol == 'Delegado' and not request.user.contrasena_temporal %} class="delegado-shell"{% endif %}>
+{# La navegación refleja la identidad autenticada, no valores arbitrarios de sesión. #}
+{% block nav %}
+  {% if request.user.is_authenticated and request.user.rol == 'Administrador' %}
+    {% include "includes/nav_administrador.html" %}
+  {% elif request.user.is_authenticated and request.user.rol == 'Coordinador' %}
+    {% include "includes/nav_coordinador.html" %}
+  {% elif request.user.is_authenticated and request.user.rol == 'Delegado' %}
+    {% include "includes/nav_delegado.html" %}
+  {% elif request.user.is_authenticated and request.user.rol == 'Funcionario' %}
+    {% include "includes/nav_funcionario.html" %}
+  {% else %}
+    {% include "includes/nav_publico.html" %}
+  {% endif %}
+{% endblock %}
+<main class="page">
+  {% block aviso_desarrollo %}{% endblock %}
+  {% include "includes/_mensajes.html" %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">Ilustre Municipalidad de La Serena · Sistema de Gestión de Requerimientos</footer>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var toggle = e.target.closest('[data-nav-toggle]');
+    if (!toggle) return;
+    var nav = toggle.closest('.nav');
+    if (!nav) return;
+    var abierta = nav.classList.toggle('nav-abierta');
+    toggle.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var nav = document.querySelector('.nav.nav-abierta');
+    if (!nav) return;
+    nav.classList.remove('nav-abierta');
+    var toggle = nav.querySelector('[data-nav-toggle]');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+})();
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
